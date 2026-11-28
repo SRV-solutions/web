@@ -223,6 +223,7 @@ export default function Organizador({ ir }) {
                   <span className={p.conPerfil ? styles.chipOk : styles.chip}>
                     {p.conPerfil ? "Con perfil" : "Sin perfil"}
                   </span>
+                  {p.avisoError && <span className={styles.chipNo}>No le llegó el mail</span>}
                   {porSacar === p.id ? (
                     <>
                       <button type="button" className={styles.btnChico} onClick={() => sacar(p)} disabled={sacando}>
@@ -331,7 +332,19 @@ function Agregar({ codigo, setDatos, setAviso }) {
     setEnviando(false);
     if (r.status === "ok") {
       setDatos(r);
-      setAviso({ tipo: "ok", texto: `Sumaste a ${nombre.trim()}. El día del sorteo le llega su mail.` });
+      const quien = nombre.trim();
+      // "aviso": qué pasó con el mail que le avisa que lo sumaron (trae el link a su página)
+      setAviso(
+        r.aviso === "error"
+          ? { tipo: "error", texto: `Sumaste a ${quien}, pero no pudimos mandarle el mail: revisá que ${mail.trim()} esté bien escrito. Si está mal, sacalo y sumalo de nuevo.` }
+          : {
+              tipo: "ok",
+              texto:
+                r.aviso === "pendiente"
+                  ? `Sumaste a ${quien}. Hoy ya mandamos todos los mails que podíamos: el suyo, con el link a su página, sale apenas se pueda.`
+                  : `Sumaste a ${quien} y le mandamos un mail con el link a su página, para que complete su perfil.`,
+            }
+      );
       setNombre("");
       setMail("");
       pedido.current = nuevoPedido();
@@ -352,7 +365,8 @@ function Agregar({ codigo, setDatos, setAviso }) {
   return (
     <form className={styles.formAgregar} onSubmit={agregar} noValidate>
       <p className={styles.ayuda}>
-        ¿Alguien no puede anotarse solo? Sumalo vos, y avisale: el día del sorteo le llega un mail.
+        ¿Alguien no puede anotarse solo? Sumalo vos: le llega un mail con el link a su página para que complete su
+        perfil, y el día del sorteo otro con a quién le regala.
       </p>
       <input
         className={styles.campo}

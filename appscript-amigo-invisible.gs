@@ -14,7 +14,8 @@
  *    2. Cada uno entra al link de invitación y se anota solo: nombre, mail y su perfil (hasta
  *       CONFIG.GUSTOS_MAX cosas que le gustan y otras tantas que no). Al anotarse no se le manda ningún
  *       mail: su página queda guardada en ese navegador. Desde el panel, el organizador puede sumar a
- *       alguien a mano y sacar a quien no corresponda (la fila queda, con fecha de baja).
+ *       alguien a mano (a ese sí le llega un mail, con el link a su página para completar su perfil) y
+ *       sacar a quien no corresponda (la fila queda, con fecha de baja).
  *    3. Cuando están todos, el organizador hace el sorteo desde su panel. A cada participante le llega a
  *       quién le regala, con lo que le gusta y lo que no, y el link a su página. No hay usuario ni
  *       contraseña: el link lleva un código que es solo suyo.
@@ -94,6 +95,11 @@ const TIPO_INTENTO = "INTENTO";
 const ORIGEN_LINK = "LINK";                // se anotó solo, con el link de invitación
 const ORIGEN_ORGANIZADOR = "ORGANIZADOR";  // lo sumó el organizador (las filas viejas, sin origen, también)
 
+// Columna "Mail de alta": la fecha en que salió el aviso a quien el organizador sumó a mano, o uno de estos
+const AVISO_PENDIENTE = "PENDIENTE";  // no había cuota: sale en la próxima hora
+const AVISO_ERROR = "ERROR";          // la dirección no lo aceptó
+const AVISO_NO = "NO";                // se sorteó antes de que saliera: ya le llega el mail del sorteo
+
 // Columnas de cada pestaña: [clave en el código, encabezado en la hoja]. "texto" son las columnas con
 // formato de texto plano, para que la planilla no convierta fechas, montos o códigos.
 const TABLAS = {
@@ -133,7 +139,8 @@ const TABLAS = {
       ["noGustos", "No le gusta"],
       ["anotado", "Anotado"],
       ["origen", "Origen"],
-      ["baja", "Baja"]                 // fecha en que el organizador lo sacó: la fila queda como registro
+      ["baja", "Baja"],                // fecha en que el organizador lo sacó: la fila queda como registro
+      ["mailAlta", "Mail de alta"]     // el aviso a quien el organizador sumó a mano (ver AVISO_...)
     ],
     texto: ["grupo", "id", "nombre", "mail", "codigo", "regalaA", "gustos", "noGustos", "origen"]
   },
@@ -311,7 +318,8 @@ function crearGrupo_(b) {
     noGustos: "",
     anotado: new Date(),
     origen: ORIGEN_ORGANIZADOR,
-    baja: ""
+    baja: "",
+    mailAlta: ""
   })));
   if (b.novedades === true) agregarNovedad_(org.nombre, org.mail, "Organizó un amigo invisible");
   cache.put(claveLimite, String(armados + 1), 21600);
@@ -327,14 +335,18 @@ function verOrganizador_(b) {
   return Object.assign({ status: "ok" }, vistaOrganizador_(g));
 }
 
-// El organizador suma a alguien a mano (el que no tiene WhatsApp, por ejemplo) antes del sorteo
+// El organizador suma a alguien a mano (el que no tiene WhatsApp, por ejemplo) antes del sorteo. Como esa
+// persona no pasó por la página, se le avisa por mail, con el link a su página para completar su perfil.
+// "aviso" le dice al panel qué pasó con ese mail: enviado | pendiente (sin cuota, sale en la próxima hora) | error
 function agregarParticipante_(b) {
   const g = grupoPorCodigo_(b.codigo);
   if (!g) return { status: "no_encontrado" };
   if (!inscripcionAbierta_(g)) return { status: "cerrado" };
   const p = anotar_(g, { nombre: b.nombre, mail: b.mail }, ORIGEN_ORGANIZADOR, b.pedido);
   if (p.status) return p;
-  return Object.assign({ status: "ok" }, vistaOrganizador_(g));
+  if (p.mailAlta === "") enviarMailAlta_(g, p); // un reintento con el mismo pedido no lo manda dos veces
+  const aviso = p.mailAlta instanceof Date ? "enviado" : p.mailAlta === AVISO_PENDIENTE ? "pendiente" : "error";
+  return Object.assign({ status: "ok", aviso: aviso }, vistaOrganizador_(g));
 }
 
 // Saca a alguien antes del sorteo. La fila no se borra: queda con la fecha de baja, como registro.
@@ -378,7 +390,8 @@ function anotar_(g, datos, origen, pedidoCrudo) {
     noGustos: noGustos.join("\n"),
     anotado: new Date(),
     origen: origen,
-    baja: ""
+    baja: "",
+    mailAlta: ""
   };
   // Si lo habían sacado y se vuelve a anotar, sigue en su misma fila (con un código nuevo)
   let p = todos.find((x) => x.mail === mail);
@@ -455,6 +468,8 @@ function vistaOrganizador_(g) {
       esOrganizador: p.mail === g.mailOrganizador,
       porLink: p.origen === ORIGEN_LINK,
       conPerfil: tienePerfil_(p),
+      avisado: p.mailAlta instanceof Date,
+      avisoError: p.mailAlta === AVISO_ERROR,
       mailEnviado: p.mailSorteo instanceof Date,
       mailError: typeof p.mailSorteo === "string" && p.mailSorteo !== "",
       entro: p.visita instanceof Date
@@ -736,6 +751,10 @@ function tareasProgramadas() {
         hayCuota = enviarMailSorteo_(g, p, porId[p.regalaA]) !== "sin_cuota";
       } else if (g.estado === ESTADO_TERMINADO && p.mailFinal === "") {
         hayCuota = enviarMailFinal_(g, p, participantes.filter((x) => x.grupo === g.id)) !== "sin_cuota";
+      } else if (p.mailAlta === AVISO_PENDIENTE) {
+        // El aviso a quien sumó el organizador, que no salió por cuota. Si ya se sorteó, alcanza con ese mail.
+        if (inscripcionAbierta_(g)) hayCuota = enviarMailAlta_(g, p) !== "sin_cuota";
+        else actualizar_("participantes", p._fila, { mailAlta: AVISO_NO });
       }
     }
 
@@ -810,6 +829,15 @@ function enviarMailSorteo_(g, p, destinatario) {
   const r = enviar_(p.mail, "Amigo invisible «" + g.nombre + "»: ya sabés a quién le regalás", mailSorteo_(g, p, destinatario));
   if (r === "ok") actualizar_("participantes", p._fila, { mailSorteo: new Date() });
   if (r === "error") actualizar_("participantes", p._fila, { mailSorteo: "ERROR" });
+  return r;
+}
+
+// El aviso a quien el organizador sumó a mano. Deja en "Mail de alta" la fecha o por qué no salió.
+function enviarMailAlta_(g, p) {
+  const r = enviar_(p.mail, g.organizador + " te sumó al amigo invisible «" + g.nombre + "»", mailAlta_(g, p));
+  actualizar_("participantes", p._fila, {
+    mailAlta: r === "ok" ? new Date() : r === "sin_cuota" ? AVISO_PENDIENTE : AVISO_ERROR
+  });
   return r;
 }
 
@@ -898,6 +926,23 @@ function mailConfirmacion_(g) {
     boton: boton_("Abrir mi panel", linkOrganizador_(g)),
     pie: "Te llegó porque armaste un amigo invisible en wearesrv.com con este mail. Si no fuiste vos, ignoralo: " +
       "si nadie entra al panel, no se sortea ni se le manda nada a nadie."
+  });
+}
+
+function mailAlta_(g, p) {
+  return envolverMail_({
+    badge: "Amigo invisible • " + esc_(g.nombre),
+    titulo: esc_(g.organizador) + ' te sumó al <span style="color:#f6950a;">amigo invisible</span>',
+    cuerpo: saludo_(p.nombre) +
+      esc_(g.organizador) + " te sumó al amigo invisible <strong>" + esc_(g.nombre) + "</strong>.<br><br>" +
+      datosIntercambio_(g) +
+      "Todavía falta el sorteo: cuando se haga, te llega otro mail con a quién le regalás.<br><br>" +
+      "Mientras tanto, entrá a tu página y contá <strong>qué te gusta y qué no</strong>, así tu amigo invisible sabe " +
+      "por dónde ir con el regalo. Lo ve solo quien te regale.<br><br>" +
+      "El link es solo tuyo: no lo reenvíes.",
+    boton: boton_("Completar mi perfil", linkParticipante_(g, p)),
+    pie: "Te llegó porque " + esc_(g.organizador) + " te sumó al amigo invisible «" + esc_(g.nombre) +
+      "» en wearesrv.com. Si no querés participar, avisale y te saca del grupo."
   });
 }
 

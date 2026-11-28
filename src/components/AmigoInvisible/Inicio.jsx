@@ -91,8 +91,8 @@ export default function Inicio({ ir }) {
         <details>
           <summary>¿Y si alguien no puede anotarse solo?</summary>
           <p>
-            Lo suma el organizador desde su panel, con su nombre y su mail. También puede sacar a quien se anotó por
-            error, siempre antes del sorteo.
+            Lo suma el organizador desde su panel, con su nombre y su mail, y le llega un mail con el link a su
+            página. También puede sacar a quien se anotó por error, siempre antes del sorteo.
           </p>
         </details>
         <details>

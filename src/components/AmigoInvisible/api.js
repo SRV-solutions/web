@@ -39,6 +39,10 @@ const MENSAJES = {
   error_mail: "No pudimos mandar el mail. Revisá que la dirección esté bien escrita.",
   no_encontrado: "Este link no es válido o el juego ya se borró.",
   no_sorteado: "Todavía no se hizo el sorteo de este grupo.",
+  cerrado: "El sorteo de este grupo ya se hizo: ya no se puede cambiar quién participa.",
+  ya_anotado: "Ese mail ya está anotado en este grupo.",
+  completo: "El grupo ya está completo.",
+  faltan_participantes: "Todavía faltan participantes para poder sortear.",
   juego_terminado: "El juego ya terminó.",
   fecha_vencida: "La fecha del intercambio ya pasó: armá el grupo de nuevo con otra fecha.",
   sin_pistas: "Ya usaste todas tus pistas.",
@@ -49,6 +53,16 @@ const MENSAJES = {
 };
 
 export const mensajeDe = (status) => MENSAJES[status] || MENSAJES.error;
+
+// Copia un texto (el link de invitación). Devuelve si pudo.
+export async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 // ===== Fechas: "AAAA-MM-DD" (la del intercambio y "hoy" llegan así del Apps Script, en hora argentina) =====
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];

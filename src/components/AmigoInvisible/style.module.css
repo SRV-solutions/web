@@ -395,6 +395,109 @@ select.campo {
   cursor: pointer;
 }
 
+/* El link de invitación: para copiar o mandar por WhatsApp */
+.invitacion {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.btnWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: 8px;
+  background-color: #30a05a;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.pasoTitulo {
+  margin: 1.2rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.nota {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed #f6950a;
+  border-radius: 10px;
+  color: #f6c27a;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* Sumar a alguien a mano desde el panel */
+.formAgregar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 1.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #1f1f1f;
+}
+
+.formAgregar .ayuda {
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+}
+
+/* Perfil: lo que le gusta y lo que no */
+.camposPerfil {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem 0.75rem;
+}
+
+.grupoGustos {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.gustosTitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #f6c27a;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.gustos {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gustosFila,
+.anotados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.anotados {
+  margin: 0 0 0.5rem;
+}
+
+.gusto {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid #333;
+  border-radius: 999px;
+  background: #141414;
+  color: #eee;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
 .btnPrimario:disabled,
 .btnSecundario:disabled,
 .btnChico:disabled,
@@ -516,6 +619,17 @@ select.campo {
   gap: 0.4rem 1.2rem;
   margin: 0;
   color: #ddd;
+}
+
+/* En la invitación van sueltos, arriba del texto */
+.datosInvitacion {
+  margin-bottom: 1rem;
+}
+
+.destacadoTexto {
+  margin: 0.8rem 0 0;
+  color: #ddd;
+  line-height: 1.55;
 }
 
 .sorteoFinal {
@@ -656,6 +770,10 @@ select.campo {
   .formLinea .btnPrimario,
   .formLinea .btnSecundario {
     width: 100%;
+  }
+
+  .formAgregar {
+    grid-template-columns: 1fr;
   }
 
   .mensajeItem > :not(:first-child) {

@@ -7,16 +7,22 @@
  *  datos y llama a este script con la clave secreta: nadie puede llamarlo directo para mandar mails.
  *
  *  CÓMO SE JUEGA
- *    1. El organizador arma el grupo en la página: nombre, fecha del intercambio, presupuesto y
- *       participantes. Le llega un mail para confirmar (así nadie usa la página para mandarles mails a
- *       desconocidos con el mail de otro).
- *    2. Desde ese mail entra a su panel y hace el sorteo. A cada participante le llega a quién le regala
- *       y el link a su página. No hay usuario ni contraseña: el link lleva un código que es solo suyo.
- *    3. En su página, cada uno le puede mandar a quien le regala hasta CONFIG.PISTAS_MAX pistas anónimas
+ *    1. El organizador arma el grupo en la página: nombre, fecha del intercambio y presupuesto. La
+ *       página le muestra el LINK DE INVITACIÓN (#g=...) para pasarlo por WhatsApp, y le llega un mail
+ *       con ese link y con el acceso a su panel (#admin=...). El panel llega solo por mail: así nadie
+ *       sortea ni manda mails con el mail de otro.
+ *    2. Cada uno entra al link de invitación y se anota solo: nombre, mail y su perfil (hasta
+ *       CONFIG.GUSTOS_MAX cosas que le gustan y otras tantas que no). Al anotarse no se le manda ningún
+ *       mail: su página queda guardada en ese navegador. Desde el panel, el organizador puede sumar a
+ *       alguien a mano y sacar a quien no corresponda (la fila queda, con fecha de baja).
+ *    3. Cuando están todos, el organizador hace el sorteo desde su panel. A cada participante le llega a
+ *       quién le regala, con lo que le gusta y lo que no, y el link a su página. No hay usuario ni
+ *       contraseña: el link lleva un código que es solo suyo.
+ *    4. En su página, cada uno le puede mandar a quien le regala hasta CONFIG.PISTAS_MAX pistas anónimas
  *       en TODO el juego. Quien recibe una pista la puede contestar una vez, y tiene CONFIG.INTENTOS_MAX
- *       intentos para adivinar quién es su amigo invisible.
- *    4. El día después del intercambio se cierra el juego y a todos les llega cómo quedó el sorteo.
- *    5. NO SE BORRA NADA: los grupos, los mails de todos los participantes y los mensajes quedan en la
+ *       intentos para adivinar quién es su amigo invisible. El perfil se puede cambiar hasta el final.
+ *    5. El día después del intercambio se cierra el juego y a todos les llega cómo quedó el sorteo.
+ *    6. NO SE BORRA NADA: los grupos, los mails de todos los participantes y los mensajes quedan en la
  *       planilla como registro de quienes usaron el juego. Promociones, solo a los de la pestaña
  *       Novedades sin fecha de baja (los que tildaron "Quiero recibir novedades").
  *
@@ -26,6 +32,8 @@
  *
  *  PESTAÑAS: Grupos, Participantes, Mensajes (pistas, respuestas e intentos) y Novedades. Ni el
  *  organizador sabe quién le regala a quién: eso está solo en la columna "Le regala a" de Participantes.
+ *  Una columna nueva va siempre AL FINAL de su tabla (TABLAS): así el script la agrega sola a la
+ *  planilla que ya existe, sin correr lo que ya está cargado.
  *
  *  CUOTA DE MAILS: una cuenta de Gmail manda unos 100 mails por día desde Apps Script, y la cuota es de
  *  la CUENTA. Este proyecto está en la cuenta de SRV (la misma de los cursos), así que comparte la cuota
@@ -50,7 +58,7 @@
  *
  *  Después de pegar una versión nueva: Implementar -> Gestionar implementaciones -> editar (lápiz) ->
  *  Versión: "Nueva versión" -> Implementar. Así la URL /exec no cambia.
- *  Si cambiás PISTAS_MAX, INTENTOS_MAX o los mínimos y máximos, cambialos también en
+ *  Si cambiás PISTAS_MAX, INTENTOS_MAX, GUSTOS_MAX o los mínimos y máximos, cambialos también en
  *  src/components/AmigoInvisible/reglas.js (los textos de la página) y en la Netlify Function.
  * ============================================================
  */
@@ -68,18 +76,23 @@ const CONFIG = {
   MAX_PARTICIPANTES: 30,
   MAX_DIAS_HASTA_INTERCAMBIO: 120,
   LARGO_MENSAJE: 400,        // caracteres de una pista o una respuesta
+  GUSTOS_MAX: 3,             // cosas que le gustan (y otras tantas que no) en el perfil de cada uno
+  LARGO_GUSTO: 60,           // caracteres de cada una
   RESERVA_MAILS: 40,         // mails por día que este script deja libres (0 si la cuenta es solo del juego)
   HORA_FINAL: 10,            // hora del día después del intercambio en que sale el mail con el sorteo
   GRUPOS_CADA_6_HORAS: 3     // grupos que puede armar un mismo mail cada 6 horas
 };
 
-const ESTADO_PENDIENTE = "PENDIENTE";  // armado: falta que el organizador lo confirme y sortee
+const ESTADO_PENDIENTE = "PENDIENTE";  // armado: se pueden anotar; falta que el organizador sortee
 const ESTADO_ACTIVO = "ACTIVO";        // sorteado: se juega hasta el día del intercambio
 const ESTADO_TERMINADO = "TERMINADO";  // pasó el intercambio: salió (o está saliendo) el mail final
 
 const TIPO_PISTA = "PISTA";
 const TIPO_RESPUESTA = "RESPUESTA";
 const TIPO_INTENTO = "INTENTO";
+
+const ORIGEN_LINK = "LINK";                // se anotó solo, con el link de invitación
+const ORIGEN_ORGANIZADOR = "ORGANIZADOR";  // lo sumó el organizador (las filas viejas, sin origen, también)
 
 // Columnas de cada pestaña: [clave en el código, encabezado en la hoja]. "texto" son las columnas con
 // formato de texto plano, para que la planilla no convierta fechas, montos o códigos.
@@ -98,9 +111,11 @@ const TABLAS = {
       ["codigo", "Código del organizador"],
       ["sorteado", "Sorteado"],
       ["pedido", "Pedido"],
-      ["sitio", "Sitio"]
+      ["sitio", "Sitio"],
+      ["invitacion", "Invitación"]   // código del link para anotarse (#g=...)
     ],
-    texto: ["id", "nombre", "organizador", "mailOrganizador", "fecha", "presupuesto", "codigo", "pedido", "sitio"]
+    texto: ["id", "nombre", "organizador", "mailOrganizador", "fecha", "presupuesto", "codigo", "pedido", "sitio",
+      "invitacion"]
   },
   participantes: {
     hoja: "Participantes",
@@ -113,9 +128,14 @@ const TABLAS = {
       ["regalaA", "Le regala a"],
       ["mailSorteo", "Mail del sorteo"],
       ["mailFinal", "Mail final"],
-      ["visita", "Última visita"]
+      ["visita", "Última visita"],
+      ["gustos", "Le gusta"],          // una cosa por renglón
+      ["noGustos", "No le gusta"],
+      ["anotado", "Anotado"],
+      ["origen", "Origen"],
+      ["baja", "Baja"]                 // fecha en que el organizador lo sacó: la fila queda como registro
     ],
-    texto: ["grupo", "id", "nombre", "mail", "codigo", "regalaA"]
+    texto: ["grupo", "id", "nombre", "mail", "codigo", "regalaA", "gustos", "noGustos", "origen"]
   },
   mensajes: {
     hoja: "Mensajes",
@@ -151,9 +171,14 @@ const TABLAS = {
 const ACCIONES = {
   crear: crearGrupo_,
   organizador: verOrganizador_,
+  agregar: agregarParticipante_,
+  sacar: sacarParticipante_,
   sortear: sortear_,
   reenviarParticipante: reenviarParticipante_,
+  invitacion: verInvitacion_,
+  sumarse: sumarse_,
   estado: verEstado_,
+  perfil: guardarPerfil_,
   pista: mandarPista_,
   responder: contestarPista_,
   adivinar: adivinar_,
@@ -205,10 +230,13 @@ function doGet() {
 //  ORGANIZADOR
 // ============================================================
 
-// Arma el grupo sin sortear y le manda al organizador el mail para confirmar
+// Arma el grupo sin sortear y le manda al organizador el mail con su panel. Devuelve el código del link
+// de invitación para que la página lo muestre ahí mismo. La lista de participantes es opcional: lo normal
+// es que cada uno se anote solo con ese link.
 function crearGrupo_(b) {
   const pedido = texto_(b.pedido, 40);
-  if (pedido && leer_("grupos").some((g) => g.pedido === pedido)) return { status: "ok" }; // reintento
+  const previo = pedido ? leer_("grupos").find((g) => g.pedido === pedido) : null;
+  if (previo) return { status: "ok", invitacion: previo.invitacion }; // reintento
 
   const grupoIn = b.grupo || {};
   const orgIn = b.organizador || {};
@@ -229,7 +257,7 @@ function crearGrupo_(b) {
     .slice(0, CONFIG.MAX_PARTICIPANTES + 1)
     .map((p) => ({ nombre: texto_(p && p.nombre, 60), mail: mail_(p && p.mail) }));
   if (b.participa === true) lista.unshift({ nombre: org.nombre, mail: org.mail });
-  if (lista.length < CONFIG.MIN_PARTICIPANTES || lista.length > CONFIG.MAX_PARTICIPANTES) return invalido_("cantidad");
+  if (lista.length > CONFIG.MAX_PARTICIPANTES) return invalido_("cantidad"); // el mínimo se pide al sortear
 
   const mails = {};
   const nombres = {};
@@ -265,7 +293,8 @@ function crearGrupo_(b) {
     codigo: nuevoCodigo_(),
     sorteado: "",
     pedido: pedido,
-    sitio: sitioValido_(b.sitio)
+    sitio: sitioValido_(b.sitio),
+    invitacion: nuevoCodigo_()
   };
   agregar_("grupos", grupo);
   agregar_("participantes", lista.map((p, i) => ({
@@ -277,20 +306,98 @@ function crearGrupo_(b) {
     regalaA: "",
     mailSorteo: "",
     mailFinal: "",
-    visita: ""
+    visita: "",
+    gustos: "",
+    noGustos: "",
+    anotado: new Date(),
+    origen: ORIGEN_ORGANIZADOR,
+    baja: ""
   })));
   if (b.novedades === true) agregarNovedad_(org.nombre, org.mail, "Organizó un amigo invisible");
   cache.put(claveLimite, String(armados + 1), 21600);
 
-  const r = enviar_(org.mail, "Confirmá el amigo invisible «" + grupo.nombre + "»", mailConfirmacion_(grupo, lista.length));
+  const r = enviar_(org.mail, "Tu amigo invisible «" + grupo.nombre + "»: el link para invitar y tu panel", mailConfirmacion_(grupo));
   if (r !== "ok") return { status: r === "sin_cuota" ? "sin_cuota" : "error_mail" };
-  return { status: "ok" };
+  return { status: "ok", invitacion: grupo.invitacion };
 }
 
 function verOrganizador_(b) {
   const g = grupoPorCodigo_(b.codigo);
   if (!g) return { status: "no_encontrado" };
   return Object.assign({ status: "ok" }, vistaOrganizador_(g));
+}
+
+// El organizador suma a alguien a mano (el que no tiene WhatsApp, por ejemplo) antes del sorteo
+function agregarParticipante_(b) {
+  const g = grupoPorCodigo_(b.codigo);
+  if (!g) return { status: "no_encontrado" };
+  if (!inscripcionAbierta_(g)) return { status: "cerrado" };
+  const p = anotar_(g, { nombre: b.nombre, mail: b.mail }, ORIGEN_ORGANIZADOR, b.pedido);
+  if (p.status) return p;
+  return Object.assign({ status: "ok" }, vistaOrganizador_(g));
+}
+
+// Saca a alguien antes del sorteo. La fila no se borra: queda con la fecha de baja, como registro.
+function sacarParticipante_(b) {
+  const g = grupoPorCodigo_(b.codigo);
+  if (!g) return { status: "no_encontrado" };
+  if (g.estado !== ESTADO_PENDIENTE) return { status: "cerrado" };
+  const p = participantesDe_(g.id).find((x) => x.id === String(b.participante || ""));
+  if (p) actualizar_("participantes", p._fila, { baja: new Date() });
+  return Object.assign({ status: "ok" }, vistaOrganizador_(g));
+}
+
+// Suma a alguien a un grupo que todavía no se sorteó: devuelve su fila, o { status } con el motivo.
+// Con el mismo "pedido" (un reintento) devuelve la fila que ya había guardado.
+function anotar_(g, datos, origen, pedidoCrudo) {
+  const cache = CacheService.getScriptCache();
+  const pedido = texto_(pedidoCrudo, 40);
+  const codigoPrevio = pedido ? cache.get("anotar:" + pedido) : null;
+  const previo = codigoPrevio ? participantePorCodigo_(codigoPrevio) : null;
+  if (previo && previo.grupo === g.id) return previo;
+
+  const nombre = texto_(datos.nombre, 60);
+  const mail = mail_(datos.mail);
+  const gustos = lista_(datos.gustos);
+  const noGustos = lista_(datos.noGustos);
+  if (!nombre) return invalido_("nombre");
+  if (!mailValido_(mail)) return invalido_("mail");
+  // El nombre y los gustos llegan en los mails a otra gente: sin links
+  if ([nombre].concat(gustos, noGustos).some(tieneEnlace_)) return invalido_("enlace");
+
+  const todos = leer_("participantes").filter((p) => p.grupo === g.id);
+  const activos = todos.filter((p) => !p.baja);
+  if (activos.some((p) => p.mail === mail)) return { status: "ya_anotado" };
+  if (activos.some((p) => normalizar_(p.nombre) === normalizar_(nombre))) return invalido_("nombreRepetido", nombre);
+  if (activos.length >= CONFIG.MAX_PARTICIPANTES) return { status: "completo" };
+
+  const campos = {
+    nombre: nombre,
+    codigo: nuevoCodigo_(),
+    gustos: gustos.join("\n"),
+    noGustos: noGustos.join("\n"),
+    anotado: new Date(),
+    origen: origen,
+    baja: ""
+  };
+  // Si lo habían sacado y se vuelve a anotar, sigue en su misma fila (con un código nuevo)
+  let p = todos.find((x) => x.mail === mail);
+  if (p) {
+    actualizar_("participantes", p._fila, campos);
+  } else {
+    p = Object.assign({
+      grupo: g.id,
+      id: g.id + "-" + (todos.length + 1),
+      mail: mail,
+      regalaA: "",
+      mailSorteo: "",
+      mailFinal: "",
+      visita: ""
+    }, campos);
+    agregar_("participantes", p);
+  }
+  if (pedido) cache.put("anotar:" + pedido, p.codigo, 900);
+  return p;
 }
 
 // Sortea y le manda a cada uno su mail. Si se corta la espera de la Netlify Function, el sorteo ya quedó
@@ -302,6 +409,7 @@ function sortear_(b) {
   if (g.fecha < hoy_()) return { status: "fecha_vencida" };
 
   const ps = participantesDe_(g.id);
+  if (ps.length < CONFIG.MIN_PARTICIPANTES) return { status: "faltan_participantes" };
   const pares = sortearPares_(ps.map((p) => p.id));
   ps.forEach((p) => actualizar_("participantes", p._fila, { regalaA: pares[p.id] }));
   actualizar_("grupos", g._fila, { estado: ESTADO_ACTIVO, sorteado: new Date() });
@@ -330,12 +438,23 @@ function reenviarParticipante_(b) {
 }
 
 function vistaOrganizador_(g) {
+  const abierto = inscripcionAbierta_(g);
+  // Los grupos armados antes de que existiera el link de invitación no lo traen: se crea al entrar al panel
+  if (abierto && !g.invitacion) actualizar_("grupos", g._fila, { invitacion: nuevoCodigo_() });
+  const ps = participantesDe_(g.id);
+  const yo = ps.find((p) => p.mail === g.mailOrganizador);
   return {
     grupo: vistaGrupo_(g),
-    participantes: participantesDe_(g.id).map((p) => ({
+    invitacion: abierto ? g.invitacion : "",
+    miCodigo: yo ? yo.codigo : "",   // si el organizador juega: su propia página, para completar su perfil
+    limites: { minimo: CONFIG.MIN_PARTICIPANTES, maximo: CONFIG.MAX_PARTICIPANTES },
+    participantes: ps.map((p) => ({
       id: p.id,
       nombre: p.nombre,
       mail: p.mail,
+      esOrganizador: p.mail === g.mailOrganizador,
+      porLink: p.origen === ORIGEN_LINK,
+      conPerfil: tienePerfil_(p),
       mailEnviado: p.mailSorteo instanceof Date,
       mailError: typeof p.mailSorteo === "string" && p.mailSorteo !== "",
       entro: p.visita instanceof Date
@@ -344,14 +463,61 @@ function vistaOrganizador_(g) {
 }
 
 // ============================================================
+//  INVITACIÓN (el link que el organizador pasa por WhatsApp)
+// ============================================================
+function verInvitacion_(b) {
+  const g = grupoPorInvitacion_(b.codigo);
+  if (!g) return { status: "no_encontrado" };
+  const abierto = inscripcionAbierta_(g);
+  const ps = abierto ? participantesDe_(g.id) : [];
+  return {
+    status: "ok",
+    grupo: vistaGrupo_(g),
+    abierto: abierto,
+    anotados: ps.map((p) => p.nombre),
+    lugares: Math.max(CONFIG.MAX_PARTICIPANTES - ps.length, 0),
+    limites: { gustos: CONFIG.GUSTOS_MAX, largoGusto: CONFIG.LARGO_GUSTO }
+  };
+}
+
+// Se anota solo. No se le manda mail (la cuota es para el sorteo): la página guarda su código en ese
+// navegador, y si lo pierde lo pide con su mail en "¿Perdiste tu link?".
+function sumarse_(b) {
+  const g = grupoPorInvitacion_(b.codigo);
+  if (!g) return { status: "no_encontrado" };
+  if (!inscripcionAbierta_(g)) return { status: "cerrado" };
+  const p = anotar_(g, b, ORIGEN_LINK, b.pedido);
+  if (p.status) return p;
+  if (b.novedades === true) agregarNovedad_(p.nombre, p.mail, "Se anotó en un amigo invisible");
+  return { status: "ok", codigo: p.codigo };
+}
+
+function inscripcionAbierta_(g) {
+  return g.estado === ESTADO_PENDIENTE && g.fecha >= hoy_();
+}
+
+// ============================================================
 //  PARTICIPANTE
 // ============================================================
+// Antes del sorteo también hay página: ahí espera y completa su perfil
 function verEstado_(b) {
   const p = participantePorCodigo_(b.codigo);
   const g = p && grupoPorId_(p.grupo);
   if (!g) return { status: "no_encontrado" };
-  if (g.estado === ESTADO_PENDIENTE) return { status: "no_sorteado" };
   actualizar_("participantes", p._fila, { visita: new Date() });
+  return Object.assign({ status: "ok" }, vistaParticipante_(g, p));
+}
+
+// Lo que le gusta y lo que no. Se puede cambiar hasta que termina el juego: lo ve quien le regala.
+function guardarPerfil_(b) {
+  const p = participantePorCodigo_(b.codigo);
+  const g = p && grupoPorId_(p.grupo);
+  if (!g) return { status: "no_encontrado" };
+  if (estadoJuego_(g) === "terminado") return { status: "juego_terminado" };
+  const gustos = lista_(b.gustos);
+  const noGustos = lista_(b.noGustos);
+  if (gustos.concat(noGustos).some(tieneEnlace_)) return invalido_("enlace");
+  actualizar_("participantes", p._fila, { gustos: gustos.join("\n"), noGustos: noGustos.join("\n") });
   return Object.assign({ status: "ok" }, vistaParticipante_(g, p));
 }
 
@@ -447,7 +613,7 @@ function reenviarLinks_(b) {
 
   const grupos = indexar_(leer_("grupos"));
   const comoParticipante = leer_("participantes")
-    .filter((p) => p.mail === mail && grupos[p.grupo] && grupos[p.grupo].estado !== ESTADO_PENDIENTE)
+    .filter((p) => p.mail === mail && !p.baja && grupos[p.grupo])
     .map((p) => ({ grupo: grupos[p.grupo], link: linkParticipante_(grupos[p.grupo], p) }));
   const comoOrganizador = leer_("grupos")
     .filter((g) => g.mailOrganizador === mail)
@@ -471,6 +637,7 @@ function contextoDeJuego_(codigo) {
 }
 
 // Lo que ve cada uno en su página. Nunca dice quién mandó las pistas que recibe, salvo cuando terminó.
+// Antes del sorteo no hay a quién regalarle ni mensajes: solo el grupo, los anotados y su perfil.
 function vistaParticipante_(g, p) {
   const ps = participantesDe_(g.id);
   const porId = indexar_(ps);
@@ -491,10 +658,22 @@ function vistaParticipante_(g, p) {
 
   return {
     grupo: vistaGrupo_(g),
-    yo: { nombre: p.nombre, novedades: quiereNovedades_(p.mail) },
+    yo: {
+      nombre: p.nombre,
+      organiza: p.mail === g.mailOrganizador,
+      novedades: quiereNovedades_(p.mail),
+      perfil: perfil_(p)
+    },
     leRegalo: leRegalo ? leRegalo.nombre : "",
+    perfilDeQuienRegalo: leRegalo ? perfil_(leRegalo) : null,
     participantes: ps.filter((x) => x.id !== p.id).map((x) => ({ id: x.id, nombre: x.nombre })),
-    limites: { pistas: CONFIG.PISTAS_MAX, intentos: CONFIG.INTENTOS_MAX, largo: CONFIG.LARGO_MENSAJE },
+    limites: {
+      pistas: CONFIG.PISTAS_MAX,
+      intentos: CONFIG.INTENTOS_MAX,
+      largo: CONFIG.LARGO_MENSAJE,
+      gustos: CONFIG.GUSTOS_MAX,
+      largoGusto: CONFIG.LARGO_GUSTO
+    },
     misPistas: ms.filter((m) => m.tipo === TIPO_PISTA && m.de === p.id).map(pista),
     pistasRecibidas: ms.filter((m) => m.tipo === TIPO_PISTA && m.para === p.id).map(pista),
     misIntentos: misIntentos,
@@ -546,7 +725,7 @@ function tareasProgramadas() {
     }
 
     const grupos = indexar_(leer_("grupos"));
-    const participantes = leer_("participantes");
+    const participantes = leer_("participantes").filter((p) => !p.baja); // a los que se sacó no les llega nada
     const porId = indexar_(participantes);
     let hayCuota = true;
 
@@ -701,20 +880,24 @@ function hayCuota_(cuantos) {
   return MailApp.getRemainingDailyQuota() - CONFIG.RESERVA_MAILS >= cuantos;
 }
 
-function mailConfirmacion_(g, cantidad) {
+function mailConfirmacion_(g) {
+  const invitacion = linkInvitacion_(g);
   return envolverMail_({
-    badge: "Amigo invisible • Falta un paso",
-    titulo: 'Confirmá el sorteo de <span style="color:#f6950a;">' + esc_(g.nombre) + "</span>",
+    badge: "Amigo invisible • Tu grupo",
+    titulo: 'Ya está armado <span style="color:#f6950a;">' + esc_(g.nombre) + "</span>",
     cuerpo: saludo_(g.organizador) +
-      "Armaste el amigo invisible <strong>" + esc_(g.nombre) + "</strong> con <strong>" + cantidad +
-      " participantes</strong> e intercambio el <strong>" + fechaLarga_(g.fecha) + "</strong>.<br><br>" +
-      "Entrá, revisá la lista y hacé el sorteo: a cada uno le llega un mail con a quién le regala y el link a su " +
-      "página, donde le puede mandar pistas anónimas y tratar de adivinar quién es su amigo invisible.<br><br>" +
-      "Guardá este mail: el botón es tu acceso de organizador, para ver quién ya entró y reenviarle el mail a quien " +
-      "no lo encuentre. Ni vos vas a ver quién le regala a quién.",
-    boton: boton_("Revisar y sortear", linkOrganizador_(g)),
+      "Armaste el amigo invisible <strong>" + esc_(g.nombre) + "</strong>, con intercambio el <strong>" +
+      fechaLarga_(g.fecha) + "</strong>.<br><br>" +
+      "<strong>1. Pasales este link a los que quieran jugar</strong> (por WhatsApp, por ejemplo). Cada uno se anota " +
+      "con su mail y cuenta qué le gusta y qué no:<br>" +
+      '<a href="' + esc_(invitacion) + '" style="color:#0b78fb; word-break:break-all;">' + esc_(invitacion) + "</a><br><br>" +
+      "<strong>2. Cuando estén todos, entrá a tu panel y hacé el sorteo.</strong> A cada uno le llega un mail con a " +
+      "quién le regala y el link a su página, donde le puede mandar pistas anónimas y tratar de adivinar quién es su " +
+      "amigo invisible. En el panel también podés sumar a alguien a mano o sacar a quien no corresponda.<br><br>" +
+      "Guardá este mail: el botón es tu acceso de organizador. Ni vos vas a ver quién le regala a quién.",
+    boton: boton_("Abrir mi panel", linkOrganizador_(g)),
     pie: "Te llegó porque armaste un amigo invisible en wearesrv.com con este mail. Si no fuiste vos, ignoralo: " +
-      "sin tu confirmación no se le manda nada a nadie."
+      "si nadie entra al panel, no se sortea ni se le manda nada a nadie."
   });
 }
 
@@ -726,12 +909,19 @@ function mailSorteo_(g, p, destinatario) {
     cuerpo: saludo_(p.nombre) +
       (esOrganizador
         ? "Ya se hizo el sorteo del amigo invisible <strong>" + esc_(g.nombre) + "</strong>. "
-        : esc_(g.organizador) + " te sumó al amigo invisible <strong>" + esc_(g.nombre) + "</strong> y ya se hizo el sorteo. ") +
+        : p.origen === ORIGEN_LINK
+          ? "Te anotaste en el amigo invisible <strong>" + esc_(g.nombre) + "</strong> de " + esc_(g.organizador) +
+            " y ya se hizo el sorteo. "
+          : esc_(g.organizador) + " te sumó al amigo invisible <strong>" + esc_(g.nombre) + "</strong> y ya se hizo el sorteo. ") +
       'Te toca regalarle a <strong style="color:#f6950a;">' + esc_(destinatario.nombre) + "</strong>. Que no se entere nadie.<br><br>" +
       datosIntercambio_(g) +
+      gustosHtml_(destinatario) +
       "En tu página le podés mandar a " + esc_(destinatario.nombre) + " hasta <strong>" + CONFIG.PISTAS_MAX +
       " pistas anónimas</strong> en todo el juego, y te las puede contestar sin saber que sos vos. A vos también te " +
       "va a mandar pistas tu amigo invisible: tenés <strong>" + CONFIG.INTENTOS_MAX + " intentos</strong> para adivinar quién es.<br><br>" +
+      (tienePerfil_(p)
+        ? ""
+        : "Todavía no contaste qué te gusta y qué no: completalo en tu página, así tu amigo invisible sabe por dónde ir.<br><br>") +
       "El link es solo tuyo: no lo reenvíes, que con él cualquiera ve a quién le regalás.",
     boton: boton_("Entrar a mi página", linkParticipante_(g, p)),
     pie: piePartida_(g, p)
@@ -827,14 +1017,31 @@ function datosIntercambio_(g) {
     (g.presupuesto ? "<strong>Presupuesto:</strong> " + esc_(g.presupuesto) + "<br>" : "") + "<br>";
 }
 
+// Lo que contó de sí mismo aquel a quien le toca regalarle
+function gustosHtml_(p) {
+  const perfil = perfil_(p);
+  if (!perfil.gustos.length && !perfil.noGustos.length) {
+    return esc_(p.nombre) + " todavía no contó qué le gusta y qué no: cuando lo haga, lo vas a ver en tu página.<br><br>";
+  }
+  const renglon = (titulo, cosas) =>
+    cosas.length ? "<strong>" + titulo + ":</strong> " + cosas.map((c) => esc_(c)).join(", ") + "<br>" : "";
+  return renglon("Le gusta", perfil.gustos) + renglon("No le gusta", perfil.noGustos) + "<br>";
+}
+
 function piePartida_(g, p) {
-  return p.mail === g.mailOrganizador
-    ? "Te llegó porque armaste el amigo invisible «" + esc_(g.nombre) + "» en wearesrv.com."
+  if (p.mail === g.mailOrganizador) return "Te llegó porque armaste el amigo invisible «" + esc_(g.nombre) + "» en wearesrv.com.";
+  return p.origen === ORIGEN_LINK
+    ? "Te llegó porque te anotaste en el amigo invisible «" + esc_(g.nombre) + "» en wearesrv.com."
     : "Te llegó porque " + esc_(g.organizador) + " te sumó al amigo invisible «" + esc_(g.nombre) + "» en wearesrv.com.";
 }
 
 function linkParticipante_(g, p) {
   return paginaDe_(g) + "#c=" + p.codigo;
+}
+
+// El link para anotarse: es el que se pasa por WhatsApp
+function linkInvitacion_(g) {
+  return paginaDe_(g) + "#g=" + g.invitacion;
 }
 
 function linkOrganizador_(g) {
@@ -937,7 +1144,8 @@ function envolverMail_(m) {
 function textoPlano_(html) {
   return String(html)
     .replace(/<(head|style)[\s\S]*?<\/\1>/gi, "")
-    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (todo, link, texto) => texto.trim() + ": " + link)
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (todo, link, texto) =>
+      (texto.trim() === link ? link : texto.trim() + ": " + link))
     .replace(/<li[^>]*>/gi, "- ")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/(p|tr|div|li|ul)>/gi, "\n")
@@ -959,17 +1167,37 @@ function textoPlano_(html) {
 // ============================================================
 // Lo leído en esta ejecución: cada pedido vuelve a leer la planilla (corre siempre con el lock)
 let memo_ = {};
+let hojas_ = {};
 
 function hoja_(clave) {
+  if (hojas_[clave]) return hojas_[clave];
   const def = TABLAS[clave];
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let hoja = ss.getSheetByName(def.hoja);
-  if (hoja) return hoja;
-  hoja = ss.insertSheet(def.hoja);
-  hoja.getRange(1, 1, 1, def.columnas.length).setValues([def.columnas.map((c) => c[1])]).setFontWeight("bold");
-  hoja.setFrozenRows(1);
-  (def.texto || []).forEach((k) => hoja.getRange(1, columna_(def, k), hoja.getMaxRows(), 1).setNumberFormat("@"));
+  if (hoja) {
+    completarColumnas_(hoja, def);
+  } else {
+    hoja = ss.insertSheet(def.hoja);
+    hoja.getRange(1, 1, 1, def.columnas.length).setValues([def.columnas.map((c) => c[1])]).setFontWeight("bold");
+    hoja.setFrozenRows(1);
+    (def.texto || []).forEach((k) => hoja.getRange(1, columna_(def, k), hoja.getMaxRows(), 1).setNumberFormat("@"));
+  }
+  hojas_[clave] = hoja;
   return hoja;
+}
+
+// A una hoja que ya existía le agrega las columnas que se sumaron después (van al final de la tabla):
+// pone el encabezado donde falta y deja como texto las que lo son. Lo ya cargado no se toca.
+function completarColumnas_(hoja, def) {
+  const total = def.columnas.length;
+  const faltan = total - hoja.getMaxColumns();
+  if (faltan > 0) hoja.insertColumnsAfter(hoja.getMaxColumns(), faltan);
+  const encabezados = hoja.getRange(1, 1, 1, total).getValues()[0];
+  def.columnas.forEach((c, j) => {
+    if (encabezados[j] !== "") return;
+    hoja.getRange(1, j + 1).setValue(c[1]).setFontWeight("bold");
+    if ((def.texto || []).indexOf(c[0]) !== -1) hoja.getRange(1, j + 1, hoja.getMaxRows(), 1).setNumberFormat("@");
+  });
 }
 
 function columna_(def, clave) {
@@ -1044,13 +1272,19 @@ function grupoPorId_(id) {
   return leer_("grupos").find((g) => g.id === id) || null;
 }
 
+function grupoPorInvitacion_(codigo) {
+  const c = String(codigo || "");
+  return c ? leer_("grupos").find((g) => g.invitacion === c) : null;
+}
+
+// Los que el organizador sacó (con fecha de baja) no juegan: su link deja de andar
 function participantePorCodigo_(codigo) {
   const c = String(codigo || "");
-  return c ? leer_("participantes").find((p) => p.codigo === c) : null;
+  return c ? leer_("participantes").find((p) => p.codigo === c && !p.baja) : null;
 }
 
 function participantesDe_(grupoId) {
-  return leer_("participantes").filter((p) => p.grupo === grupoId);
+  return leer_("participantes").filter((p) => p.grupo === grupoId && !p.baja);
 }
 
 function mensajesDe_(grupoId) {
@@ -1161,6 +1395,25 @@ function mensaje_(valor) {
     .replace(/\n{3,}/g, "\n\n")
     .trim()
     .slice(0, CONFIG.LARGO_MENSAJE);
+}
+
+// Las cosas que le gustan (o que no): hasta CONFIG.GUSTOS_MAX textos cortos, sin los vacíos
+function lista_(valor) {
+  return (Array.isArray(valor) ? valor : [])
+    .slice(0, 12)
+    .map((x) => texto_(x, CONFIG.LARGO_GUSTO))
+    .filter((x) => x)
+    .slice(0, CONFIG.GUSTOS_MAX);
+}
+
+// En la planilla van en una celda, una por renglón
+function perfil_(p) {
+  const partir = (celda) => String(celda || "").split("\n").map((x) => x.trim()).filter((x) => x);
+  return { gustos: partir(p.gustos), noGustos: partir(p.noGustos) };
+}
+
+function tienePerfil_(p) {
+  return !!(p.gustos || p.noGustos);
 }
 
 function mail_(valor) {

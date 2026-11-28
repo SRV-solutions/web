@@ -5,6 +5,7 @@ import {
   LuCalendarDays,
   LuCircleCheck,
   LuGift,
+  LuHourglass,
   LuPartyPopper,
   LuRefreshCw,
   LuReply,
@@ -15,16 +16,20 @@ import {
 import styles from "./style.module.css";
 import { codigoGuardado, olvidarCodigo } from "./sesion";
 import { cuando, diasEntre, fechaLarga, llamar, mensajeDe, nuevoPedido } from "./api";
+import { EditorPerfil, Gustos, tieneAlgo } from "./Perfil";
 
 // Errores después de los cuales conviene volver a pedir el estado (otra pestaña o el cierre del juego
 // pueden haber cambiado algo)
 const RECARGAR_SI = ["sin_pistas", "sin_intentos", "ya_adivinaste", "ya_respondida", "juego_terminado"];
 
-// La página de cada participante (link #c=... del mail del sorteo)
+// La página de cada participante: llega a ella al anotarse con el link de invitación (queda guardada en su
+// navegador) y desde el link #c=... del mail del sorteo. Antes del sorteo espera y completa su perfil.
 export default function Participante({ ir }) {
   const codigo = codigoGuardado("c");
   const [d, setD] = useState(null);
-  const [carga, setCarga] = useState(codigo ? "cargando" : "sinCodigo"); // cargando | listo | error | sinCodigo | noSorteado
+  const [carga, setCarga] = useState(codigo ? "cargando" : "sinCodigo"); // cargando | listo | error | sinCodigo
+  // "Tu perfil" va arriba si al entrar está vacío, y abajo si ya lo completó: no cambia de lugar al guardarlo
+  const perfilArriba = useRef(null);
   const [error, setError] = useState("");
 
   const cargar = useCallback(async () => {
@@ -36,8 +41,6 @@ export default function Participante({ ir }) {
     } else if (r.status === "no_encontrado") {
       olvidarCodigo("c");
       setCarga("sinCodigo");
-    } else if (r.status === "no_sorteado") {
-      setCarga("noSorteado");
     } else {
       setError(mensajeDe(r.status));
       setCarga((actual) => (actual === "listo" ? actual : "error"));
@@ -85,14 +88,6 @@ export default function Participante({ ir }) {
       </div>
     );
   }
-  if (carga === "noSorteado") {
-    return (
-      <div className={styles.panel}>
-        <h1 className={styles.panelTitulo}>Todavía no se hizo el sorteo</h1>
-        <p className={styles.ayuda}>Cuando el organizador lo haga, te llega un mail con a quién le regalás.</p>
-      </div>
-    );
-  }
   if (carga === "cargando") return <p className={styles.cargando}>Cargando tu página...</p>;
   if (carga === "error") {
     return (
@@ -105,13 +100,14 @@ export default function Participante({ ir }) {
     );
   }
 
-  const { grupo, yo, leRegalo, limites, misPistas, pistasRecibidas, intentosSobreMi, final } = d;
+  const { grupo, yo, leRegalo, perfilDeQuienRegalo, limites, misPistas, pistasRecibidas, intentosSobreMi, final } = d;
   const activo = grupo.estado === "activo";
   const faltan = diasEntre(grupo.hoy, grupo.fecha);
   const pistasQuedan = limites.pistas - misPistas.length;
   const descubierto = intentosSobreMi.some((i) => i.acierto);
+  if (perfilArriba.current === null) perfilArriba.current = !tieneAlgo(yo.perfil);
 
-  return (
+  const cabecera = (
     <>
       <div className={styles.volver}>
         <button type="button" className={styles.btnLink} onClick={() => ir("inicio")}>
@@ -128,6 +124,70 @@ export default function Participante({ ir }) {
       <h1 className={styles.title}>
         Hola, <span className={styles.orange}>{yo.nombre}</span>
       </h1>
+    </>
+  );
+  const datosDelIntercambio = (
+    <p className={styles.destacadoDatos}>
+      <span>
+        <Icono de={LuCalendarDays} /> {fechaLarga(grupo.fecha)} ·{" "}
+        {faltan <= 0 ? "es hoy" : faltan === 1 ? "es mañana" : `faltan ${faltan} días`}
+      </span>
+      {grupo.presupuesto && (
+        <span>
+          <Icono de={LuWallet} /> {grupo.presupuesto}
+        </span>
+      )}
+    </p>
+  );
+
+  // Antes del sorteo: está anotado, espera y completa su perfil
+  if (grupo.estado === "pendiente") {
+    const anotados = [yo.nombre, ...d.participantes.map((p) => p.nombre)];
+    return (
+      <>
+        {cabecera}
+        <div className={styles.destacado}>
+          <p className={styles.destacadoEtiqueta}>
+            <Icono de={LuHourglass} /> Ya estás en el grupo
+          </p>
+          <p className={styles.destacadoNombre}>Falta el sorteo</p>
+          {datosDelIntercambio}
+          <p className={styles.destacadoTexto}>
+            {yo.organiza
+              ? "Cuando hagas el sorteo desde tu panel, te llega un mail con a quién le regalás."
+              : `Cuando ${grupo.organizador} haga el sorteo, te llega un mail con a quién le regalás.`}
+          </p>
+        </div>
+
+        <EditorPerfil perfil={yo.perfil} hacer={hacer} />
+
+        <div className={styles.panel}>
+          <h2 className={styles.panelTitulo}>
+            {anotados.length === 1 ? "Por ahora estás solo vos" : `Ya son ${anotados.length}`}
+          </h2>
+          <div className={styles.anotados}>
+            {anotados.map((nombre) => (
+              <span key={nombre} className={styles.gusto}>
+                {nombre}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.panel}>
+          <Novedades acepta={yo.novedades} hacer={hacer} />
+          <p className={styles.ayuda}>
+            Tu página queda guardada en este navegador. Para entrar desde otro dispositivo, pedí tu link con tu mail
+            en «¿Perdiste tu link?», en el inicio.
+          </p>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {cabecera}
 
       {final ? (
         <div className={styles.destacado}>
@@ -157,19 +217,18 @@ export default function Participante({ ir }) {
             <Icono de={LuGift} /> Te toca regalarle a
           </p>
           <p className={styles.destacadoNombre}>{leRegalo}</p>
-          <p className={styles.destacadoDatos}>
-            <span>
-              <Icono de={LuCalendarDays} /> {fechaLarga(grupo.fecha)} ·{" "}
-              {faltan <= 0 ? "es hoy" : faltan === 1 ? "es mañana" : `faltan ${faltan} días`}
-            </span>
-            {grupo.presupuesto && (
-              <span>
-                <Icono de={LuWallet} /> {grupo.presupuesto}
-              </span>
-            )}
-          </p>
+          {datosDelIntercambio}
+          {tieneAlgo(perfilDeQuienRegalo) ? (
+            <Gustos perfil={perfilDeQuienRegalo} />
+          ) : (
+            <p className={styles.destacadoTexto}>
+              {leRegalo} todavía no contó qué le gusta y qué no. Cuando lo haga, aparece acá.
+            </p>
+          )}
         </div>
       )}
+
+      {activo && perfilArriba.current && <EditorPerfil perfil={yo.perfil} hacer={hacer} />}
 
       <div className={styles.columnas}>
         <section className={styles.panel}>
@@ -277,6 +336,8 @@ export default function Participante({ ir }) {
       </div>
 
       <Adivinar d={d} activo={activo} hacer={hacer} />
+
+      {activo && !perfilArriba.current && <EditorPerfil perfil={yo.perfil} hacer={hacer} />}
 
       <div className={styles.panel}>
         <Novedades acepta={yo.novedades} hacer={hacer} />

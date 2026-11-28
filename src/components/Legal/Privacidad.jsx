@@ -37,8 +37,9 @@ export default function Privacidad() {
           </li>
           <li>
             <strong>Los del amigo invisible:</strong> el nombre y el mail de quien lo organiza y de cada participante
-            (los carga quien organiza, que tiene que contar con el acuerdo de cada uno), y las pistas, respuestas e
-            intentos de adivinar que se mandan durante el juego.
+            (se anota cada uno, o lo suma quien organiza, que tiene que contar con su acuerdo), lo que cada uno cuenta
+            que le gusta y que no (lo ve solo quien le regala), y las pistas, respuestas e intentos de adivinar que
+            se mandan durante el juego.
           </li>
           <li>
             <strong>Los de la compra:</strong> Mercado Pago procesa el pago y nos informa el estado, el monto y el mail

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Icono from "../Icono";
-import { LuArrowLeft, LuCircleCheck, LuLightbulb, LuMail, LuSearch, LuUsers } from "react-icons/lu";
+import { LuArrowLeft, LuCircleCheck, LuLightbulb, LuMail, LuUserPlus, LuUsers } from "react-icons/lu";
 import styles from "./style.module.css";
 import CrearGrupo from "./CrearGrupo";
 import { codigoGuardado } from "./sesion";
@@ -34,36 +34,42 @@ export default function Inicio({ ir }) {
         Amigo invisible <span className={styles.orange}>online</span>
       </h1>
       <p className={styles.lead}>
-        Cargá a los que participan y nosotros hacemos el sorteo: a cada uno le llega un mail con a quién le regala.
-        Después, cada uno le puede mandar hasta {PISTAS_MAX} pistas anónimas a quien le tocó, que se las puede
-        contestar, y todos tratan de adivinar quién es su amigo invisible.
+        Armá el grupo y pasá el link por WhatsApp: cada uno se anota solo y cuenta qué le gusta y qué no. Cuando
+        están todos, hacés el sorteo y a cada uno le llega un mail con a quién le regala. Después, cada uno le
+        puede mandar hasta {PISTAS_MAX} pistas anónimas a quien le tocó, y todos tratan de adivinar quién es su
+        amigo invisible.
       </p>
 
       <ol className={styles.pasos}>
         <li className={styles.paso}>
           <Icono de={LuUsers} className={styles.pasoIcono} />
           <h2>Armá el grupo</h2>
-          <p>Nombre, fecha del intercambio, presupuesto y el mail de cada uno. Te llega un mail para confirmar.</p>
+          <p>
+            Nombre, fecha del intercambio y presupuesto. Te damos un link para pasar por WhatsApp: no hace falta
+            cargar a nadie.
+          </p>
+        </li>
+        <li className={styles.paso}>
+          <Icono de={LuUserPlus} className={styles.pasoIcono} />
+          <h2>Cada uno se anota</h2>
+          <p>
+            Con su mail, y cuenta tres cosas que le gustan y tres que no, así quien le regale sabe por dónde ir.
+          </p>
         </li>
         <li className={styles.paso}>
           <Icono de={LuMail} className={styles.pasoIcono} />
           <h2>Sorteo por mail</h2>
-          <p>A cada uno le llega a quién le regala y el link a su página. Ni el organizador sabe a quién le tocó quién.</p>
-        </li>
-        <li className={styles.paso}>
-          <Icono de={LuLightbulb} className={styles.pasoIcono} />
-          <h2>Pistas anónimas</h2>
           <p>
-            Cada uno tiene {PISTAS_MAX} pistas para todo el juego. Quien las recibe las puede contestar sin saber de
-            quién vienen.
+            Cuando están todos, hacés el sorteo: a cada uno le llega a quién le regala y el link a su página. Ni el
+            organizador sabe a quién le tocó quién.
           </p>
         </li>
         <li className={styles.paso}>
-          <Icono de={LuSearch} className={styles.pasoIcono} />
-          <h2>Adiviná quién es</h2>
+          <Icono de={LuLightbulb} className={styles.pasoIcono} />
+          <h2>Pistas y a adivinar</h2>
           <p>
-            Tenés {INTENTOS_MAX} intentos para descubrir a tu amigo invisible. El día después del intercambio, a todos
-            les llega cómo quedó el sorteo.
+            Cada uno tiene {PISTAS_MAX} pistas anónimas para todo el juego y {INTENTOS_MAX} intentos para descubrir a
+            su amigo invisible. El día después del intercambio, a todos les llega cómo quedó el sorteo.
           </p>
         </li>
       </ol>
@@ -77,15 +83,30 @@ export default function Inicio({ ir }) {
         <details>
           <summary>¿Hay que crear una cuenta?</summary>
           <p>
-            No. A cada uno le llega por mail un link que es solo suyo y con eso entra a su página. Si lo pierde, lo
-            pide de nuevo con su mail en «¿Perdiste tu link?».
+            No. Cada uno se anota con su nombre y su mail desde el link del grupo, y el día del sorteo le llega por
+            mail un link que es solo suyo para entrar a su página. Si lo pierde, lo pide de nuevo con su mail en
+            «¿Perdiste tu link?».
+          </p>
+        </details>
+        <details>
+          <summary>¿Y si alguien no puede anotarse solo?</summary>
+          <p>
+            Lo suma el organizador desde su panel, con su nombre y su mail. También puede sacar a quien se anotó por
+            error, siempre antes del sorteo.
+          </p>
+        </details>
+        <details>
+          <summary>¿Quién ve lo que me gusta y lo que no?</summary>
+          <p>
+            Solo tu amigo invisible: la persona a la que le tocó regalarte. Lo podés completar o cambiar desde tu
+            página hasta el día del intercambio.
           </p>
         </details>
         <details>
           <summary>¿El organizador ve quién le regala a quién?</summary>
           <p>
-            No. Desde su panel ve quién ya entró a su página y le puede reenviar el mail a quien no lo encuentre, pero
-            el sorteo es secreto para todos hasta el final.
+            No. Desde su panel ve quién se anotó, quién ya entró a su página y le puede reenviar el mail a quien no
+            lo encuentre, pero el sorteo es secreto para todos hasta el final.
           </p>
         </details>
         <details>

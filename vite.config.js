@@ -20,7 +20,8 @@ function funcionLocal(nombre, prefijo, claves) {
     apply: 'serve',
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), prefijo);
-      for (const k of claves) process.env[k] ??= env[k];
+      // Solo las que están: asignarle undefined a process.env lo guarda como el texto "undefined"
+      for (const k of claves) if (env[k]) process.env[k] ??= env[k];
       server.middlewares.use(`/.netlify/functions/${nombre}`, async (req, res) => {
         let body = '';
         for await (const parte of req) body += parte;

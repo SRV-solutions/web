@@ -17,9 +17,12 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
   también se edita a mano.
 - Amigo invisible (`/amigo-invisible`): todo el juego está en `appscript-amigo-invisible.gs`, un proyecto de Apps
   Script aparte con su propia Sheet. La página le habla por `netlify/functions/amigo-invisible.js`
-  (`AMIGO_WEBHOOK_URL` y `AMIGO_WEBHOOK_SECRET`; con esas dos en `.env` también anda con `npm run dev`). Las reglas
-  (5 pistas, 3 intentos) están en el `CONFIG` del script y repetidas en `src/components/AmigoInvisible/reglas.js`.
-  No se borra ningún mail: todo queda en la planilla como registro de quienes lo usaron.
+  (`AMIGO_WEBHOOK_URL` y `AMIGO_WEBHOOK_SECRET`; con esas dos en `.env` también anda con `npm run dev`). El
+  organizador arma el grupo y pasa el link de invitación (`#g=`): cada uno se anota solo y completa su perfil (qué
+  le gusta y qué no), que ve quien le regala. Las reglas (5 pistas, 3 intentos, 3 gustos) están en el `CONFIG` del
+  script y repetidas en `src/components/AmigoInvisible/reglas.js`. No se borra ningún mail: todo queda en la
+  planilla como registro de quienes lo usaron (a quien el organizador saca se le pone fecha de baja). Una columna
+  nueva va al final de su tabla en `TABLAS`: el script la agrega sola a la planilla.
 - GestiónCoop (`/gestioncoop`): cada pedido de demo o cotización manda dos mails con Resend
   (`netlify/functions/gestioncoop.js`, ruta `/api/gestioncoop`): el aviso a `LEADS_DESTINO` (hoy
   marcos.schmite@gmail.com) y la confirmación a quien lo pidió, en nombre de SRV. Variables de Netlify:

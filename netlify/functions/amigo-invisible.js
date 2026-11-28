@@ -20,6 +20,8 @@ const TIMEOUT_MS = 9000;
 
 const LARGO_MENSAJE = 400; // igual a CONFIG.LARGO_MENSAJE del Apps Script
 const MAX_PARTICIPANTES = 30; // igual a CONFIG.MAX_PARTICIPANTES
+const GUSTOS_MAX = 3; // igual a CONFIG.GUSTOS_MAX
+const LARGO_GUSTO = 60; // igual a CONFIG.LARGO_GUSTO
 
 const CODIGO = /^[a-f0-9]{32}$/;
 const ID = /^[A-Z0-9-]{1,24}$/;
@@ -58,6 +60,18 @@ const mail = (valor, campo, detalle) => {
   if (!emailValido(m)) throw new Invalido(campo, detalle);
   return m;
 };
+const nombre = (valor) => {
+  const n = limpiar(valor, 60);
+  if (!n) throw new Invalido("nombre");
+  return n;
+};
+// Las cosas que le gustan (o que no) del perfil: textos cortos, sin los vacíos
+const gustos = (valor) =>
+  (Array.isArray(valor) ? valor : [])
+    .slice(0, 12)
+    .map((x) => limpiar(x, LARGO_GUSTO))
+    .filter(Boolean)
+    .slice(0, GUSTOS_MAX);
 
 // Los links de los mails apuntan al sitio donde se armó el grupo: wearesrv.com, un deploy preview (para probar
 // antes de publicar) o localhost con npm run dev. Sale del host al que llegó el pedido, que Netlify solo atiende
@@ -71,9 +85,10 @@ function sitioDe(event) {
 
 // Cada acción arma lo que le llega al Apps Script. Los mínimos, las fechas y los repetidos los revisa él.
 const ACCIONES = {
+  // La lista de participantes es opcional: lo normal es que cada uno se anote con el link de invitación
   crear: (b, event) => {
-    const nombre = limpiar(b.grupo?.nombre, 60);
-    if (!nombre) throw new Invalido("grupo");
+    const nombreGrupo = limpiar(b.grupo?.nombre, 60);
+    if (!nombreGrupo) throw new Invalido("grupo");
     const fecha = String(b.grupo?.fecha || "");
     if (!FECHA.test(fecha)) throw new Invalido("fecha");
     const organizador = { nombre: limpiar(b.organizador?.nombre, 60) };
@@ -89,7 +104,7 @@ const ACCIONES = {
     });
 
     return {
-      grupo: { nombre, fecha, presupuesto: limpiar(b.grupo?.presupuesto, 40) },
+      grupo: { nombre: nombreGrupo, fecha, presupuesto: limpiar(b.grupo?.presupuesto, 40) },
       organizador,
       participa: b.participa === true,
       participantes,
@@ -99,9 +114,28 @@ const ACCIONES = {
     };
   },
   organizador: (b) => ({ codigo: codigo(b.codigo) }),
+  agregar: (b) => ({
+    codigo: codigo(b.codigo),
+    nombre: nombre(b.nombre),
+    mail: mail(b.mail, "mail"),
+    pedido: pedido(b.pedido),
+  }),
+  sacar: (b) => ({ codigo: codigo(b.codigo), participante: id(b.participante, "participante") }),
   sortear: (b) => ({ codigo: codigo(b.codigo) }),
   reenviarParticipante: (b) => ({ codigo: codigo(b.codigo), participante: id(b.participante, "participante") }),
+  // El link de invitación (#g=...): ver el grupo y anotarse
+  invitacion: (b) => ({ codigo: codigo(b.codigo) }),
+  sumarse: (b) => ({
+    codigo: codigo(b.codigo),
+    nombre: nombre(b.nombre),
+    mail: mail(b.mail, "mail"),
+    gustos: gustos(b.gustos),
+    noGustos: gustos(b.noGustos),
+    novedades: b.novedades === true,
+    pedido: pedido(b.pedido),
+  }),
   estado: (b) => ({ codigo: codigo(b.codigo) }),
+  perfil: (b) => ({ codigo: codigo(b.codigo), gustos: gustos(b.gustos), noGustos: gustos(b.noGustos) }),
   pista: (b) => ({ codigo: codigo(b.codigo), texto: mensaje(b.texto), pedido: pedido(b.pedido) }),
   responder: (b) => ({
     codigo: codigo(b.codigo),

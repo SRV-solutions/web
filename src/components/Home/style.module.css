@@ -25,7 +25,8 @@
   box-sizing: border-box;
 }
 
-.orange { color: var(--naranja-texto); }
+/* .orange va solo en títulos y textos grandes de la landing */
+.orange { color: var(--naranja-titulo); }
 .green { color: var(--verde-texto); }
 .blue { color: var(--azul-texto); }
 
@@ -662,6 +663,7 @@
   height: 2.3rem;
   border-radius: 50%;
   background: var(--verde);
+  color: #ffffff; /* siempre blanco: va sobre el verde, en los dos modos */
   font-weight: 900;
 }
 
@@ -732,6 +734,7 @@
   height: 2.3rem;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--azul), #0650a8);
+  color: #ffffff; /* siempre blanco: va sobre el azul, en los dos modos */
   font-weight: 900;
 }
 
@@ -776,6 +779,7 @@
   height: 3.4rem;
   border-radius: 14px;
   background: var(--azul);
+  color: #ffffff; /* siempre blanco: va sobre el azul, en los dos modos */
   font-family: Consolas, monospace;
   font-weight: 900;
 }

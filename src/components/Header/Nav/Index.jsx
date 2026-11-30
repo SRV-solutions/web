@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 import { LuOrbit } from "react-icons/lu";
 import menuData from "../../../data/menuData";
+import BotonTema from "./BotonTema";
 import styles from "./style.module.css";
 
 // A la derecha de cada opción: la órbita si el curso da cuenta en E-stellarium y la etiqueta NEW
@@ -103,19 +104,24 @@ const Nav = () => {
           </Link>
         </div>
 
-        {/* BOTÓN MÓVIL */}
-        <button
-          className={styles.hamburger_btn}
-          onClick={toggleMobileMenu}
-          aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={mobileMenuOpen}
-          type="button"
-        >
-          {mobileMenuOpen ? <FaTimes /> : <FaBars />}
-        </button>
+        {/* A LA DERECHA, SIEMPRE A LA VISTA: modo claro/oscuro y, en pantallas chicas, el botón del menú */}
+        <div className={styles.acciones}>
+          <BotonTema className={styles.tema_btn} />
+          <button
+            className={styles.hamburger_btn}
+            onClick={toggleMobileMenu}
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="menu-principal"
+            type="button"
+          >
+            {mobileMenuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </div>
 
         {/* CONTENEDOR DESPLEGABLE MÓVIL */}
         <div
+          id="menu-principal"
           className={`${styles.mobile_wrapper} ${
             mobileMenuOpen ? styles.mobile_open : ""
           }`}

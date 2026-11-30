@@ -2,6 +2,8 @@
    Cada color se decide acá una sola vez; los componentes usan solo estas variables. */
 
 :root {
+  color-scheme: dark;
+
   /* Marca: rellenos, bordes y dibujos */
   --azul: #0b78fb;
   --naranja: #f6950a;
@@ -10,6 +12,7 @@
   /* Marca como texto */
   --azul-texto: #0b78fb;
   --naranja-texto: #f6950a;
+  --naranja-titulo: #f6950a;
   --verde-texto: #30a05a;
   --azul-suave: #9fc7ff;
   --azul-etiqueta: #6fb0ff;
@@ -40,4 +43,42 @@
   --sombra-barra: rgba(0, 0, 0, 0.4);
   --sombra-menu: rgba(0, 0, 0, 0.5);
   --constelacion-linea: rgba(159, 199, 255, 0.45);
+}
+
+/* Modo claro: lo pone src/data/tema.js (y el script de index.html) solo en la landing.
+   Los colores de marca como texto van más oscuros para leerse sobre blanco (contraste de 4,5 o más);
+   como relleno, borde o dibujo quedan iguales. */
+:root[data-tema="claro"] {
+  color-scheme: light;
+
+  --azul-texto: #0a62cc;
+  --naranja-texto: #a35200;
+  --naranja-titulo: #d07000; /* solo letra grande (títulos): con 3:1 alcanza y se ve más naranja */
+  --verde-texto: #1d7a43;
+  --azul-suave: #0a55b3;
+  --azul-etiqueta: #0a5bbf;
+  --verde-suave: #1b7340;
+
+  --fondo: #f5f7fa;
+  --superficie: #ffffff;
+  --superficie-hundida: #edf1f6;
+  --barra: #ffffff;
+  --menu: #ffffff;
+  --menu-hover: #f0f4f9;
+  --menu-movil: #f3f6fa;
+
+  --texto: #0f141a;
+  --texto-1: #1f2933;
+  --texto-2: #364152;
+  --texto-3: #4a5565;
+  --texto-4: #566070;
+  --texto-5: #616b7a;
+
+  --borde: #e2e7ee;
+  --borde-frio: #d5dde8;
+  --borde-menu: #dfe5ed;
+  --borde-punteado: #98a2b3;
+  --sombra-barra: rgba(15, 23, 42, 0.08);
+  --sombra-menu: rgba(15, 23, 42, 0.14);
+  --constelacion-linea: rgba(11, 120, 251, 0.45);
 }

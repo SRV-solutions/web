@@ -12,6 +12,10 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Modo claro de la landing (src/data/tema.js): se aplica antes de pintar para que no parpadee
+    try { if (location.pathname === "/" && localStorage.getItem("srv_tema") === "claro") document.documentElement.dataset.tema = "claro"; } catch (e) {}
+  </script>
   <!-- AdSense: queda la verificación de la cuenta, pero sin el script de anuncios automáticos,
        que mostraba anuncios de terceros (a veces de otras escuelas) en las páginas de venta. -->
   <meta name="google-adsense-account" content="ca-pub-2637718689217791">
@@ -100,7 +104,7 @@
 
   <style>
     /* Fondo negro desde el primer pintado: evita el destello blanco mientras carga React */
-    html, body { margin: 0; padding: 0; background: #000; color: #fff; }
+    html, body { margin: 0; padding: 0; background: var(--fondo, #000); color: var(--texto, #fff); }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;

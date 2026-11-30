@@ -6,8 +6,11 @@
   user-select: none;
 }
 
-/* NAVBAR DESKTOP: Layout de 3 columnas (1fr, Auto-centrado, 1fr) */
+/* NAVBAR DESKTOP: Layout de 3 columnas (1fr, Auto-centrado, 1fr).
+   El menú completo se ve desde 1280 px: con menos, los cinco botones tapaban el logo y aplastaban las redes.
+   Ese corte se repite en los @media de abajo (max-width: 1279px / min-width: 1280px). */
 .navbar {
+  --tam-accion: 2.5rem; /* botón de modo claro/oscuro */
   background-color: var(--barra);
   height: 70px;
   display: grid;
@@ -48,6 +51,7 @@
 
 /* 2. MENÚ PRINCIPAL (Alineado perfectamente al Centro) */
 .menu_container {
+  grid-column: 2;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -150,12 +154,54 @@
   color: var(--naranja-texto);
 }
 
-/* 3. REDES SOCIALES (Alineadas totalmente a la derecha) */
+/* 3. A LA DERECHA: las redes y, pegado al borde, el botón de modo claro/oscuro.
+   Los dos van en la tercera columna; las redes le dejan lugar al botón cuando está (solo en la landing). */
 .social_container {
+  grid-column: 3;
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+.navbar:has(.tema_btn) .social_container {
+  margin-right: calc(var(--tam-accion) + 1rem);
+}
+
+.acciones {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tema_btn {
+  display: grid;
+  place-items: center;
+  width: var(--tam-accion);
+  height: var(--tam-accion);
+  padding: 0;
+  border: 1px solid var(--borde-menu);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-1);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tema_btn:hover {
+  color: var(--naranja-texto);
+  border-color: var(--naranja);
+}
+
+.tema_btn:focus-visible,
+.hamburger_btn:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
 }
 
 .icons {
@@ -178,12 +224,15 @@
 /* Botón Hamburguesa */
 .hamburger_btn {
   display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   background: transparent;
   border: none;
   color: var(--texto);
   font-size: 1.5rem;
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 0;
   z-index: 1001;
 }
 
@@ -237,18 +286,20 @@
   50% { transform: scale(1.08); box-shadow: 0 0 14px rgba(255, 65, 108, 0.8); }
 }
 
-/* RESPONSIVE DESIGN (Media Query Móvil) */
-@media (max-width: 900px) {
+/* RESPONSIVE: menú desplegable hasta 1279 px (ver el comentario de .navbar) */
+@media (max-width: 1279px) {
   .navbar {
     display: flex;
     justify-content: space-between;
+    padding: 0 max(1rem, env(safe-area-inset-right, 0px)) 0 max(1rem, env(safe-area-inset-left, 0px));
   }
 
   .hamburger_btn {
-    display: block;
+    display: grid;
   }
 
-  /* El wrapper agrupador pasa a ser el contenedor que se desliza */
+  /* El wrapper agrupador pasa a ser el contenedor que se desliza.
+     Cerrado queda invisible (no solo corrido): así el teclado no entra en links que no se ven. */
   .mobile_wrapper {
     display: flex;
     position: fixed;
@@ -256,18 +307,31 @@
     left: 0;
     width: 100%;
     height: calc(100vh - 70px);
+    height: calc(100dvh - 70px); /* en el celular, sin contar la barra del navegador */
     background-color: var(--barra);
     flex-direction: column;
     justify-content: flex-start;
-    padding: 2rem;
+    padding: 1.5rem max(1.25rem, env(safe-area-inset-right, 0px)) 1.5rem max(1.25rem, env(safe-area-inset-left, 0px));
     box-sizing: border-box;
     transform: translateX(-100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .mobile_wrapper.mobile_open {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dropdown_title_btn {
+    min-height: 2.75rem;
+  }
+
+  .navbar:has(.tema_btn) .social_container {
+    margin-right: 0;
   }
 
   .menu_container {
@@ -301,16 +365,23 @@
     display: block;
   }
 
-  /* Redes Sociales al fondo del menú desplegable móvil */
+  /* Redes Sociales al fondo del menú desplegable móvil, con lugar para el dedo */
   .social_container {
     margin-top: auto;
     padding-top: 2rem;
     justify-content: center;
+    gap: 0.5rem;
     width: 100%;
   }
+
+  .icons {
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
-/* Abrir dropdown en Hover solo en pantallas de escritorio (> 900px) */
-@media (min-width: 901px) {
+/* Abrir dropdown en Hover solo en pantallas de escritorio (ver el comentario de .navbar) */
+@media (min-width: 1280px) {
   .dropdown:hover .dropdown_menu {
     opacity: 1;
     visibility: visible;

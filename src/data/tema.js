@@ -1,17 +1,13 @@
 // Modo claro del sitio. Hay dos temas: "oscuro" (el de siempre y el que vale por defecto) y "claro".
-// Las páginas se suman de a una, cuando sus colores ya salen de src/tema.css: CON_TEMA dice cuáles.
-// Las demás siguen oscuras (y sin el botón) aunque se haya elegido claro, para no quedar a medio camino.
-// index.html repite CLAVE_TEMA y CON_TEMA en un script chico que aplica el tema antes de pintar:
+// Todas las páginas lo tienen (sus colores salen de src/tema.css), menos las de SIN_TEMA, que quedan oscuras
+// y sin el botón aunque se haya elegido claro: El Develop, el juego, que tiene su propia estética.
+// index.html repite CLAVE_TEMA y SIN_TEMA en un script chico que aplica el tema antes de pintar:
 // si cambian acá, cambian allá (la prueba recorre todas las rutas de App.jsx y lo controla).
 export const CLAVE_TEMA = "srv_tema";
-// La landing, las páginas de venta y de gracias de cada curso (/<curso>/inscripcion y /<curso>/gracias),
-// las legales, empresas, próximos cursos, Fundamentos IA, los certificados (el diploma queda igual), la guía
-// de redes, Sentryx, EventBox, GestiónCoop (sus pantallas simuladas quedan iguales) y el amigo invisible
-export const CON_TEMA =
-  /^\/(?:|[a-z-]+\/(?:inscripcion|gracias)|terminos|privacidad|arrepentimiento|baja|empresas|proximos-cursos|fundamentos-ia|certificates\/[^/]+|redes|eventbox|sentryx|amigo-invisible|gestioncoop)$/;
+export const SIN_TEMA = /^\/el-develop\/?$/;
 
 export function tieneTema(ruta) {
-  return CON_TEMA.test(ruta);
+  return !SIN_TEMA.test(ruta);
 }
 
 export function temaDeRuta(preferido, ruta) {

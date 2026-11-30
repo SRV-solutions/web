@@ -119,7 +119,7 @@ const PageLoader = () => (
           fontFamily: "sans-serif",
         }}
       >
-        WEARE<span style={{ color: "#ffffff" }}>SRV</span>
+        WEARE<span style={{ color: "var(--texto)" }}>SRV</span>
       </span>
     </div>
 
@@ -148,7 +148,7 @@ const PageLoader = () => (
     <span
       style={{
         marginTop: "0.8rem",
-        color: "#9ca3af",
+        color: "var(--texto-4)",
         fontSize: "0.85rem",
         fontWeight: "500",
         letterSpacing: "0.5px",

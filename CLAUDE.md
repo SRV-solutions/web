@@ -40,9 +40,10 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
 - Plan de mejoras en curso: `docs/plan-mejoras-2027.md`, en la rama `mejoras-plan-2027`.
 - Estilo: fondo negro, azul `#0b78fb`, naranja `#f6950a`, verde `#30a05a`. Textos en español rioplatense con voseo.
 - Colores: variables en `src/tema.css`, con su valor oscuro y claro (nada de colores fijos en las páginas; fijos
-  solo los de terceros, como Mercado Pago, y el texto sobre esos rellenos). Modo claro: qué páginas lo tienen lo
-  dice `CON_TEMA` en `src/data/tema.js`, que se repite en un script de `index.html` que lo aplica antes de pintar
-  (`npm test` controla que coincidan en todas las rutas de `App.jsx`); lo cambia `Header/Nav/BotonTema.jsx`.
-  Una página nueva usa las variables y se suma a `CON_TEMA`. Quedan iguales en los dos modos el diploma de los
-  certificados y las pantallas simuladas de `GestionCoop/animaciones/`. El menú completo de la barra se ve desde
+  solo los de terceros, como Mercado Pago, y el texto sobre esos rellenos). Modo claro en todas las páginas menos
+  El Develop, que Marcos decidió dejar oscuro: `SIN_TEMA` en `src/data/tema.js`, repetido en un script de
+  `index.html` que lo aplica antes de pintar (`npm test` controla que coincidan en todas las rutas de `App.jsx`);
+  lo cambia `Header/Nav/BotonTema.jsx`. Una página nueva tiene modo claro sola: tiene que usar las variables.
+  Quedan iguales en los dos modos el diploma de los certificados y las pantallas simuladas de
+  `GestionCoop/animaciones/`. El menú completo de la barra se ve desde
   1280 px; debajo, botón de menú. Pruebas: `npm test` (runner de Node, archivos `*.test.js`).

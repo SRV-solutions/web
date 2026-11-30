@@ -1,9 +1,9 @@
-// Pruebas del modo claro de la landing. Correr con: npm test
+// Pruebas del modo claro. Correr con: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import { CLAVE_TEMA, RUTAS_CON_TEMA, temaDeRuta, leerPreferido, guardarPreferido } from "./tema.js";
+import { CLAVE_TEMA, tieneTema, temaDeRuta, leerPreferido, guardarPreferido } from "./tema.js";
 
 const almacen = (inicial = {}) => {
   const datos = { ...inicial };
@@ -11,15 +11,30 @@ const almacen = (inicial = {}) => {
 };
 const almacenRoto = { getItem() { throw new Error("bloqueado"); }, setItem() { throw new Error("bloqueado"); } };
 
-test("en la landing manda la preferencia guardada", () => {
+// Todas las rutas de App.jsx, con los parámetros reemplazados por un valor de ejemplo
+const app = fs.readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
+const RUTAS_APP = [...app.matchAll(/path="([^"]+)"/g)]
+  .map((m) => m[1])
+  .map((r) => (r === "*" ? "/no-existe" : r.replace(/:[^/]+/g, "ejemplo")));
+
+test("App.jsx tiene rutas para probar", () => {
+  assert.ok(RUTAS_APP.length > 30, `solo ${RUTAS_APP.length} rutas`);
+});
+
+test("en una página con tema manda la preferencia guardada", () => {
+  assert.equal(tieneTema("/"), true);
   assert.equal(temaDeRuta("claro", "/"), "claro");
   assert.equal(temaDeRuta("oscuro", "/"), "oscuro");
 });
 
-test("fuera de la landing siempre es oscuro, aunque se haya elegido claro", () => {
-  for (const ruta of ["/python/inscripcion", "/gestioncoop", "/terminos", "/x/"]) {
-    assert.equal(temaDeRuta("claro", ruta), "oscuro", ruta);
-  }
+test("en una página que todavía no tiene modo claro es oscuro, aunque se haya elegido claro", () => {
+  assert.equal(tieneTema("/el-develop"), false);
+  assert.equal(temaDeRuta("claro", "/el-develop"), "oscuro");
+});
+
+test("una ruta parecida no se cuela", () => {
+  assert.equal(tieneTema("//"), false);
+  assert.equal(tieneTema("/?x=1"), false);
 });
 
 test("sin preferencia, con un valor raro o sin almacenamiento, es oscuro", () => {
@@ -41,13 +56,13 @@ test("si el navegador no deja guardar, no rompe la página", () => {
   assert.doesNotThrow(() => guardarPreferido("claro", almacenRoto));
 });
 
-// El script de index.html aplica el tema antes de pintar: tiene que decidir lo mismo que temaDeRuta
-test("el script de index.html decide igual que el módulo", () => {
+// El script de index.html aplica el tema antes de pintar: en cada ruta tiene que decidir lo mismo que temaDeRuta
+test("el script de index.html decide igual que el módulo en todas las rutas", () => {
   const html = fs.readFileSync(new URL("../../index.html", import.meta.url), "utf8");
   const bloque = html.match(/<script>\s*\/\/ Modo claro[\s\S]*?<\/script>/);
   assert.ok(bloque, "falta el script del modo claro en index.html");
   const codigo = bloque[0].replace(/^<script>|<\/script>$/g, "");
-  for (const ruta of [...RUTAS_CON_TEMA, "/python/inscripcion", "/gestioncoop"]) {
+  for (const ruta of RUTAS_APP) {
     for (const guardado of [null, "claro", "oscuro", "rosa"]) {
       const raiz = { dataset: {} };
       const ctx = {

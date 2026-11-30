@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { LuMoon, LuSun } from "react-icons/lu";
-import { RUTAS_CON_TEMA, guardarPreferido, leerPreferido, temaDeRuta } from "../../../data/tema";
+import { guardarPreferido, leerPreferido, temaDeRuta, tieneTema } from "../../../data/tema";
 
 // Botón de modo claro / oscuro (arriba a la derecha). Es el único que toca data-tema después de cargar:
-// lo pone en "claro" en la landing si se eligió así y lo saca en cualquier otra página.
+// lo pone en "claro" en las páginas que ya tienen modo claro (src/data/tema.js) si se eligió así,
+// y lo saca en las demás.
 export default function BotonTema({ className }) {
   const { pathname } = useLocation();
   const [preferido, setPreferido] = useState(() => leerPreferido());
@@ -20,7 +21,7 @@ export default function BotonTema({ className }) {
     if (meta && fondo) meta.setAttribute("content", fondo);
   }, [tema]);
 
-  if (!RUTAS_CON_TEMA.includes(pathname)) return null;
+  if (!tieneTema(pathname)) return null;
 
   const claro = tema === "claro";
   const cambiar = () => {

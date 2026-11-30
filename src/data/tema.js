@@ -1,12 +1,17 @@
-// Modo claro de la landing. Hay dos temas: "oscuro" (el de siempre y el que vale por defecto) y "claro".
-// Solo cambia en las rutas de RUTAS_CON_TEMA: el resto de las páginas tiene fondos negros fijos.
-// Los colores de cada tema están en src/tema.css. index.html repite CLAVE_TEMA y la ruta en un script
-// chico que aplica el tema antes de pintar (si cambian acá, cambian allá: la prueba lo controla).
+// Modo claro del sitio. Hay dos temas: "oscuro" (el de siempre y el que vale por defecto) y "claro".
+// Las páginas se suman de a una, cuando sus colores ya salen de src/tema.css: CON_TEMA dice cuáles.
+// Las demás siguen oscuras (y sin el botón) aunque se haya elegido claro, para no quedar a medio camino.
+// index.html repite CLAVE_TEMA y CON_TEMA en un script chico que aplica el tema antes de pintar:
+// si cambian acá, cambian allá (la prueba recorre todas las rutas de App.jsx y lo controla).
 export const CLAVE_TEMA = "srv_tema";
-export const RUTAS_CON_TEMA = ["/"];
+export const CON_TEMA = /^\/$/;
+
+export function tieneTema(ruta) {
+  return CON_TEMA.test(ruta);
+}
 
 export function temaDeRuta(preferido, ruta) {
-  return preferido === "claro" && RUTAS_CON_TEMA.includes(ruta) ? "claro" : "oscuro";
+  return preferido === "claro" && tieneTema(ruta) ? "claro" : "oscuro";
 }
 
 // localStorage puede no existir o tirar error (modo privado, sitio bloqueado): ahí vale el oscuro

@@ -5,9 +5,10 @@
 // si cambian acá, cambian allá (la prueba recorre todas las rutas de App.jsx y lo controla).
 export const CLAVE_TEMA = "srv_tema";
 // La landing, las páginas de venta y de gracias de cada curso (/<curso>/inscripcion y /<curso>/gracias),
-// las legales, empresas, próximos cursos, Fundamentos IA y los certificados (el diploma queda igual)
+// las legales, empresas, próximos cursos, Fundamentos IA, los certificados (el diploma queda igual), la guía
+// de redes, Sentryx, EventBox y el amigo invisible
 export const CON_TEMA =
-  /^\/(?:|[a-z-]+\/(?:inscripcion|gracias)|terminos|privacidad|arrepentimiento|baja|empresas|proximos-cursos|fundamentos-ia|certificates\/[^/]+)$/;
+  /^\/(?:|[a-z-]+\/(?:inscripcion|gracias)|terminos|privacidad|arrepentimiento|baja|empresas|proximos-cursos|fundamentos-ia|certificates\/[^/]+|redes|eventbox|sentryx|amigo-invisible)$/;
 
 export function tieneTema(ruta) {
   return CON_TEMA.test(ruta);

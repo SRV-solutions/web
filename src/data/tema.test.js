@@ -42,6 +42,12 @@ test("las páginas institucionales tienen modo claro", () => {
   assert.equal(tieneTema("/certificates/a/b"), false);
 });
 
+test("la guía de redes, los productos y el amigo invisible tienen modo claro", () => {
+  for (const ruta of ["/redes", "/eventbox", "/sentryx", "/amigo-invisible"]) {
+    assert.equal(tieneTema(ruta), true, ruta);
+  }
+});
+
 test("en una página que todavía no tiene modo claro es oscuro, aunque se haya elegido claro", () => {
   assert.equal(tieneTema("/el-develop"), false);
   assert.equal(temaDeRuta("claro", "/el-develop"), "oscuro");

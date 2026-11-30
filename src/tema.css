@@ -23,6 +23,7 @@
   /* Estados */
   --verde-exito: #00bf63;
   --rojo-texto: #ff6b6b;
+  --rojo-borde: #7a2a2a;
 
   /* Fondos */
   --fondo: #000000;
@@ -55,6 +56,9 @@
   --constelacion-linea: rgba(159, 199, 255, 0.45);
   /* Transparencias "de vidrio" sobre el fondo: rgb(var(--tinta) / 0.1). Blanco en oscuro, casi negro en claro */
   --tinta: 255 255 255;
+  /* Paneles translúcidos sobre el fondo: rgb(var(--panel) / 0.6) */
+  --panel: 15 15 15;
+  --panel-hundido: 0 0 0;
 }
 
 /* Modo claro: lo pone src/data/tema.js (y el script de index.html) en las páginas de CON_TEMA.
@@ -75,6 +79,7 @@
 
   --verde-exito: #0a7a40;
   --rojo-texto: #c42b2b;
+  --rojo-borde: #eba7a7;
 
   --fondo: #f5f7fa;
   --superficie: #ffffff;
@@ -103,4 +108,6 @@
   --sombra-tarjeta: rgba(15, 23, 42, 0.1);
   --constelacion-linea: rgba(11, 120, 251, 0.45);
   --tinta: 15 20 26;
+  --panel: 255 255 255;
+  --panel-hundido: 226 232 240;
 }

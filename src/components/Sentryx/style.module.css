@@ -1,14 +1,14 @@
 .sentryxContainer {
   width: 100%;
   min-height: 100vh;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--fondo);
+  color: var(--texto);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: clip;
 }
 
-.blue { color: #0b78fb; }
-.highlight { color: #f6950a; }
+.blue { color: var(--azul-texto); }
+.highlight { color: var(--naranja-texto); }
 
 /* ---------- Botones ---------- */
 .acciones {
@@ -30,7 +30,7 @@
 }
 
 .btnPrimary {
-  background-color: #f6950a;
+  background-color: var(--naranja);
   color: #000000;
   box-shadow: 0 6px 20px rgba(246, 149, 10, 0.3);
 }
@@ -41,8 +41,8 @@
 }
 
 .btnSecondary {
-  color: #ffffff;
-  border: 1px solid #0b78fb;
+  color: var(--texto);
+  border: 1px solid var(--azul);
 }
 
 .btnSecondary:hover {
@@ -69,8 +69,8 @@
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.12rem;
-  color: #30a05a;
-  border: 1px solid #30a05a;
+  color: var(--verde-texto);
+  border: 1px solid var(--verde);
   padding: 0.4rem 1rem;
   border-radius: 50px;
   margin-bottom: 1.25rem;
@@ -82,20 +82,20 @@
   margin: 0 0 1.25rem;
   font-weight: 900;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--texto);
 }
 
 .heroSubtitle {
   font-size: clamp(1rem, 2.2vw, 1.2rem);
   max-width: 60ch;
-  color: #cfcfcf;
+  color: var(--texto-2);
   line-height: 1.6;
   margin: 0 0 1.75rem;
 }
 
 .heroDesde {
   margin: 1rem 0 0;
-  color: #9a9a9a;
+  color: var(--texto-4);
   font-size: 0.9rem;
 }
 
@@ -117,7 +117,7 @@
 
 .titulo {
   margin: 0 0 1rem;
-  color: #ffffff;
+  color: var(--texto);
   font-size: clamp(1.6rem, 4vw, 2.3rem);
   font-weight: 900;
   line-height: 1.15;
@@ -128,7 +128,7 @@
 .bajada {
   max-width: 70ch;
   margin: 0 0 2rem;
-  color: #cfcfcf;
+  color: var(--texto-2);
   font-size: 1.05rem;
   line-height: 1.7;
 }
@@ -145,7 +145,7 @@
   position: relative;
   margin-bottom: 10px;
   padding-left: 22px;
-  color: #cfcfcf;
+  color: var(--texto-2);
   font-size: 0.95rem;
   line-height: 1.55;
 }
@@ -154,24 +154,24 @@
   content: "✓";
   position: absolute;
   left: 0;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-weight: bold;
 }
 
 .features a {
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-weight: 700;
 }
 
 /* Lo que no incluye el plan cuando se elige sin Kydo */
 .features li.featureApagada {
-  color: #6f6f6f;
+  color: var(--texto-5);
   text-decoration: line-through;
 }
 
 .features li.featureApagada::before {
   content: "✕";
-  color: #6f6f6f;
+  color: var(--texto-5);
 }
 
 .features li.featureApagada a {
@@ -196,26 +196,26 @@
 }
 
 .antesDespues th:first-child {
-  color: #8a8a8a;
+  color: var(--texto-5);
 }
 
 .antesDespues th:last-child {
-  color: #30a05a;
+  color: var(--verde-texto);
 }
 
 .antesDespues td {
   padding: 0.85rem 0.75rem;
-  border-top: 1px solid #1f1f1f;
+  border-top: 1px solid var(--borde);
   vertical-align: top;
   overflow-wrap: anywhere;
 }
 
 .antesDespues td:first-child {
-  color: #7d7d7d;
+  color: var(--texto-5);
 }
 
 .antesDespues td:last-child {
-  color: #ffffff;
+  color: var(--texto);
   font-weight: 600;
 }
 
@@ -237,7 +237,7 @@
 
 .bloqueTexto h2 {
   margin: 0 0 1.1rem;
-  color: #ffffff;
+  color: var(--texto);
   font-size: clamp(1.45rem, 3.4vw, 2rem);
   font-weight: 900;
   line-height: 1.18;
@@ -261,15 +261,15 @@
 .dato {
   min-width: 0;
   padding: 1.5rem;
-  border: 1px solid #262626;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background: rgba(15, 15, 15, 0.6);
+  background: rgb(var(--panel) / 0.6);
 }
 
 .dato strong {
   display: block;
   margin-bottom: 0.5rem;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: clamp(2.6rem, 8vw, 3.6rem);
   font-weight: 900;
   line-height: 1;
@@ -277,12 +277,12 @@
 
 .dato p {
   margin: 0 0 0.9rem;
-  color: #e4e4e4;
+  color: var(--texto-1);
   line-height: 1.55;
 }
 
 .dato a {
-  color: #6fb2ff;
+  color: var(--azul-etiqueta);
   font-size: 0.82rem;
 }
 
@@ -296,21 +296,21 @@
 .tarjeta {
   min-width: 0;
   padding: 1.25rem;
-  border: 1px solid #262626;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background: rgba(15, 15, 15, 0.6);
+  background: rgb(var(--panel) / 0.6);
 }
 
 .tarjeta h3 {
   margin: 0 0 0.45rem;
-  color: #ffffff;
+  color: var(--texto);
   font-size: 1.05rem;
   font-weight: 800;
 }
 
 .tarjeta p {
   margin: 0;
-  color: #bdbdbd;
+  color: var(--texto-3);
   font-size: 0.93rem;
   line-height: 1.55;
 }
@@ -329,7 +329,7 @@
   flex: 1 1 100%;
   flex-direction: column;
   min-width: 0;
-  background: rgba(15, 15, 15, 0.5);
+  background: rgb(var(--panel) / 0.5);
   border: 2px solid rgba(246, 149, 10, 0.5);
   border-radius: 12px;
   padding: 28px 18px;
@@ -338,41 +338,41 @@
 }
 
 .planCard:hover {
-  background: rgba(15, 15, 15, 0.8);
+  background: rgb(var(--panel) / 0.8);
   transform: translateY(-4px);
 }
 
 .planCard:nth-child(1),
 .planCard:nth-child(4) { border-color: rgba(11, 120, 251, 0.5); }
 .planCard:nth-child(1):hover,
-.planCard:nth-child(4):hover { border-color: #0b78fb; }
+.planCard:nth-child(4):hover { border-color: var(--azul); }
 
 .planCard:nth-child(2) { border-color: rgba(48, 160, 90, 0.5); }
-.planCard:nth-child(2):hover { border-color: #30a05a; }
+.planCard:nth-child(2):hover { border-color: var(--verde); }
 
-.planCard:nth-child(3):hover { border-color: #f6950a; }
+.planCard:nth-child(3):hover { border-color: var(--naranja); }
 
 .planCard h3 {
   margin: 0 0 12px;
-  color: #ffffff;
+  color: var(--texto);
   font-size: 1.3rem;
   font-weight: 700;
 }
 
 .price {
   margin: 0 0 8px;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: 1.8rem;
   font-weight: 800;
 }
 
 .planCard:nth-child(1) .price,
-.planCard:nth-child(4) .price { color: #0b78fb; }
-.planCard:nth-child(2) .price { color: #30a05a; }
+.planCard:nth-child(4) .price { color: var(--azul-texto); }
+.planCard:nth-child(2) .price { color: var(--verde-texto); }
 
 .storage {
   margin: 0 0 20px;
-  color: #9a9a9a;
+  color: var(--texto-4);
   font-size: 0.9rem;
 }
 
@@ -385,11 +385,11 @@
 }
 
 .planCard:nth-child(1) .features li::before,
-.planCard:nth-child(4) .features li::before { color: #0b78fb; }
-.planCard:nth-child(2) .features li::before { color: #30a05a; }
+.planCard:nth-child(4) .features li::before { color: var(--azul-texto); }
+.planCard:nth-child(2) .features li::before { color: var(--verde-texto); }
 
 /* Vuelve a ganarle al color por tarjeta de la regla de arriba */
-.planCard:nth-child(2) .features li.featureApagada::before { color: #6f6f6f; }
+.planCard:nth-child(2) .features li.featureApagada::before { color: var(--texto-5); }
 
 /* Selector con o sin Kydo */
 .kydoSelector {
@@ -416,27 +416,27 @@
 
 .kydoOpcion {
   background: transparent;
-  color: #cfcfcf;
+  color: var(--texto-2);
 }
 
 .kydoOpcion:hover {
-  color: #ffffff;
+  color: var(--texto);
 }
 
 .kydoOpcionActiva {
-  background: #30a05a;
+  background: var(--verde);
   color: #000000;
 }
 
 .kydoOpcion:focus-visible,
 .kydoOpcionActiva:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--texto);
   outline-offset: 2px;
 }
 
 .planSuma {
   margin: 0 0 8px;
-  color: #7fd09c;
+  color: var(--verde-pastel);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -445,9 +445,9 @@
   display: block;
   margin-top: auto;
   padding: 0.75rem 1rem;
-  border: 1px solid #30a05a;
+  border: 1px solid var(--verde);
   border-radius: 8px;
-  color: #ffffff;
+  color: var(--texto);
   font-size: 0.95rem;
   font-weight: 800;
   text-decoration: none;
@@ -466,7 +466,7 @@
   padding: 28px 18px;
   border: 1px solid rgba(11, 120, 251, 0.45);
   border-radius: 14px;
-  background: rgba(15, 15, 15, 0.6);
+  background: rgb(var(--panel) / 0.6);
   scroll-margin-top: 90px;
 }
 
@@ -476,7 +476,7 @@
 
 .calculadoraTitulo {
   margin: 0 0 0.5rem;
-  color: #ffffff;
+  color: var(--texto);
   font-size: clamp(1.3rem, 3vw, 1.7rem);
   font-weight: 900;
   line-height: 1.2;
@@ -485,7 +485,7 @@
 .calculadoraBajada {
   max-width: 65ch;
   margin: 0;
-  color: #bdbdbd;
+  color: var(--texto-3);
   font-size: 0.97rem;
   line-height: 1.6;
 }
@@ -506,7 +506,7 @@
 
 .campo label,
 .campo > span:first-child {
-  color: #ffffff;
+  color: var(--texto);
   font-size: 0.9rem;
   font-weight: 700;
 }
@@ -516,10 +516,10 @@
   box-sizing: border-box;
   width: 100%;
   padding: 0.7rem 0.8rem;
-  border: 1px solid #3a3a3a;
+  border: 1px solid var(--borde-menu);
   border-radius: 8px;
-  background: #0f0f0f;
-  color: #ffffff;
+  background: var(--superficie);
+  color: var(--texto);
   color-scheme: dark;
   font: inherit;
   font-size: 1rem;
@@ -527,13 +527,13 @@
 
 .campo input:focus-visible,
 .campo select:focus-visible {
-  border-color: #0b78fb;
-  outline: 2px solid #0b78fb;
+  border-color: var(--azul);
+  outline: 2px solid var(--azul);
   outline-offset: 1px;
 }
 
 .campo .campoAyuda {
-  color: #9a9a9a;
+  color: var(--texto-4);
   font-size: 0.8rem;
   font-weight: 400;
   line-height: 1.45;
@@ -543,9 +543,9 @@
   display: flex;
   gap: 4px;
   padding: 4px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid var(--borde-menu);
   border-radius: 8px;
-  background: #0f0f0f;
+  background: var(--superficie);
 }
 
 .calculadoraOpcion,
@@ -563,21 +563,21 @@
 
 .calculadoraOpcion {
   background: transparent;
-  color: #cfcfcf;
+  color: var(--texto-2);
 }
 
 .calculadoraOpcion:hover {
-  color: #ffffff;
+  color: var(--texto);
 }
 
 .calculadoraOpcionActiva {
-  background: #0b78fb;
+  background: var(--azul);
   color: #ffffff;
 }
 
 .calculadoraOpcion:focus-visible,
 .calculadoraOpcionActiva:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--texto);
   outline-offset: 2px;
 }
 
@@ -597,7 +597,7 @@
 }
 
 .calculadoraRotulo {
-  color: #cfcfcf;
+  color: var(--texto-2);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -605,7 +605,7 @@
 }
 
 .calculadoraTotal {
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: clamp(2rem, 7vw, 2.8rem);
   font-weight: 900;
   line-height: 1.05;
@@ -613,13 +613,13 @@
 }
 
 .calculadoraPorAlumno {
-  color: #ffffff;
+  color: var(--texto);
   font-size: 1rem;
   line-height: 1.5;
 }
 
 .calculadoraPorAlumno strong {
-  color: #7fd09c;
+  color: var(--verde-pastel);
 }
 
 .calculadoraDetalle {
@@ -628,7 +628,7 @@
   gap: 0.5rem;
   margin: 0;
   padding: 0.75rem 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgb(var(--tinta) / 0.12);
   list-style: none;
 }
 
@@ -637,18 +637,18 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  color: #cfcfcf;
+  color: var(--texto-2);
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
 .calculadoraDetalle strong {
-  color: #ffffff;
+  color: var(--texto);
   font-variant-numeric: tabular-nums;
 }
 
 .calculadoraNota {
-  color: #9a9a9a;
+  color: var(--texto-4);
   font-size: 0.82rem;
   line-height: 1.5;
 }
@@ -660,7 +660,7 @@
   border-radius: 14px;
   background:
     radial-gradient(ellipse at 90% 0%, rgba(11, 120, 251, 0.14), transparent 50%),
-    rgba(15, 15, 15, 0.6);
+    rgb(var(--panel) / 0.6);
   scroll-margin-top: 90px;
 }
 
@@ -669,7 +669,7 @@
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 1rem;
-  color: #ffffff;
+  color: var(--texto);
   font-size: 1.5rem;
   font-weight: 800;
 }
@@ -692,21 +692,21 @@
   gap: 0.2rem;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid #262626;
+  border: 1px solid var(--borde);
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgb(var(--panel-hundido) / 0.45);
   text-align: center;
 }
 
 .kydoCifra strong {
-  color: #30a05a;
+  color: var(--verde-texto);
   font-size: 1.9rem;
   font-weight: 900;
   line-height: 1.1;
 }
 
 .kydoCifra span {
-  color: #bdbdbd;
+  color: var(--texto-3);
   font-size: 0.85rem;
   line-height: 1.4;
 }
@@ -723,9 +723,9 @@
   flex-direction: column;
   min-width: 0;
   padding: 18px;
-  border: 1px solid #262626;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgb(var(--panel-hundido) / 0.45);
 }
 
 /* Capturas de la app: recortadas a un cuadrado, con la parte que interesa (posicion, en contenido.js) */
@@ -734,7 +734,7 @@
   margin-bottom: 16px;
   overflow: hidden;
   border-radius: 8px;
-  background: #111111;
+  background: var(--superficie);
 }
 
 .kydoImagen img {
@@ -746,26 +746,26 @@
 
 .kydoCard h3 {
   margin: 0 0 12px;
-  color: #ffffff;
+  color: var(--texto);
   font-size: 1.15rem;
   font-weight: 800;
 }
 
 .kydoLink {
   margin-top: auto;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .kydoLink:hover {
-  color: #ffa933;
+  color: var(--naranja-texto);
 }
 
 .kydoNota {
   margin: 20px 0 0;
-  color: #8f8f8f;
+  color: var(--texto-5);
   font-size: 0.82rem;
 }
 
@@ -783,10 +783,10 @@
   position: relative;
   min-width: 0;
   padding: 1.25rem 1.25rem 1.25rem 3.75rem;
-  border: 1px solid #262626;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background: rgba(15, 15, 15, 0.6);
-  color: #cfcfcf;
+  background: rgb(var(--panel) / 0.6);
+  color: var(--texto-2);
   line-height: 1.55;
   counter-increment: paso;
 }
@@ -802,14 +802,14 @@
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 50%;
-  background: #0b78fb;
+  background: var(--azul);
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 800;
 }
 
 .pasos strong {
-  color: #ffffff;
+  color: var(--texto);
 }
 
 /* ---------- Preguntas frecuentes ---------- */
@@ -826,13 +826,13 @@
 }
 
 .faqItem {
-  border: 1px solid #262626;
+  border: 1px solid var(--borde);
   border-radius: 10px;
-  background: #0d0d0d;
+  background: var(--superficie);
 }
 
 .faqItem[open] {
-  border-color: #0b78fb;
+  border-color: var(--azul);
 }
 
 .faqItem summary {
@@ -841,7 +841,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.1rem;
-  color: #ffffff;
+  color: var(--texto);
   font-weight: 700;
   cursor: pointer;
   list-style: none;
@@ -854,7 +854,7 @@
 .faqItem summary::after {
   content: "+";
   flex-shrink: 0;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: 1.3rem;
   font-weight: 800;
   line-height: 1;
@@ -867,7 +867,7 @@
 .faqItem p {
   margin: 0;
   padding: 0 1.1rem 1rem;
-  color: #c8c8c8;
+  color: var(--texto-2);
   line-height: 1.6;
 }
 
@@ -892,7 +892,7 @@
 
 .cierreContacto {
   margin: 1rem 0 0;
-  color: #9a9a9a;
+  color: var(--texto-4);
   font-size: 0.9rem;
 }
 
@@ -914,7 +914,7 @@
 
 .cierreQr p {
   margin: 0;
-  color: #cfcfcf;
+  color: var(--texto-2);
   font-size: 0.85rem;
 }
 
@@ -928,14 +928,14 @@
 
 .backLink {
   display: inline-block;
-  color: #f6950a;
+  color: var(--naranja-texto);
   text-decoration: none;
   font-weight: 600;
   transition: all 0.3s ease;
 }
 
 .backLink:hover {
-  color: #ffa933;
+  color: var(--naranja-texto);
   transform: translateX(-4px);
 }
 

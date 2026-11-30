@@ -1,7 +1,7 @@
 /* Amigo invisible: inicio, panel del organizador y página de cada participante */
 .page {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--fondo);
+  color: var(--texto);
   padding: 3rem 1rem 5rem;
 }
 
@@ -12,7 +12,7 @@
 
 .kicker {
   margin: 0;
-  color: #30a05a;
+  color: var(--verde-texto);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -30,20 +30,20 @@
 }
 
 .orange {
-  color: #f6950a;
+  color: var(--naranja-titulo); /* solo en títulos */
 }
 
 .lead {
   margin: 0 0 2rem;
   max-width: 68ch;
-  color: #ccc;
+  color: var(--texto-2);
   font-size: 1.05rem;
   line-height: 1.65;
 }
 
 .cargando {
   padding: 3rem 0;
-  color: #9ca3af;
+  color: var(--texto-4);
   text-align: center;
 }
 
@@ -62,7 +62,7 @@
   padding: 0.2rem 0;
   border: none;
   background: none;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font: inherit;
   font-size: 0.92rem;
   font-weight: 700;
@@ -85,13 +85,13 @@
 
 .paso {
   padding: 1.3rem;
-  border: 1px solid #1f1f1f;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background-color: #0d0d0d;
+  background-color: var(--superficie);
 }
 
 .pasoIcono {
-  color: #0b78fb;
+  color: var(--azul-texto);
   font-size: 1.6rem;
 }
 
@@ -103,7 +103,7 @@
 
 .paso p {
   margin: 0;
-  color: #c8c8c8;
+  color: var(--texto-2);
   font-size: 0.93rem;
   line-height: 1.55;
 }
@@ -112,14 +112,14 @@
 .panel {
   margin-top: 1.5rem;
   padding: 1.6rem 1.25rem;
-  border: 1px solid #1f1f1f;
+  border: 1px solid var(--borde);
   border-radius: 14px;
-  background-color: #0d0d0d;
+  background-color: var(--superficie);
   min-width: 0;
 }
 
 .panelArmar {
-  border-color: #0b78fb;
+  border-color: var(--azul);
   background: rgba(11, 120, 251, 0.07);
 }
 
@@ -145,7 +145,7 @@
 
 .ayuda {
   margin: 0.4rem 0 0.9rem;
-  color: #a8a8a8;
+  color: var(--texto-3);
   font-size: 0.92rem;
   line-height: 1.55;
 }
@@ -159,15 +159,15 @@
 }
 
 .ok {
-  border: 1px solid #30a05a;
+  border: 1px solid var(--verde);
   background: rgba(48, 160, 90, 0.08);
-  color: #c8f0d6;
+  color: var(--verde-suave);
 }
 
 .error {
-  border: 1px solid #7a2a2a;
+  border: 1px solid var(--rojo-borde);
   background: rgba(255, 90, 90, 0.07);
-  color: #ff9b9b;
+  color: var(--rojo-texto);
 }
 
 /* Formularios */
@@ -186,7 +186,7 @@
 .bloque legend {
   margin-bottom: 0.7rem;
   padding: 0;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -202,7 +202,7 @@
 .etiqueta {
   display: grid;
   gap: 0.35rem;
-  color: #c8c8c8;
+  color: var(--texto-2);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -212,16 +212,16 @@
   min-width: 0;
   box-sizing: border-box;
   padding: 0.8rem 0.9rem;
-  border: 1px solid #333;
+  border: 1px solid var(--borde-menu);
   border-radius: 8px;
-  background-color: #000;
-  color: #fff;
+  background-color: var(--fondo);
+  color: var(--texto);
   font: inherit;
   font-size: 1rem;
 }
 
 .campo:focus {
-  border-color: #0b78fb;
+  border-color: var(--azul);
   outline: none;
 }
 
@@ -243,7 +243,7 @@ select.campo {
   align-items: flex-start;
   gap: 0.6rem;
   margin-top: 0.9rem;
-  color: #ddd;
+  color: var(--texto-1);
   font-size: 0.95rem;
   line-height: 1.4;
   cursor: pointer;
@@ -254,7 +254,7 @@ select.campo {
   height: 1.1rem;
   margin: 0.1rem 0 0;
   flex-shrink: 0;
-  accent-color: #f6950a;
+  accent-color: var(--naranja-texto);
 }
 
 .filas {
@@ -281,7 +281,7 @@ select.campo {
 }
 
 .contador {
-  color: #888;
+  color: var(--texto-5);
   font-size: 0.85rem;
 }
 
@@ -330,14 +330,14 @@ select.campo {
 
 .consentimiento {
   margin: -0.4rem 0 0;
-  color: #888;
+  color: var(--texto-5);
   font-size: 0.82rem;
 }
 
 .consentimiento a,
 .preguntas a,
 .firma a {
-  color: #f6950a;
+  color: var(--naranja-texto);
 }
 
 /* Botones */
@@ -357,7 +357,7 @@ select.campo {
 .btnPrimario {
   padding: 0.85rem 1.3rem;
   border: none;
-  background-color: #f6950a;
+  background-color: var(--naranja);
   color: #000;
 }
 
@@ -367,16 +367,16 @@ select.campo {
 
 .btnSecundario {
   padding: 0.8rem 1.1rem;
-  border: 1px solid #0b78fb;
+  border: 1px solid var(--azul);
   background-color: transparent;
-  color: #fff;
+  color: var(--texto);
 }
 
 .btnChico {
   padding: 0.4rem 0.7rem;
-  border: 1px solid #333;
-  background-color: #141414;
-  color: #ddd;
+  border: 1px solid var(--borde-menu);
+  background-color: var(--superficie);
+  color: var(--texto-1);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -387,10 +387,10 @@ select.campo {
   justify-content: center;
   width: 2.6rem;
   height: 2.6rem;
-  border: 1px solid #333;
+  border: 1px solid var(--borde-menu);
   border-radius: 8px;
-  background: #000;
-  color: #aaa;
+  background: var(--fondo);
+  color: var(--texto-3);
   font-size: 1.1rem;
   cursor: pointer;
 }
@@ -408,7 +408,7 @@ select.campo {
   gap: 0.45rem;
   padding: 0.85rem 1.3rem;
   border-radius: 8px;
-  background-color: #30a05a;
+  background-color: var(--verde);
   color: #fff;
   font-weight: 800;
   text-decoration: none;
@@ -423,9 +423,9 @@ select.campo {
 .nota {
   margin: 0 0 1rem;
   padding: 0.75rem 0.9rem;
-  border: 1px dashed #f6950a;
+  border: 1px dashed var(--naranja);
   border-radius: 10px;
-  color: #f6c27a;
+  color: var(--naranja-suave);
   font-size: 0.93rem;
   line-height: 1.5;
 }
@@ -438,7 +438,7 @@ select.campo {
   align-items: center;
   margin: 0 0 1.4rem;
   padding-top: 0.6rem;
-  border-top: 1px solid #1f1f1f;
+  border-top: 1px solid var(--borde);
 }
 
 .formAgregar .ayuda {
@@ -463,7 +463,7 @@ select.campo {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #f6c27a;
+  color: var(--naranja-suave);
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -490,10 +490,10 @@ select.campo {
 
 .gusto {
   padding: 0.25rem 0.7rem;
-  border: 1px solid #333;
+  border: 1px solid var(--borde-menu);
   border-radius: 999px;
-  background: #141414;
-  color: #eee;
+  background: var(--superficie);
+  color: var(--texto-1);
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
@@ -520,18 +520,18 @@ select.campo {
 }
 
 .chip {
-  border: 1px solid #0b78fb;
-  color: #8cc2ff;
+  border: 1px solid var(--azul);
+  color: var(--azul-suave);
 }
 
 .chipOk {
-  border: 1px solid #30a05a;
-  color: #7fd09c;
+  border: 1px solid var(--verde);
+  color: var(--verde-pastel);
 }
 
 .chipNo {
-  border: 1px solid #555;
-  color: #aaa;
+  border: 1px solid var(--borde-punteado);
+  color: var(--texto-3);
 }
 
 /* Panel del organizador */
@@ -550,9 +550,9 @@ select.campo {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: 0.75rem 0.9rem;
-  border: 1px solid #1f1f1f;
+  border: 1px solid var(--borde);
   border-radius: 10px;
-  background: #000;
+  background: var(--fondo);
 }
 
 .tablaPersona {
@@ -561,7 +561,7 @@ select.campo {
 }
 
 .tablaPersona span {
-  color: #999;
+  color: var(--texto-4);
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
@@ -575,20 +575,20 @@ select.campo {
 
 .confirmar {
   padding: 1rem;
-  border: 1px dashed #f6950a;
+  border: 1px dashed var(--naranja);
   border-radius: 10px;
 }
 
 .confirmar p {
   margin: 0;
-  color: #f6c27a;
+  color: var(--naranja-suave);
 }
 
 /* Página del participante */
 .destacado {
   margin-bottom: 0.5rem;
   padding: 1.6rem 1.4rem;
-  border: 1px solid #f6950a;
+  border: 1px solid var(--naranja);
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(246, 149, 10, 0.12), rgba(11, 120, 251, 0.08));
 }
@@ -598,7 +598,7 @@ select.campo {
   align-items: center;
   gap: 0.45rem;
   margin: 0;
-  color: #f6c27a;
+  color: var(--naranja-suave);
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -618,7 +618,7 @@ select.campo {
   flex-wrap: wrap;
   gap: 0.4rem 1.2rem;
   margin: 0;
-  color: #ddd;
+  color: var(--texto-1);
 }
 
 /* En la invitación van sueltos, arriba del texto */
@@ -628,7 +628,7 @@ select.campo {
 
 .destacadoTexto {
   margin: 0.8rem 0 0;
-  color: #ddd;
+  color: var(--texto-1);
   line-height: 1.55;
 }
 
@@ -637,7 +637,7 @@ select.campo {
   gap: 0.3rem;
   margin: 0.4rem 0 0;
   padding-left: 1.2rem;
-  color: #ddd;
+  color: var(--texto-1);
 }
 
 .columnas {
@@ -669,8 +669,8 @@ select.campo {
 }
 
 .burbuja {
-  border: 1px solid #333;
-  background: #141414;
+  border: 1px solid var(--borde-menu);
+  background: var(--superficie);
 }
 
 .burbujaMia {
@@ -687,7 +687,7 @@ select.campo {
 .burbujaMeta {
   display: block;
   margin-bottom: 0.2rem;
-  color: #999;
+  color: var(--texto-4);
   font-size: 0.78rem;
   font-weight: 700;
   white-space: normal;
@@ -695,7 +695,7 @@ select.campo {
 
 .sinRespuesta {
   margin: 0;
-  color: #777;
+  color: var(--texto-5);
   font-size: 0.85rem;
 }
 
@@ -720,13 +720,13 @@ select.campo {
 .preguntas h2 {
   margin: 0 0 0.8rem;
   padding-left: 0.75rem;
-  border-left: 3px solid #0b78fb;
+  border-left: 3px solid var(--azul);
   font-size: 1.25rem;
   font-weight: 800;
 }
 
 .preguntas details {
-  border-bottom: 1px solid #1f1f1f;
+  border-bottom: 1px solid var(--borde);
 }
 
 .preguntas summary {
@@ -737,13 +737,13 @@ select.campo {
 
 .preguntas details p {
   margin: 0 0 1rem;
-  color: #c8c8c8;
+  color: var(--texto-2);
   line-height: 1.65;
 }
 
 .firma {
   margin: 2.5rem 0 0;
-  color: #888;
+  color: var(--texto-5);
   font-size: 0.9rem;
   text-align: center;
 }

@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     // Modo claro (src/data/tema.js: CLAVE_TEMA y CON_TEMA): se aplica antes de pintar para que no parpadee
-    try { if (/^\/$/.test(location.pathname) && localStorage.getItem("srv_tema") === "claro") document.documentElement.dataset.tema = "claro"; } catch (e) {}
+    try { if (/^\/(?:|[a-z-]+\/(?:inscripcion|gracias))$/.test(location.pathname) && localStorage.getItem("srv_tema") === "claro") document.documentElement.dataset.tema = "claro"; } catch (e) {}
   </script>
   <!-- AdSense: queda la verificación de la cuenta, pero sin el script de anuncios automáticos,
        que mostraba anuncios de terceros (a veces de otras escuelas) en las páginas de venta. -->

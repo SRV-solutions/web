@@ -4,7 +4,8 @@
 // index.html repite CLAVE_TEMA y CON_TEMA en un script chico que aplica el tema antes de pintar:
 // si cambian acá, cambian allá (la prueba recorre todas las rutas de App.jsx y lo controla).
 export const CLAVE_TEMA = "srv_tema";
-export const CON_TEMA = /^\/$/;
+// La landing y las páginas de venta y de gracias de cada curso (/<curso>/inscripcion y /<curso>/gracias)
+export const CON_TEMA = /^\/(?:|[a-z-]+\/(?:inscripcion|gracias))$/;
 
 export function tieneTema(ruta) {
   return CON_TEMA.test(ruta);

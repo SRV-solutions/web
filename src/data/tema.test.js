@@ -27,6 +27,13 @@ test("en una página con tema manda la preferencia guardada", () => {
   assert.equal(temaDeRuta("oscuro", "/"), "oscuro");
 });
 
+test("las páginas de venta y de gracias de los cursos tienen modo claro", () => {
+  for (const ruta of ["/python/inscripcion", "/full-stack/inscripcion", "/scratch/gracias", "/full-stack/gracias"]) {
+    assert.equal(tieneTema(ruta), true, ruta);
+  }
+  assert.equal(tieneTema("/python/inscripcion/extra"), false);
+});
+
 test("en una página que todavía no tiene modo claro es oscuro, aunque se haya elegido claro", () => {
   assert.equal(tieneTema("/el-develop"), false);
   assert.equal(temaDeRuta("claro", "/el-develop"), "oscuro");

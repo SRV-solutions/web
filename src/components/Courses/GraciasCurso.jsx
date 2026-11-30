@@ -10,19 +10,19 @@ import { LuCircleCheck, LuCircleX, LuHourglass, LuInfo, LuLoaderCircle } from "r
 const MENSAJES = {
   approved: {
     icono: LuCircleCheck,
-    color: "#00bf63",
+    color: "var(--verde-exito)",
     titulo: "¡Pago Confirmado con Éxito!",
     texto: "Hemos recibido tu pago correctamente. En los próximos minutos recibirás el acceso al material en tu Email.",
   },
   pending: {
     icono: LuHourglass,
-    color: "#f6950a",
+    color: "var(--naranja-texto)",
     titulo: "Tu pago está pendiente",
     texto: "Apenas Mercado Pago lo acredite, te enviamos el acceso al material por Email automáticamente.",
   },
   rejected: {
     icono: LuCircleX,
-    color: "#ff4d4f",
+    color: "var(--rojo-texto)",
     titulo: "El pago no se pudo completar",
     texto: "Mercado Pago rechazó la operación. Podés intentarlo de nuevo con otro medio de pago.",
   },
@@ -108,7 +108,7 @@ export default function GraciasCurso({ cursoKey }) {
 
   let mensaje = MENSAJES[estado] || {
     icono: estado === "loading" ? LuLoaderCircle : LuInfo,
-    color: "#0b78fb",
+    color: "var(--azul-texto)",
     titulo: estado === "loading" ? "Verificando tu pago..." : "Estamos procesando tu compra",
     texto: estado === "loading"
       ? "Esto tarda unos segundos."
@@ -126,18 +126,18 @@ export default function GraciasCurso({ cursoKey }) {
   }
 
   return (
-    <div style={{ padding: "4rem 2rem", textAlign: "center", color: "#fff", backgroundColor: "#000", minHeight: "70vh" }}>
+    <div style={{ padding: "4rem 2rem", textAlign: "center", color: "var(--texto)", backgroundColor: "var(--fondo)", minHeight: "70vh" }}>
       <Seo title="¡Gracias por tu compra! | WEARESRV" description="Confirmación de compra en WEARESRV." path={`/${curso.ruta}/gracias`} noindex />
       <div style={{ fontSize: "3rem", lineHeight: 1, color: mensaje.color }}>
         <Icono de={mensaje.icono} />
       </div>
       <h1 style={{ fontSize: "2rem", marginTop: "1rem" }}>{mensaje.titulo}</h1>
-      <p style={{ fontSize: "1.1rem", color: "#ccc", maxWidth: "600px", margin: "1rem auto" }}>
+      <p style={{ fontSize: "1.1rem", color: "var(--texto-2)", maxWidth: "600px", margin: "1rem auto" }}>
         {mensaje.texto}
       </p>
       {cursosPack && (
-        <p style={{ fontSize: "1rem", color: "#9fc7ff", maxWidth: "600px", margin: "0 auto 1rem" }}>
-          Tu compra incluye <strong style={{ color: "#fff" }}>{cursosPack.map(nombreCurso).join(" + ")}</strong>.
+        <p style={{ fontSize: "1rem", color: "var(--azul-suave)", maxWidth: "600px", margin: "0 auto 1rem" }}>
+          Tu compra incluye <strong style={{ color: "var(--texto)" }}>{cursosPack.map(nombreCurso).join(" + ")}</strong>.
           Te llega un solo mail con el acceso a la carpeta de cada curso
           {cursosPack
             .filter((c) => estaEnPreventa(c))
@@ -146,17 +146,17 @@ export default function GraciasCurso({ cursoKey }) {
           .
         </p>
       )}
-      <div style={{ background: "#0d0d0d", border: "1px solid #0b78fb", padding: "1.5rem", borderRadius: "8px", display: "inline-block", marginTop: "1.5rem" }}>
-        <p style={{ margin: 0, color: "#f6950a", fontWeight: "bold" }}>N° de Transacción: {paymentId || "Procesando..."}</p>
-        <p style={{ margin: "0.5rem 0 0 0", fontSize: "0.9rem", color: "#aaa" }}>
+      <div style={{ background: "var(--superficie)", border: "1px solid var(--azul)", padding: "1.5rem", borderRadius: "8px", display: "inline-block", marginTop: "1.5rem" }}>
+        <p style={{ margin: 0, color: "var(--naranja-texto)", fontWeight: "bold" }}>N° de Transacción: {paymentId || "Procesando..."}</p>
+        <p style={{ margin: "0.5rem 0 0 0", fontSize: "0.9rem", color: "var(--texto-3)" }}>
           Revisa también tu bandeja de Spam o Promociones.
         </p>
       </div>
       <div style={{ marginTop: "2rem" }}>
         {estado === "rejected" ? (
-          <Link to={`/${curso.ruta}/inscripcion`} style={{ color: "#0b78fb", textDecoration: "underline" }}>Volver a intentar el pago</Link>
+          <Link to={`/${curso.ruta}/inscripcion`} style={{ color: "var(--azul-texto)", textDecoration: "underline" }}>Volver a intentar el pago</Link>
         ) : (
-          <Link to="/" style={{ color: "#0b78fb", textDecoration: "underline" }}>Volver al inicio</Link>
+          <Link to="/" style={{ color: "var(--azul-texto)", textDecoration: "underline" }}>Volver al inicio</Link>
         )}
       </div>
     </div>

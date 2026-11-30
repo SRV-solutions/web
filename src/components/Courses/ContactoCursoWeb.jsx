@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useCallback } from "react";
 import styles from "./ContactoCursoWeb.module.css";
-import { trackConversion } from "../../data/metaPixel";
+import { trackConversion, getMetaCookies } from "../../data/metaPixel";
 import Seo from "../Seo";
 import { Link } from "react-router-dom";
 import Icono from "../Icono";
@@ -399,7 +399,8 @@ function ContactoCursoWeb() {
       const res = await fetch(INSCRIPCION_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...datos, plan }),
+        // Las cookies del Pixel quedan guardadas en el pago para el Purchase por CAPI
+        body: JSON.stringify({ ...datos, plan, ...getMetaCookies() }),
       });
       const data = await res.json().catch(() => ({}));
 

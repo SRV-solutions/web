@@ -44,7 +44,67 @@ const readCookie = (name) => {
   return match ? decodeURIComponent(match[1]) : undefined;
 };
 
-export const getMetaCookies = () => ({ fbp: readCookie('_fbp'), fbc: readCookie('_fbc') });
+// Identificador de clic (fbc) de respaldo, armado con el fbclid de la URL en el formato que documenta Meta
+// (fb.1.<momento en ms>.<fbclid>). El Pixel crea la cookie _fbc recién cuando termina de bajar su configuración;
+// en la primera visita desde un anuncio todavía no existe, y Events Manager marcaba que el servidor mandaba
+// el fbc vacío. Se guarda en sessionStorage para no perderlo al navegar dentro del sitio.
+const FBC_KEY = 'srv_fbc';
+
+const fbclidDeLaUrl = () => {
+  try {
+    return new URLSearchParams(window.location.search).get('fbclid') || '';
+  } catch {
+    return '';
+  }
+};
+
+const fbcDeRespaldo = (fbclid) => {
+  try {
+    const guardado = sessionStorage.getItem(FBC_KEY) || undefined;
+    if (!fbclid || (guardado && guardado.endsWith(`.${fbclid}`))) return guardado;
+    const fbc = `fb.1.${Date.now()}.${fbclid}`;
+    sessionStorage.setItem(FBC_KEY, fbc);
+    return fbc;
+  } catch {
+    return fbclid ? `fb.1.${Date.now()}.${fbclid}` : undefined;
+  }
+};
+
+const leerFbc = () => {
+  if (typeof window === 'undefined') return undefined;
+  const cookie = readCookie('_fbc');
+  const fbclid = fbclidDeLaUrl();
+  // Si la URL trae un clic nuevo y la cookie todavía es de uno anterior, vale el de la URL
+  if (cookie && (!fbclid || cookie.endsWith(`.${fbclid}`))) return cookie;
+  return fbcDeRespaldo(fbclid) || cookie;
+};
+
+export const getMetaCookies = () => ({ fbp: readCookie('_fbp'), fbc: leerFbc() });
+
+// El evento de servidor necesita el fbp, y el Pixel lo crea recién al terminar de cargar. En la primera
+// visita se espera un momento a que aparezca; si la persona se va antes, se manda igual con lo que haya.
+// Si el Pixel está bloqueado (nunca crea la cookie), se espera una sola vez y después no se demora nada más.
+const ESPERA_COOKIES_MS = 3000;
+let pixelSinCookies = false;
+
+// Llama a "listo" con las cookies, sin promesas de por medio: al abandonar la página el envío tiene que
+// salir dentro del mismo aviso del navegador.
+const esperarCookiesMeta = (listo) => {
+  const inicio = Date.now();
+  let timer = null;
+  const terminar = () => {
+    clearTimeout(timer);
+    window.removeEventListener('pagehide', terminar);
+    if (!readCookie('_fbp')) pixelSinCookies = true;
+    listo(getMetaCookies());
+  };
+  const revisar = () => {
+    if (readCookie('_fbp') || Date.now() - inicio >= ESPERA_COOKIES_MS) terminar();
+    else timer = setTimeout(revisar, 100);
+  };
+  window.addEventListener('pagehide', terminar);
+  revisar();
+};
 
 const eventOptions = (eventId) => (eventId ? { eventID: eventId } : undefined);
 
@@ -113,26 +173,33 @@ export const trackConversion = (eventName, data = {}, user = {}) => {
   if (user.email || user.telefono || user.nombre) setUserData(user);
   trackEvent(eventName, data, eventId);
 
-  try {
+  // La URL se toma ahora: el envío puede salir un instante después, cuando ya están las cookies del Pixel
+  const evento = {
+    event_name: eventName,
+    event_id: eventId,
+    event_source_url: window.location.href,
+    currency: data.currency,
+    value: data.value,
+    content_name: data.content_name,
+    content_ids: data.content_ids,
+    content_type: data.content_type,
+    email: user.email,
+    telefono: user.telefono,
+    nombre: user.nombre,
+  };
+
+  const enviar = (cookies) =>
     fetch('/.netlify/functions/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       keepalive: true, // permite que el envío termine aunque el usuario cambie de página
-      body: JSON.stringify({
-        event_name: eventName,
-        event_id: eventId,
-        event_source_url: window.location.href,
-        currency: data.currency,
-        value: data.value,
-        content_name: data.content_name,
-        content_ids: data.content_ids,
-        content_type: data.content_type,
-        ...getMetaCookies(),
-        email: user.email,
-        telefono: user.telefono,
-        nombre: user.nombre,
-      }),
+      body: JSON.stringify({ ...evento, ...cookies }),
     }).catch((err) => console.warn('Error al enviar evento CAPI:', err));
+
+  try {
+    // Con las cookies listas sale en el momento (importa cuando enseguida se redirige a Mercado Pago)
+    if (readCookie('_fbp') || pixelSinCookies) enviar(getMetaCookies());
+    else esperarCookiesMeta(enviar);
   } catch (err) {
     console.warn('Error al enviar evento CAPI:', err);
   }

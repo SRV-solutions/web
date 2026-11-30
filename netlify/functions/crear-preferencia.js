@@ -51,7 +51,7 @@ export async function handler(event) {
   const meta = (value, max) => (typeof value === "string" && value ? value.slice(0, max) : undefined);
   const metaData = {
     fbp: meta(bodyData.fbp, 200),
-    fbc: meta(bodyData.fbc, 200),
+    fbc: meta(bodyData.fbc, 500),
     client_ip: meta(event.headers["x-nf-client-connection-ip"] || event.headers["client-ip"], 100),
     user_agent: meta(event.headers["user-agent"], 500),
   };

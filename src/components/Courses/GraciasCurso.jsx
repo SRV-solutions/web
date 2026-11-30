@@ -75,9 +75,10 @@ export default function GraciasCurso({ cursoKey }) {
 
         if (data.status === "approved") {
           setCursosPack(cursosDePack(data.curso_pagado));
-          // Evita repetir el Purchase si el usuario recarga la página
+          // Evita repetir el Purchase si el usuario recarga la página. Si el servidor no manda event_id
+          // (la compra es de hace días y ya se informó), tampoco se dispara acá.
           const storageKey = `srv_purchase_${paymentId}`;
-          if (!localStorage.getItem(storageKey)) {
+          if (data.event_id && !localStorage.getItem(storageKey)) {
             // Mismas claves de coincidencia (ya hasheadas) que el Purchase que mandó el servidor
             setHashedUserData(data.user_data);
             trackEvent("Purchase", {

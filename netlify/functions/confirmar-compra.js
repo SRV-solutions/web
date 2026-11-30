@@ -28,6 +28,11 @@ async function avisarAppsScript(paymentId) {
   }
 }
 
+// Plazo para informar el Purchase a Meta: una hora menos que las 48 que dura su deduplicación
+const PLAZO_PURCHASE_MS = 47 * 60 * 60 * 1000;
+
+const textoODefault = (valor) => (typeof valor === "string" && valor.trim() ? valor.trim() : undefined);
+
 // La página de "gracias" llama a esta función con el payment_id que devuelve Mercado Pago.
 // Acá se verifica el pago real contra la API de MP y, si está aprobado, se envía el Purchase
 // a Meta por CAPI. El navegador dispara el Pixel con el mismo event_id solo si esto confirma,
@@ -100,40 +105,55 @@ export async function handler(event) {
     const eventId = `purchase_${paymentId}`;
     const payer = payment.payer || {};
     const metadata = payment.metadata || {};
+    // Mercado Pago no siempre devuelve el teléfono y el nombre del pagador: en los intensivos se completa
+    // con lo que la persona cargó en el formulario de inscripción (queda en el metadata del pago)
     const telefono = payer.phone && payer.phone.number
       ? `${payer.phone.area_code || ""}${payer.phone.number}`
-      : undefined;
+      : textoODefault(metadata.telefono);
+    const email = payer.email || textoODefault(metadata.email);
+    const nombre = payer.first_name || textoODefault(metadata.nombre);
 
     // Los intensivos tienen su propio Apps Script (lo avisa la notification_url de inscripcion-intensivo)
     const respaldoAcceso = esIntensivo ? Promise.resolve() : avisarAppsScript(paymentId);
 
-    await sendMetaEvent(event, {
-      eventName: "Purchase",
-      eventId,
-      // La página de gracias en la que está el comprador (la del curso, aunque haya pagado un combo)
-      eventSourceUrl: `${SITE_URL}/${esIntensivo ? producto.ruta : curso.ruta}/gracias`,
-      email: payer.email,
-      telefono,
-      nombre: payer.first_name,
-      // Cookies del navegador; si no llegan, las que se guardaron al crear la preferencia
-      fbp: fbp || metadata.fbp,
-      fbc: fbc || metadata.fbc,
-      clientIp: metadata.client_ip,
-      userAgent: metadata.user_agent,
-      customData: {
-        currency,
-        value,
-        content_name: producto.contentName,
-        content_ids: [producto.itemId],
-        content_type: "product",
-        order_id: paymentId,
-      },
-    });
+    // Meta junta los eventos con el mismo event_id solo si llegan con menos de 48 horas de diferencia.
+    // Si alguien vuelve a abrir esta página días después (una pestaña que quedó en el celular), la compra
+    // ya se informó: mandarla de nuevo la contaría dos veces. Pasado ese plazo no se envía nada a Meta.
+    const aprobadoEn = Date.parse(payment.date_approved || payment.date_created || "") || Date.now();
+    const informarAMeta = Date.now() - aprobadoEn < PLAZO_PURCHASE_MS;
+
+    if (informarAMeta) {
+      await sendMetaEvent(event, {
+        eventName: "Purchase",
+        eventId,
+        // Mismo momento que informa el webhook: cuando se aprobó el pago
+        eventTime: aprobadoEn / 1000,
+        // La página de gracias en la que está el comprador (la del curso, aunque haya pagado un combo)
+        eventSourceUrl: `${SITE_URL}/${esIntensivo ? producto.ruta : curso.ruta}/gracias`,
+        email,
+        telefono,
+        nombre,
+        // Cookies del navegador; si no llegan, las que se guardaron al crear la preferencia
+        fbp: fbp || metadata.fbp,
+        fbc: fbc || metadata.fbc,
+        clientIp: metadata.client_ip,
+        userAgent: metadata.user_agent,
+        customData: {
+          currency,
+          value,
+          content_name: producto.contentName,
+          content_ids: [producto.itemId],
+          content_type: "product",
+          order_id: paymentId,
+        },
+      });
+    }
     await respaldoAcceso;
 
     return json(200, {
       status: "approved",
-      event_id: eventId,
+      // Sin event_id la página de gracias no dispara el Purchase del Pixel
+      event_id: informarAMeta ? eventId : undefined,
       value,
       currency,
       content_name: producto.contentName,
@@ -142,7 +162,7 @@ export async function handler(event) {
       curso_pagado: cursoPagado,
       // Solo hashes SHA-256 (nunca el dato en claro): el Pixel los manda como advanced matching
       // en el Purchase del navegador, igual que el evento de servidor de arriba.
-      user_data: hashedUserData({ email: payer.email, telefono, nombre: payer.first_name }),
+      user_data: informarAMeta ? hashedUserData({ email, telefono, nombre }) : undefined,
     });
   } catch (error) {
     console.error("Error confirmando compra:", error);

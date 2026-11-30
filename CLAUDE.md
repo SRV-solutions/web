@@ -46,4 +46,6 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
   lo cambia `Header/Nav/BotonTema.jsx`. Una página nueva tiene modo claro sola: tiene que usar las variables.
   Quedan iguales en los dos modos el diploma de los certificados y las pantallas simuladas de
   `GestionCoop/animaciones/`. El menú completo de la barra se ve desde
-  1280 px; debajo, botón de menú. Pruebas: `npm test` (runner de Node, archivos `*.test.js`).
+  1280 px; debajo, botón de menú.
+- Pruebas: `npm test` (runner de Node, archivos `*.test.js`). `npm run lint` (ESLint, `eslint.config.js`) tiene
+  que dar 0 problemas; cada regla que se aparta de la recomendada tiene su motivo escrito en la config.

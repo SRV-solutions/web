@@ -6,9 +6,9 @@
 export const CLAVE_TEMA = "srv_tema";
 // La landing, las páginas de venta y de gracias de cada curso (/<curso>/inscripcion y /<curso>/gracias),
 // las legales, empresas, próximos cursos, Fundamentos IA, los certificados (el diploma queda igual), la guía
-// de redes, Sentryx, EventBox y el amigo invisible
+// de redes, Sentryx, EventBox, GestiónCoop (sus pantallas simuladas quedan iguales) y el amigo invisible
 export const CON_TEMA =
-  /^\/(?:|[a-z-]+\/(?:inscripcion|gracias)|terminos|privacidad|arrepentimiento|baja|empresas|proximos-cursos|fundamentos-ia|certificates\/[^/]+|redes|eventbox|sentryx|amigo-invisible)$/;
+  /^\/(?:|[a-z-]+\/(?:inscripcion|gracias)|terminos|privacidad|arrepentimiento|baja|empresas|proximos-cursos|fundamentos-ia|certificates\/[^/]+|redes|eventbox|sentryx|amigo-invisible|gestioncoop)$/;
 
 export function tieneTema(ruta) {
   return CON_TEMA.test(ruta);

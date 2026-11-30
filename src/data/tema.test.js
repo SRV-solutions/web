@@ -43,7 +43,7 @@ test("las páginas institucionales tienen modo claro", () => {
 });
 
 test("la guía de redes, los productos y el amigo invisible tienen modo claro", () => {
-  for (const ruta of ["/redes", "/eventbox", "/sentryx", "/amigo-invisible"]) {
+  for (const ruta of ["/redes", "/eventbox", "/sentryx", "/amigo-invisible", "/gestioncoop"]) {
     assert.equal(tieneTema(ruta), true, ruta);
   }
 });

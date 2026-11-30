@@ -216,7 +216,7 @@ export default function Home() {
           </a>
         </div>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.heroAlt}>
-          ¿Necesitás software para tu empresa? Cotizalo acá →
+          ¿Necesitás software para tu empresa? Cotizalo&nbsp;acá&nbsp;→
         </a>
 
         <ul className={styles.trustBar}>

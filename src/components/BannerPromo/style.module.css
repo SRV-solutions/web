@@ -29,6 +29,7 @@
 }
 
 .icono {
+  flex-shrink: 0; /* en el celular, con el texto en dos renglones, se achicaba hasta casi no verse */
   color: var(--naranja-texto);
   font-size: 1.1rem;
 }

@@ -26,3 +26,7 @@ dist-ssr
 
 # Historias de WhatsApp: imágenes exportadas que se publican a mano, no van al repo
 docs/creativos/historias-whatsapp/
+
+# Apps Script de los intensivos (proyecto «Curso FullStack»): trae los links de invitación a los grupos
+# de alumnos y el repo es público. Se trabaja en local y los cambios se aplican a mano en Google.
+appscript-intensivo.gs

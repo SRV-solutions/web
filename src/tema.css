@@ -1,0 +1,43 @@
+/* Colores de la landing, la barra, el banner de promo y el pie (src/components/{Home,Header,BannerPromo,Footer}).
+   Cada color se decide acá una sola vez; los componentes usan solo estas variables. */
+
+:root {
+  /* Marca: rellenos, bordes y dibujos */
+  --azul: #0b78fb;
+  --naranja: #f6950a;
+  --verde: #30a05a;
+
+  /* Marca como texto */
+  --azul-texto: #0b78fb;
+  --naranja-texto: #f6950a;
+  --verde-texto: #30a05a;
+  --azul-suave: #9fc7ff;
+  --azul-etiqueta: #6fb0ff;
+  --verde-suave: #4fd17f;
+
+  /* Fondos */
+  --fondo: #000000;
+  --superficie: #0d0d0d;
+  --superficie-hundida: #050505;
+  --barra: #1f1f1f;
+  --menu: #2b2b2b;
+  --menu-hover: #383838;
+  --menu-movil: #171717;
+
+  /* Textos, del más fuerte al más apagado */
+  --texto: #ffffff;
+  --texto-1: #e0e0e0;
+  --texto-2: #d0d0d0;
+  --texto-3: #b5b5b5;
+  --texto-4: #9a9a9a;
+  --texto-5: #7a7a7a;
+
+  /* Bordes y sombras */
+  --borde: #1f1f1f;
+  --borde-frio: #1f2937;
+  --borde-menu: #333333;
+  --borde-punteado: #555555;
+  --sombra-barra: rgba(0, 0, 0, 0.4);
+  --sombra-menu: rgba(0, 0, 0, 0.5);
+  --constelacion-linea: rgba(159, 199, 255, 0.45);
+}

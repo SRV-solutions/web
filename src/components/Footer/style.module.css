@@ -1,10 +1,10 @@
 .footer_container {
-  background-color: #050505;
-  color: #ffffff;
+  background-color: var(--superficie-hundida);
+  color: var(--texto);
   display: flex;
   flex-direction: column;
   padding: 4rem 2rem 2rem 2rem;
-  border-top: 1px solid #1a1a1a;
+  border-top: 1px solid var(--borde);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   box-sizing: border-box;
   width: 100%;
@@ -13,13 +13,13 @@
 
 /* Identidad de Marca */
 .orange {
-  color: #f6950a;
+  color: var(--naranja-texto);
 }
 .green {
-  color: #30a05a;
+  color: var(--verde-texto);
 }
 .blue {
-  color: #0b78fb;
+  color: var(--azul-texto);
 }
 
 .section_heading {
@@ -30,7 +30,7 @@
 }
 
 .text_muted {
-  color: #888888;
+  color: var(--texto-5);
 }
 
 .footer_data-container {
@@ -72,7 +72,7 @@
 }
 
 .icons_links {
-  color: #ffffff;
+  color: var(--texto);
   font-size: 1.5rem;
   transition: color 0.2s ease, transform 0.2s ease;
   display: flex;
@@ -81,7 +81,7 @@
 }
 
 .icons_links:hover {
-  color: #f6950a;
+  color: var(--naranja-texto);
   transform: translateY(-2px);
 }
 
@@ -97,7 +97,7 @@
 
 .footer_link {
   text-decoration: none;
-  color: #a0a0a0;
+  color: var(--texto-4);
   font-size: 0.95rem;
   transition: color 0.2s ease, transform 0.2s ease;
   width: fit-content;
@@ -105,7 +105,7 @@
 }
 
 .footer_link:hover {
-  color: #f6950a;
+  color: var(--naranja-texto);
   transform: translateX(4px); /* Se reemplaza padding-left por transform para evitar relayout */
 }
 
@@ -116,7 +116,7 @@
 }
 
 .section_info p {
-  color: #999999;
+  color: var(--texto-4);
   font-size: 0.9rem;
   line-height: 1.5;
   margin: 0;
@@ -124,7 +124,7 @@
 
 /* Barra inferior */
 .bottom_bar {
-  border-top: 1px solid #141414;
+  border-top: 1px solid var(--borde);
   padding-top: 2rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -133,7 +133,7 @@
 }
 
 .derechos {
-  color: #666666;
+  color: var(--texto-5);
   font-size: 0.85rem;
   margin: 0;
   letter-spacing: 0.05rem;
@@ -172,9 +172,9 @@
 
 .arrepentimiento {
   padding: 0.45rem 1rem;
-  border: 1px solid #f6950a;
+  border: 1px solid var(--naranja);
   border-radius: 999px;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
@@ -182,19 +182,19 @@
 }
 
 .arrepentimiento:hover {
-  background-color: #f6950a;
+  background-color: var(--naranja);
   color: #000;
 }
 
 .legal_link {
-  color: #a0a0a0;
+  color: var(--texto-4);
   font-size: 0.85rem;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .legal_link:hover {
-  color: #f6950a;
+  color: var(--naranja-texto);
 }
 
 .datos_legales {
@@ -204,7 +204,7 @@
   justify-content: center;
   gap: 1rem;
   margin-bottom: 1rem;
-  color: #777777;
+  color: var(--texto-5);
   font-size: 0.8rem;
 }
 

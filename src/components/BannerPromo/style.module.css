@@ -6,8 +6,8 @@
   gap: 0.6rem;
   padding: 0.6rem max(16px, env(safe-area-inset-right, 0px)) 0.6rem max(16px, env(safe-area-inset-left, 0px));
   background: linear-gradient(90deg, rgba(246, 149, 10, 0.22), rgba(11, 120, 251, 0.16));
-  border-bottom: 1px solid #f6950a;
-  color: #e8e8e8;
+  border-bottom: 1px solid var(--naranja);
+  color: var(--texto-1);
   font-size: 0.9rem;
   line-height: 1.4;
   text-align: center;
@@ -18,17 +18,17 @@
 }
 
 .banner strong {
-  color: #ffffff;
+  color: var(--texto);
 }
 
 .banner a {
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .icono {
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-size: 1.1rem;
 }

@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { m, useInView, useReducedMotion } from "framer-motion";
 import { LuMoon, LuSun } from "react-icons/lu";
 import a from "./animaciones.module.css";

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Seo from "../Seo";
 import styles from "./style.module.css";
 import { codigoGuardado, tomarCodigoDeLaUrl, vinoDelLink } from "./sesion";

@@ -1,4 +1,3 @@
-import React from "react";
 import { m } from "framer-motion";
 import { LuCheck } from "react-icons/lu";
 import a from "./animaciones.module.css";

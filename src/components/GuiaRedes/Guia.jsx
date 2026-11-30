@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./style.module.css";
 
 // Contenido de la guía «Redes y nube desde cero», el mismo del PDF (REDES\guias-redes\pdf). Si cambia el PDF,
@@ -125,6 +124,9 @@ export const VOCABULARIO = (
 );
 
 // palabra: la que se comenta en cada clip (tabla «Encontrá tu tema» del PDF). La 10 no tiene: no va en el índice.
+// Las filas de cada Tabla son listas de celdas con <C> adentro: Tabla pone cada celda en un <td key>, así que no
+// llevan key (ESLint no lo ve y avisa igual).
+/* eslint-disable react/jsx-key */
 export const SECCIONES = [
   {
     num: 1,
@@ -625,3 +627,4 @@ export const SECCIONES = [
     ),
   },
 ];
+/* eslint-enable react/jsx-key */

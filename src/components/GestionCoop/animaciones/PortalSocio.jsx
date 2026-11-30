@@ -1,4 +1,3 @@
-import React from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { LuChartColumn, LuCheck, LuHouse, LuMessageSquareWarning, LuReceiptText } from "react-icons/lu";
 import a from "./animaciones.module.css";

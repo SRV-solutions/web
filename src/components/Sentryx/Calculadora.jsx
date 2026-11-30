@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import styles from "./style.module.css";
 import { whatsappLink } from "../../data/legal";
 import { PRECIOS } from "./contenido";

@@ -1,6 +1,5 @@
 // Íconos SVG del juego: Lucide (react-icons/lu) en vez de emojis, que en Windows se ven como cuadraditos.
 // Cada ícono se importa por nombre, así el bundle solo lleva los que se usan.
-import React from "react";
 import {
   LuAlarmClock,
   LuAngry,

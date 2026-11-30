@@ -1,4 +1,4 @@
-import { LEVELS, SALARY_USD, ROLE_DESIGN } from "./data";
+import { SALARY_USD, ROLE_DESIGN } from "./data";
 import {
   fx,
   price,
@@ -9,7 +9,6 @@ import {
   incidentWin,
   incidentLose,
   fmtArs,
-  pick,
   roleMinigame,
 } from "./helpers";
 import { FIN_EVENTS } from "./finanzas";

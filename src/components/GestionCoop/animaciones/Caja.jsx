@@ -1,4 +1,3 @@
-import React from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { LuCheck, LuScanBarcode } from "react-icons/lu";
 import a from "./animaciones.module.css";

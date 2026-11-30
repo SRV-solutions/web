@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Icono from "../Icono";
 import { LuCircleCheck, LuHeart, LuPencil, LuThumbsDown } from "react-icons/lu";
 import styles from "./style.module.css";

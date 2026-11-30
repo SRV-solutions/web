@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "../style.module.css";
 import { TERMINAL_COMMANDS, TERMINAL_COMMANDS_PRO } from "../data";
 import { shuffle } from "../helpers";

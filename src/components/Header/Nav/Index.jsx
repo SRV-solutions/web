@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
 // Se mantienen los íconos; para optimizar aún más se pueden reemplazar por SVGs inline
 import {

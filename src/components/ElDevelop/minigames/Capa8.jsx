@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import styles from "../style.module.css";
 import { CAPA8_TICKETS } from "../data";
 import { shuffle } from "../helpers";

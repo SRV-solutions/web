@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import Seo from "../Seo";
 import styles from "./style.module.css";
@@ -398,7 +398,7 @@ function Sidebar({ game, onShare }) {
       </div>
 
       <div className={styles.goal}>
-        <span className={styles.kicker}>// TODO: próximo objetivo</span>
+        <span className={styles.kicker}>{"// TODO: próximo objetivo"}</span>
         <p>{nextGoal(game)}</p>
       </div>
 

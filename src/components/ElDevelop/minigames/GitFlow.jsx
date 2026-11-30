@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "../style.module.css";
 import { GIT_FLOW, GIT_FLOW_PRO } from "../data";
 import { shuffle } from "../helpers";

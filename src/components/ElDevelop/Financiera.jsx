@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./style.module.css";
 import { fmtArs, fmtUsd } from "./helpers";
 import {

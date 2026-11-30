@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../style.module.css";
 
 // Cuenta regresiva en segundos; llama a onEnd una sola vez al llegar a 0

@@ -1,4 +1,3 @@
-/* global __PROMO__ */
 import { leerPromo, promoVigente } from "../../netlify/lib/promo.js";
 
 // Promo con fecha para los cursos grabados: vite.config.js inyecta acá la variable PROMO de Netlify al publicar

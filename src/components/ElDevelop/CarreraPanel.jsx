@@ -1,6 +1,6 @@
 // Pestaña "Carrera": mercado laboral, reputación, tu laburo, el historial y tu propia startup.
 // Lee el estado sin mutarlo; las acciones van por act(fn, ...args), igual que La Financiera.
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./style.module.css";
 import cr from "./carrera.module.css";
 import { Icon, IconText } from "./icons";

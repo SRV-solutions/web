@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { m, useInView } from "framer-motion";
 import { LuFileSpreadsheet } from "react-icons/lu";
 import a from "./animaciones.module.css";

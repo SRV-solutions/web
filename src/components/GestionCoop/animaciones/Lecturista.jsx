@@ -1,4 +1,3 @@
-import React from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { LuCheck, LuCloud, LuGauge, LuSmartphone, LuWifi, LuWifiOff } from "react-icons/lu";
 import a from "./animaciones.module.css";

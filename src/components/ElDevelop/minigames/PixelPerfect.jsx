@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuCheck, LuMinus, LuPlus, LuEyeOff, LuRuler } from "react-icons/lu";
 import styles from "../style.module.css";
 import ex from "./juegosA.module.css";

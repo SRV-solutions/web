@@ -1,4 +1,3 @@
-import React from "react";
 import { Helmet } from "react-helmet";
 import { SITE_URL, IMAGEN_POR_DEFECTO, SEO_PAGINAS } from "../data/seo";
 

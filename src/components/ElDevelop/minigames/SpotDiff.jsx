@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { LuCheck, LuX, LuFileCode, LuBug, LuGitCompare } from "react-icons/lu";
 import styles from "../style.module.css";
 import ex from "./juegosB.module.css";

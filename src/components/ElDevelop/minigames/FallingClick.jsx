@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "../style.module.css";
 import { FALLING_SETS } from "../data";
 import { rand, pick, chance } from "../helpers";

@@ -45,6 +45,8 @@ export async function sendMetaEvent(event, {
   // Si el evento no lo dispara el navegador del comprador, se pasan los que se guardaron antes
   clientIp,
   userAgent,
+  // Momento real del evento en segundos (por ejemplo, cuando se aprobó el pago); si no viene, es ahora
+  eventTime,
   customData = {},
 }) {
   const pixelId = process.env.META_PIXEL_ID;
@@ -61,7 +63,7 @@ export async function sendMetaEvent(event, {
     data: [
       {
         event_name: eventName,
-        event_time: Math.floor(Date.now() / 1000),
+        event_time: Number.isFinite(eventTime) ? Math.floor(eventTime) : Math.floor(Date.now() / 1000),
         event_id: cleanString(eventId, 100),
         event_source_url: cleanString(eventSourceUrl, 500),
         action_source: "website",
@@ -70,7 +72,8 @@ export async function sendMetaEvent(event, {
           ph: hashed.ph ? [hashed.ph] : undefined,
           fn: hashed.fn ? [hashed.fn] : undefined,
           fbp: cleanString(fbp),
-          fbc: cleanString(fbc),
+          // El fbclid puede ser largo: cortado no sirve (Meta lo toma como modificado)
+          fbc: cleanString(fbc, 500),
           client_ip_address:
             event.headers["x-nf-client-connection-ip"] || event.headers["client-ip"] || cleanString(clientIp, 100),
           client_user_agent: event.headers["user-agent"] || cleanString(userAgent, 500),

@@ -27,6 +27,10 @@ function limpiar(texto, max) {
   return String(texto || "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+function datoMeta(valor, max) {
+  return typeof valor === "string" && valor ? valor.slice(0, max) : undefined;
+}
+
 function validar({ nombre, email, telefono }) {
   if (nombre.length < 3 || !/^[\p{L}' .-]+$/u.test(nombre)) return "nombre";
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return "email";
@@ -128,6 +132,12 @@ export async function handler(event) {
       nombre: datos.nombre,
       email: datos.email,
       telefono: datos.telefono,
+      // Datos del navegador para el Purchase por CAPI (los lee confirmar-compra): si paga más tarde con el
+      // link del mail, desde otro dispositivo, Meta igual puede unir la compra con el clic en el anuncio
+      fbp: datoMeta(body.fbp, 200),
+      fbc: datoMeta(body.fbc, 500),
+      client_ip: datoMeta(event.headers["x-nf-client-connection-ip"] || event.headers["client-ip"], 100),
+      user_agent: datoMeta(event.headers["user-agent"], 500),
     },
     payment_methods: {
       installments: plan.maxCuotas,

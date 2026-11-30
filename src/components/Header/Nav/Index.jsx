@@ -99,7 +99,7 @@ const Nav = () => {
               alt="Logo de SRV"
               width="45"
               height="45"
-              fetchPriority="high"
+              fetchpriority="high"
             />
           </Link>
         </div>

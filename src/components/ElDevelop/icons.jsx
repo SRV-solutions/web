@@ -912,7 +912,7 @@ const SEQ = `(?:\\p{Regional_Indicator}{2}|[#*0-9]\\uFE0F?\\u20E3|${PICTO}(?:\\u
 const LEADING_RE = new RegExp(`^\\s*(${SEQ}+)\\s*`, "u");
 const FIRST_RE = new RegExp(`^${SEQ}`, "u");
 const ALL_RE = new RegExp(`${SEQ}+`, "gu");
-const MODS_RE = /[️\u{1F3FB}-\u{1F3FF}]/gu;
+const MODS_RE = /\uFE0F|[\u{1F3FB}-\u{1F3FF}]/gu; // el selector de emoji y los tonos de piel
 
 // Saca el bloque de emojis con que arranca un texto (y el espacio que sigue)
 export function sinEmoji(text) {

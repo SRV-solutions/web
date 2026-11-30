@@ -46,9 +46,4 @@ export default defineConfig({
   define: {
     __PROMO__: JSON.stringify(PROMO),
   },
-  resolve: {
-    alias: {
-      'react-facebook-pixel': '/node_modules/react-facebook-pixel/dist/fb-pixel.js',
-    },
-  },
 });

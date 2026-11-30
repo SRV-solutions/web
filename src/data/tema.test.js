@@ -34,6 +34,14 @@ test("las páginas de venta y de gracias de los cursos tienen modo claro", () =>
   assert.equal(tieneTema("/python/inscripcion/extra"), false);
 });
 
+test("las páginas institucionales tienen modo claro", () => {
+  for (const ruta of ["/terminos", "/privacidad", "/arrepentimiento", "/baja", "/empresas", "/proximos-cursos",
+    "/fundamentos-ia", "/certificates/ABC-123"]) {
+    assert.equal(tieneTema(ruta), true, ruta);
+  }
+  assert.equal(tieneTema("/certificates/a/b"), false);
+});
+
 test("en una página que todavía no tiene modo claro es oscuro, aunque se haya elegido claro", () => {
   assert.equal(tieneTema("/el-develop"), false);
   assert.equal(temaDeRuta("claro", "/el-develop"), "oscuro");

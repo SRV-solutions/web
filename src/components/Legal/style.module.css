@@ -1,7 +1,7 @@
 /* Páginas legales: términos, privacidad, arrepentimiento y baja */
 .page {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--fondo);
+  color: var(--texto);
   padding: 4rem 1.25rem 5rem;
 }
 
@@ -12,7 +12,7 @@
 
 .kicker {
   margin: 0;
-  color: #0b78fb;
+  color: var(--azul-texto);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -28,12 +28,12 @@
 }
 
 .orange {
-  color: #f6950a;
+  color: var(--naranja-titulo); /* solo en títulos */
 }
 
 .lead {
   margin: 0 0 2rem;
-  color: #ccc;
+  color: var(--texto-2);
   font-size: 1.05rem;
   line-height: 1.65;
 }
@@ -41,19 +41,19 @@
 .h2 {
   margin: 2.4rem 0 0.8rem;
   padding-left: 0.75rem;
-  border-left: 3px solid #0b78fb;
+  border-left: 3px solid var(--azul);
   font-size: 1.15rem;
   font-weight: 800;
 }
 
 .inner p,
 .inner li {
-  color: #c8c8c8;
+  color: var(--texto-2);
   line-height: 1.7;
 }
 
 .inner a {
-  color: #f6950a;
+  color: var(--naranja-texto);
 }
 
 .inner ul {
@@ -66,7 +66,7 @@
 
 .actualizacion {
   margin-top: 3rem;
-  color: #777 !important;
+  color: var(--texto-5) !important;
   font-size: 0.9rem;
 }
 
@@ -74,17 +74,17 @@
 .devNote {
   margin: 0 0 1.5rem;
   padding: 0.75rem 1rem;
-  border: 1px dashed #f6950a;
+  border: 1px dashed var(--naranja);
   border-radius: 8px;
   background: rgba(246, 149, 10, 0.08);
-  color: #f6c27a !important;
+  color: var(--naranja-suave) !important;
   font-size: 0.9rem;
 }
 
 .faltante {
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-weight: 700;
-  border-bottom: 1px dashed #f6950a;
+  border-bottom: 1px dashed var(--naranja);
 }
 
 /* Datos del vendedor */
@@ -99,16 +99,16 @@
   grid-template-columns: 190px 1fr;
   gap: 1rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid #1a1a1a;
+  border-bottom: 1px solid var(--borde);
 }
 
 .datoFila dt {
-  color: #888;
+  color: var(--texto-5);
 }
 
 .datoFila dd {
   margin: 0;
-  color: #fff;
+  color: var(--texto);
 }
 
 /* Tablas de promociones */
@@ -125,14 +125,14 @@
 .tabla th,
 .tabla td {
   padding: 0.7rem 0.6rem;
-  border-bottom: 1px solid #1f1f1f;
+  border-bottom: 1px solid var(--borde);
   text-align: left;
   vertical-align: top;
-  color: #c8c8c8;
+  color: var(--texto-2);
 }
 
 .tabla th {
-  color: #fff;
+  color: var(--texto);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -143,9 +143,9 @@
   gap: 1.1rem;
   margin-top: 1.5rem;
   padding: 1.5rem;
-  border: 1px solid #1f1f1f;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background-color: #0d0d0d;
+  background-color: var(--superficie);
 }
 
 .campo {
@@ -159,7 +159,7 @@
 }
 
 .campo small {
-  color: #888;
+  color: var(--texto-5);
 }
 
 .campo input,
@@ -167,22 +167,22 @@
 .campo textarea {
   width: 100%;
   padding: 0.75rem 0.85rem;
-  border: 1px solid #333;
+  border: 1px solid var(--borde-menu);
   border-radius: 8px;
-  background-color: #000;
-  color: #fff;
+  background-color: var(--fondo);
+  color: var(--texto);
   font: inherit;
 }
 
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
-  border-color: #0b78fb;
+  border-color: var(--azul);
   outline: none;
 }
 
 .error {
-  color: #ff7b7b;
+  color: var(--rojo-texto);
   font-size: 0.85rem;
 }
 
@@ -196,7 +196,7 @@
   padding: 0.9rem 1.4rem;
   border: none;
   border-radius: 8px;
-  color: #fff !important;
+  color: var(--texto) !important;
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -204,22 +204,22 @@
 }
 
 .btnPrimary {
-  background-color: #0b78fb;
+  background-color: var(--azul);
 }
 
 .btnWhatsapp {
-  background-color: #30a05a;
+  background-color: var(--verde);
 }
 
 .btnMail {
-  background-color: #1f1f1f;
-  border: 1px solid #333;
+  background-color: var(--barra);
+  border: 1px solid var(--borde-menu);
 }
 
 .resultado {
   margin-top: 1.5rem;
   padding: 1.5rem;
-  border: 1px solid #30a05a;
+  border: 1px solid var(--verde);
   border-radius: 12px;
   background-color: rgba(48, 160, 90, 0.08);
 }
@@ -227,7 +227,7 @@
 .codigo {
   display: block;
   margin: 0.5rem 0 1rem;
-  color: #f6950a;
+  color: var(--naranja-texto);
   font-family: Consolas, monospace;
   font-size: 1.6rem;
   font-weight: 700;

@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Montserrat:wght@400;600;800&family=Great+Vibes&display=swap');
 
 .wrapperSection {
-  background-color: #000000;
+  background-color: var(--fondo);
   min-height: 85vh;
   padding: 3rem 1.5rem;
   display: flex;
@@ -150,14 +150,14 @@
 /* Feedback States */
 .loadingContainer {
   text-align: center;
-  color: #aaaaaa;
+  color: var(--texto-3);
 }
 
 .spinner {
   width: 36px;
   height: 36px;
   border: 3px solid rgba(11, 120, 251, 0.2);
-  border-top-color: #0b78fb;
+  border-top-color: var(--azul);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 1rem auto;
@@ -170,18 +170,18 @@
 .errorCard {
   text-align: center;
   padding: 2rem;
-  background-color: #0d0d0d;
-  border: 1px solid #ff4d4d;
+  background-color: var(--superficie);
+  border: 1px solid var(--rojo-texto);
   border-radius: 8px;
   max-width: 450px;
-  color: #ffffff;
+  color: var(--texto);
 }
 
 .errorIcon {
   width: 40px;
   height: 40px;
   background-color: rgba(255, 77, 77, 0.2);
-  color: #ff4d4d;
+  color: var(--rojo-texto);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -194,7 +194,7 @@
   display: inline-block;
   margin-top: 1rem;
   padding: 0.6rem 1.2rem;
-  background-color: #f6950a;
+  background-color: var(--naranja);
   color: #000000;
   text-decoration: none;
   font-weight: 800;

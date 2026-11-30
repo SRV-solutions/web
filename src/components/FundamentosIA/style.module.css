@@ -1,7 +1,7 @@
 /* Página gratuita Fundamentos de IA */
 .page {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--fondo);
+  color: var(--texto);
   padding: 4rem 1.25rem 5rem;
 }
 
@@ -12,7 +12,7 @@
 
 .kicker {
   margin: 0;
-  color: #30a05a;
+  color: var(--verde-texto);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -28,13 +28,13 @@
 }
 
 .orange {
-  color: #f6950a;
+  color: var(--naranja-titulo); /* solo en títulos */
 }
 
 .lead {
   margin: 0 0 2rem;
   max-width: 65ch;
-  color: #ccc;
+  color: var(--texto-2);
   font-size: 1.05rem;
   line-height: 1.65;
 }
@@ -50,9 +50,9 @@
   flex-direction: column;
   gap: 0.6rem;
   padding: 1.4rem;
-  border: 1px solid #1f1f1f;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background-color: #0d0d0d;
+  background-color: var(--superficie);
   min-width: 0;
 }
 
@@ -64,7 +64,7 @@
 
 .card p {
   margin: 0;
-  color: #c8c8c8;
+  color: var(--texto-2);
   line-height: 1.6;
   font-size: 0.95rem;
 }
@@ -86,7 +86,7 @@
   justify-content: center;
   padding: 0.7rem 1.1rem;
   border-radius: 8px;
-  color: #fff;
+  color: var(--texto);
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
@@ -94,22 +94,22 @@
 
 .btnVideo,
 .btnYoutube {
-  background-color: #0b78fb;
+  background-color: var(--azul);
 }
 
 .btnGuia,
 .btnDiscord {
-  background-color: #1f1f1f;
-  border: 1px solid #333;
+  background-color: var(--barra);
+  border: 1px solid var(--borde-menu);
 }
 
 .enCamino {
   display: inline-flex;
   align-items: center;
   padding: 0.7rem 1.1rem;
-  border: 1px dashed #f6950a;
+  border: 1px dashed var(--naranja);
   border-radius: 8px;
-  color: #f6c27a;
+  color: var(--naranja-suave);
   font-weight: 700;
   font-size: 0.9rem;
 }
@@ -119,9 +119,9 @@
   display: inline-flex;
   align-items: center;
   padding: 0.7rem 1.1rem;
-  border: 1px solid #30a05a;
+  border: 1px solid var(--verde);
   border-radius: 8px;
-  color: #7fd09c;
+  color: var(--verde-pastel);
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
@@ -131,7 +131,7 @@
 .registro {
   margin-top: 3rem;
   padding: 2rem 1.5rem;
-  border: 1px solid #0b78fb;
+  border: 1px solid var(--azul);
   border-radius: 14px;
   background: rgba(11, 120, 251, 0.07);
 }
@@ -144,7 +144,7 @@
 
 .registro > p {
   margin: 0 0 1.2rem;
-  color: #c8c8c8;
+  color: var(--texto-2);
 }
 
 .form {
@@ -157,15 +157,15 @@
 .campo {
   width: 100%;
   padding: 0.85rem 0.9rem;
-  border: 1px solid #333;
+  border: 1px solid var(--borde-menu);
   border-radius: 8px;
-  background-color: #000;
-  color: #fff;
+  background-color: var(--fondo);
+  color: var(--texto);
   font: inherit;
 }
 
 .campo:focus {
-  border-color: #0b78fb;
+  border-color: var(--azul);
   outline: none;
 }
 
@@ -182,7 +182,7 @@
   padding: 0.85rem 1.2rem;
   border: none;
   border-radius: 8px;
-  background-color: #f6950a;
+  background-color: var(--naranja);
   color: #000;
   font: inherit;
   font-weight: 800;
@@ -197,38 +197,38 @@
 .consentimiento {
   grid-column: 1 / -1;
   margin: 0;
-  color: #888;
+  color: var(--texto-5);
   font-size: 0.82rem;
 }
 
 .consentimiento a {
-  color: #f6950a;
+  color: var(--naranja-texto);
 }
 
 .registroOk {
   margin: 0;
   padding: 1rem;
-  border: 1px solid #30a05a;
+  border: 1px solid var(--verde);
   border-radius: 8px;
   background: rgba(48, 160, 90, 0.08);
-  color: #c8f0d6;
+  color: var(--verde-suave);
 }
 
 .registroError {
   grid-column: 1 / -1;
   margin: 0;
-  color: #ff7b7b;
+  color: var(--rojo-texto);
   font-size: 0.9rem;
 }
 
 .registroError a {
-  color: #f6950a;
+  color: var(--naranja-texto);
 }
 
 .comunidad {
   margin-top: 3rem;
   padding: 2rem 1.5rem;
-  border: 1px solid #30a05a;
+  border: 1px solid var(--verde);
   border-radius: 14px;
   background: rgba(48, 160, 90, 0.07);
   text-align: center;
@@ -242,7 +242,7 @@
 
 .comunidad p {
   margin: 0 0 1.2rem;
-  color: #c8c8c8;
+  color: var(--texto-2);
 }
 
 .acciones {
@@ -259,17 +259,17 @@
 .siguiente h2 {
   margin: 0 0 0.5rem;
   padding-left: 0.75rem;
-  border-left: 3px solid #0b78fb;
+  border-left: 3px solid var(--azul);
   font-size: 1.2rem;
   font-weight: 800;
 }
 
 .siguiente p {
   margin: 0;
-  color: #c8c8c8;
+  color: var(--texto-2);
   line-height: 1.7;
 }
 
 .siguiente a {
-  color: #f6950a;
+  color: var(--naranja-texto);
 }

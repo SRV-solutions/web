@@ -44,11 +44,8 @@ export function htmlDePagina(base, pagina, { SITE_URL, IMAGEN_POR_DEFECTO }) {
     html = html.replace(/\s*<meta property="og:image:(width|height)"[^>]*>/g, "");
   }
   if (pagina.noindex) {
-    // Con data-react-helmet, la página lo saca sola si resulta que sí se indexa
-    html = html.replace(
-      /(<link[^>]*rel="canonical"[^>]*>)/,
-      `$1\n  <meta data-react-helmet="true" name="robots" content="noindex, follow" />`
-    );
+    // Si al final la app muestra una página que sí se indexa, Seo.jsx lo saca
+    html = html.replace(/(<link[^>]*rel="canonical"[^>]*>)/, `$1\n  <meta name="robots" content="noindex, follow" />`);
   }
   return html;
 }

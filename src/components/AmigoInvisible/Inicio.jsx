@@ -45,8 +45,8 @@ export default function Inicio({ ir }) {
           <Icono de={LuUsers} className={styles.pasoIcono} />
           <h2>Armá el grupo</h2>
           <p>
-            Nombre, fecha del intercambio y presupuesto. Te damos un link para pasar por WhatsApp: no hace falta
-            cargar a nadie.
+            Nombre, fecha del intercambio y monto del regalo, con mínimo y máximo. Te damos un link para pasar por
+            WhatsApp: no hace falta cargar a nadie.
           </p>
         </li>
         <li className={styles.paso}>

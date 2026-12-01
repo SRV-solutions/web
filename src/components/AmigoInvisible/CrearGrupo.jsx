@@ -5,6 +5,7 @@ import { LuCircleCheck } from "react-icons/lu";
 import styles from "./style.module.css";
 import { hoyLocal, llamar, mensajeDe, nuevoPedido, sumarDias } from "./api";
 import { MAX_DIAS_HASTA_INTERCAMBIO } from "./reglas";
+import { presupuesto } from "./presupuesto";
 import Invitacion from "./Invitacion";
 
 const mailValido = (mail) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail.trim());
@@ -25,6 +26,10 @@ function textoDelProblema({ campo }) {
       return "Ponele un nombre al grupo.";
     case "fecha":
       return `Elegí la fecha del intercambio: de hoy a ${MAX_DIAS_HASTA_INTERCAMBIO} días.`;
+    case "montoInvalido":
+      return "Escribí los montos en pesos, solo con números y sin centavos: por ejemplo, 20000 o 20.000.";
+    case "montoAlReves":
+      return "El monto mínimo no puede ser más alto que el máximo.";
     case "organizador":
       return "Escribí tu nombre.";
     case "mailOrganizador":
@@ -48,14 +53,15 @@ export default function CrearGrupo() {
   const crear = async (e) => {
     e.preventDefault();
     const form = new FormData(e.target);
+    const monto = presupuesto(form.get("montoMinimo"), form.get("montoMaximo"));
     const datos = {
-      grupo: { nombre: form.get("grupo"), fecha: form.get("fecha"), presupuesto: form.get("presupuesto") },
+      grupo: { nombre: form.get("grupo"), fecha: form.get("fecha"), presupuesto: monto.texto },
       organizador: { nombre: form.get("nombre"), mail: form.get("mail") },
       participa: form.get("participa") === "on",
       novedades: form.get("novedades") === "on",
       empresa: form.get("empresa"),
     };
-    const problema = revisar(datos);
+    const problema = revisar(datos) || (monto.error && { campo: monto.error });
     if (problema) {
       setError(textoDelProblema(problema));
       setEnvio("error");
@@ -128,10 +134,29 @@ export default function CrearGrupo() {
                 required
               />
             </label>
-            <label className={styles.etiqueta}>
-              Presupuesto (opcional)
-              <input className={styles.campo} name="presupuesto" placeholder="Hasta $20.000" maxLength={40} />
-            </label>
+            <div className={styles.etiqueta} role="group" aria-labelledby="monto-regalo">
+              <span id="monto-regalo">Monto del regalo (opcional)</span>
+              <div className={styles.montos}>
+                <input
+                  className={styles.campo}
+                  name="montoMinimo"
+                  inputMode="numeric"
+                  placeholder="Mínimo"
+                  aria-label="Monto mínimo del regalo"
+                  maxLength={12}
+                  autoComplete="off"
+                />
+                <input
+                  className={styles.campo}
+                  name="montoMaximo"
+                  inputMode="numeric"
+                  placeholder="Máximo"
+                  aria-label="Monto máximo del regalo"
+                  maxLength={12}
+                  autoComplete="off"
+                />
+              </div>
+            </div>
           </div>
         </fieldset>
 

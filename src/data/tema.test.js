@@ -65,6 +65,18 @@ test("si el navegador no deja guardar, no rompe la página", () => {
   assert.doesNotThrow(() => guardarPreferido("claro", almacenRoto));
 });
 
+// color-scheme decide el color de lo que dibuja el navegador: el ícono del calendario, la lista de un <select>,
+// las flechas de un número. tema.css lo cambia con el modo; si una página lo fija en dark, en modo claro esos
+// controles quedan blancos sobre fondo claro.
+test("solo tema.css pone color-scheme", () => {
+  const src = new URL("../", import.meta.url);
+  const conColorScheme = fs
+    .readdirSync(src, { recursive: true })
+    .filter((archivo) => archivo.endsWith(".css") && !archivo.endsWith("tema.css"))
+    .filter((archivo) => /color-scheme\s*:/.test(fs.readFileSync(new URL(archivo.replace(/\\/g, "/"), src), "utf8")));
+  assert.deepEqual(conColorScheme, []);
+});
+
 // El script de index.html aplica el tema antes de pintar: en cada ruta tiene que decidir lo mismo que temaDeRuta
 test("el script de index.html decide igual que el módulo en todas las rutas", () => {
   const html = fs.readFileSync(new URL("../../index.html", import.meta.url), "utf8");

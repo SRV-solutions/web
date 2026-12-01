@@ -520,7 +520,6 @@
   border-radius: 8px;
   background: var(--superficie);
   color: var(--texto);
-  color-scheme: dark;
   font: inherit;
   font-size: 1rem;
 }

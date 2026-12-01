@@ -76,7 +76,7 @@
 /* Cómo se juega */
 .pasos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 1rem;
   margin: 0 0 2.5rem;
   padding: 0;
@@ -195,7 +195,7 @@
 
 .grilla {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 0.75rem;
 }
 
@@ -228,14 +228,6 @@
 textarea.campo {
   resize: vertical;
   line-height: 1.5;
-}
-
-input[type="date"].campo {
-  color-scheme: dark;
-}
-
-select.campo {
-  color-scheme: dark;
 }
 
 .check {
@@ -449,7 +441,7 @@ select.campo {
 /* Perfil: lo que le gusta y lo que no */
 .camposPerfil {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 1rem 0.75rem;
 }
 
@@ -642,7 +634,7 @@ select.campo {
 
 .columnas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 0 1.5rem;
 }
 

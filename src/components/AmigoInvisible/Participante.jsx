@@ -20,7 +20,15 @@ import { EditorPerfil, Gustos, tieneAlgo } from "./Perfil";
 
 // Errores después de los cuales conviene volver a pedir el estado (otra pestaña o el cierre del juego
 // pueden haber cambiado algo)
-const RECARGAR_SI = ["sin_pistas", "sin_intentos", "ya_adivinaste", "ya_respondida", "juego_terminado"];
+const RECARGAR_SI = [
+  "sin_pistas",
+  "sin_intentos",
+  "ya_adivinaste",
+  "ya_respondida",
+  "juego_terminado",
+  "pistas_desactivadas",
+  "respuestas_desactivadas",
+];
 
 // La página de cada participante: llega a ella al anotarse con el link de invitación (queda guardada en su
 // navegador) y desde el link #c=... del mail del sorteo. Antes del sorteo espera y completa su perfil.
@@ -105,6 +113,11 @@ export default function Participante({ ir }) {
   const faltan = diasEntre(grupo.hoy, grupo.fecha);
   const pistasQuedan = limites.pistas - misPistas.length;
   const descubierto = intentosSobreMi.some((i) => i.acierto);
+  // Las pistas y las respuestas son opcionales: las activa o desactiva el organizador. Si las apaga con el
+  // juego empezado, lo que ya se mandó queda a la vista, sin los cuadros para escribir.
+  const conPistas = grupo.pistas !== false;
+  const conRespuestas = grupo.respuestas !== false;
+  const hayHistorial = misPistas.length > 0 || pistasRecibidas.length > 0 || intentosSobreMi.length > 0;
   if (perfilArriba.current === null) perfilArriba.current = !tieneAlgo(yo.perfil);
 
   const cabecera = (
@@ -228,114 +241,135 @@ export default function Participante({ ir }) {
         </div>
       )}
 
+      {activo && !conPistas && (
+        <p className={styles.nota}>
+          {hayHistorial || d.misIntentos.length > 0
+            ? "Las pistas se desactivaron en este grupo: ya no se mandan ni se adivina. Abajo queda lo que ya se mandó."
+            : "En este grupo se juega sin pistas: quién te regala se sabe después del intercambio, cuando a todos les llega por mail cómo quedó el sorteo."}
+        </p>
+      )}
+
       {activo && perfilArriba.current && <EditorPerfil perfil={yo.perfil} hacer={hacer} />}
 
-      <div className={styles.columnas}>
-        <section className={styles.panel}>
-          <div className={styles.panelCabecera}>
-            <h2 className={styles.panelTitulo}>Tus pistas para {leRegalo}</h2>
-            <span className={pistasQuedan > 0 ? styles.chip : styles.chipNo}>
-              {pistasQuedan > 0 ? `Te quedan ${pistasQuedan} de ${limites.pistas}` : "Sin pistas"}
-            </span>
-          </div>
-          {activo && pistasQuedan > 0 && (
-            <>
-              <p className={styles.ayuda}>
-                Le llegan sin tu nombre. Tenés {limites.pistas} en todo el juego: usalas de a poco, que no vuelven.
-              </p>
-              <FormMensaje
-                placeholder="Una pista sobre vos, sin que sea obvia"
-                boton={pistasQuedan === 1 ? "Mandar la última pista" : "Mandar pista"}
-                icono={LuSend}
-                largo={limites.largo}
-                onEnviar={(texto, pedido) => hacer("pista", { texto, pedido })}
-              />
-            </>
-          )}
-          {activo && pistasQuedan <= 0 && <p className={styles.ayuda}>Ya usaste tus {limites.pistas} pistas.</p>}
-          {misPistas.length > 0 && (
-            <ol className={styles.mensajes}>
-              {misPistas.map((p, i) => (
-                <li key={p.id} className={styles.mensajeItem}>
-                  <div className={styles.burbujaMia}>
-                    <span className={styles.burbujaMeta}>
-                      Pista {i + 1} · {cuando(p.fecha)}
-                    </span>
-                    {p.texto}
-                  </div>
-                  {p.respuesta ? (
-                    <div className={styles.burbuja}>
-                      <span className={styles.burbujaMeta}>
-                        {leRegalo} te contestó · {cuando(p.respuesta.fecha)}
-                      </span>
-                      {p.respuesta.texto}
-                    </div>
-                  ) : (
-                    <p className={styles.sinRespuesta}>Todavía no te contestó.</p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          )}
-          {intentosSobreMi.length > 0 && (
-            <div className={styles.intentosAjenos}>
-              {descubierto ? (
-                <p className={styles.ok}>
-                  <Icono de={LuSearch} /> {leRegalo} adivinó que sos su amigo invisible.
-                </p>
-              ) : (
-                <p className={styles.ayuda}>
-                  {leRegalo} trató de adivinar quién es su amigo invisible y dijo:{" "}
-                  {intentosSobreMi.map((i) => i.nombre).join(", ")}. Todavía no te descubrió.
-                </p>
+      {(conPistas || hayHistorial) && (
+        <div className={styles.columnas}>
+          <section className={styles.panel}>
+            <div className={styles.panelCabecera}>
+              <h2 className={styles.panelTitulo}>Tus pistas para {leRegalo}</h2>
+              {conPistas && (
+                <span className={pistasQuedan > 0 ? styles.chip : styles.chipNo}>
+                  {pistasQuedan > 0 ? `Te quedan ${pistasQuedan} de ${limites.pistas}` : "Sin pistas"}
+                </span>
               )}
             </div>
-          )}
-        </section>
-
-        <section className={styles.panel}>
-          <h2 className={styles.panelTitulo}>Pistas de tu amigo invisible</h2>
-          {pistasRecibidas.length === 0 ? (
-            <p className={styles.ayuda}>
-              {activo
-                ? "Todavía no te mandó ninguna. Cuando llegue una, te avisamos por mail."
-                : "No te mandó ninguna pista."}
-            </p>
-          ) : (
-            <ol className={styles.mensajes}>
-              {pistasRecibidas.map((p, i) => (
-                <li key={p.id} className={styles.mensajeItem}>
-                  <div className={styles.burbuja}>
-                    <span className={styles.burbujaMeta}>
-                      Pista {i + 1} · {cuando(p.fecha)}
-                    </span>
-                    {p.texto}
-                  </div>
-                  {p.respuesta ? (
+            {activo && conPistas && pistasQuedan > 0 && (
+              <>
+                <p className={styles.ayuda}>
+                  Le llegan sin tu nombre. Tenés {limites.pistas} en todo el juego: usalas de a poco, que no vuelven.
+                </p>
+                <FormMensaje
+                  placeholder="Una pista sobre vos, sin que sea obvia"
+                  boton={pistasQuedan === 1 ? "Mandar la última pista" : "Mandar pista"}
+                  icono={LuSend}
+                  largo={limites.largo}
+                  onEnviar={(texto, pedido) => hacer("pista", { texto, pedido })}
+                />
+              </>
+            )}
+            {activo && conPistas && pistasQuedan <= 0 && (
+              <p className={styles.ayuda}>Ya usaste tus {limites.pistas} pistas.</p>
+            )}
+            {!conPistas && misPistas.length === 0 && <p className={styles.ayuda}>No le mandaste ninguna pista.</p>}
+            {misPistas.length > 0 && (
+              <ol className={styles.mensajes}>
+                {misPistas.map((p, i) => (
+                  <li key={p.id} className={styles.mensajeItem}>
                     <div className={styles.burbujaMia}>
-                      <span className={styles.burbujaMeta}>Tu respuesta · {cuando(p.respuesta.fecha)}</span>
-                      {p.respuesta.texto}
+                      <span className={styles.burbujaMeta}>
+                        Pista {i + 1} · {cuando(p.fecha)}
+                      </span>
+                      {p.texto}
                     </div>
-                  ) : (
-                    activo && (
-                      <FormMensaje
-                        compacto
-                        placeholder="Contestale (una sola vez)"
-                        boton="Contestar"
-                        icono={LuReply}
-                        largo={limites.largo}
-                        onEnviar={(texto, pedido) => hacer("responder", { pista: p.id, texto, pedido })}
-                      />
-                    )
-                  )}
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
-      </div>
+                    {p.respuesta ? (
+                      <div className={styles.burbuja}>
+                        <span className={styles.burbujaMeta}>
+                          {leRegalo} te contestó · {cuando(p.respuesta.fecha)}
+                        </span>
+                        {p.respuesta.texto}
+                      </div>
+                    ) : (
+                      conRespuestas && <p className={styles.sinRespuesta}>Todavía no te contestó.</p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {intentosSobreMi.length > 0 && (
+              <div className={styles.intentosAjenos}>
+                {descubierto ? (
+                  <p className={styles.ok}>
+                    <Icono de={LuSearch} /> {leRegalo} adivinó que sos su amigo invisible.
+                  </p>
+                ) : (
+                  <p className={styles.ayuda}>
+                    {leRegalo} trató de adivinar quién es su amigo invisible y dijo:{" "}
+                    {intentosSobreMi.map((i) => i.nombre).join(", ")}. Todavía no te descubrió.
+                  </p>
+                )}
+              </div>
+            )}
+          </section>
 
-      <Adivinar d={d} activo={activo} hacer={hacer} />
+          <section className={styles.panel}>
+            <h2 className={styles.panelTitulo}>Pistas de tu amigo invisible</h2>
+            {activo && conPistas && !conRespuestas && (
+              <p className={styles.ayuda}>En este grupo las pistas no se contestan: se leen y se trata de adivinar.</p>
+            )}
+            {pistasRecibidas.length === 0 ? (
+              <p className={styles.ayuda}>
+                {activo && conPistas
+                  ? "Todavía no te mandó ninguna. Cuando llegue una, te avisamos por mail."
+                  : "No te mandó ninguna pista."}
+              </p>
+            ) : (
+              <ol className={styles.mensajes}>
+                {pistasRecibidas.map((p, i) => (
+                  <li key={p.id} className={styles.mensajeItem}>
+                    <div className={styles.burbuja}>
+                      <span className={styles.burbujaMeta}>
+                        Pista {i + 1} · {cuando(p.fecha)}
+                      </span>
+                      {p.texto}
+                    </div>
+                    {p.respuesta ? (
+                      <div className={styles.burbujaMia}>
+                        <span className={styles.burbujaMeta}>Tu respuesta · {cuando(p.respuesta.fecha)}</span>
+                        {p.respuesta.texto}
+                      </div>
+                    ) : (
+                      activo &&
+                      conRespuestas && (
+                        <FormMensaje
+                          compacto
+                          placeholder="Contestale (una sola vez)"
+                          boton="Contestar"
+                          icono={LuReply}
+                          largo={limites.largo}
+                          onEnviar={(texto, pedido) => hacer("responder", { pista: p.id, texto, pedido })}
+                        />
+                      )
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        </div>
+      )}
+
+      {(conPistas || d.misIntentos.length > 0) && (
+        <Adivinar d={d} activo={activo} habilitado={conPistas} hacer={hacer} />
+      )}
 
       {activo && !perfilArriba.current && <EditorPerfil perfil={yo.perfil} hacer={hacer} />}
 
@@ -402,7 +436,8 @@ function FormMensaje({ placeholder, boton, icono, largo, onEnviar, compacto = fa
   );
 }
 
-function Adivinar({ d, activo, hacer }) {
+// "habilitado": si el grupo juega con pistas. Si el organizador las apagó, quedan a la vista los intentos hechos.
+function Adivinar({ d, activo, habilitado, hacer }) {
   const [elegido, setElegido] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [resultado, setResultado] = useState("");
@@ -435,7 +470,7 @@ function Adivinar({ d, activo, hacer }) {
     <section className={styles.panel}>
       <div className={styles.panelCabecera}>
         <h2 className={styles.panelTitulo}>¿Quién es tu amigo invisible?</h2>
-        {!acierto && (
+        {!acierto && habilitado && (
           <span className={quedan > 0 ? styles.chip : styles.chipNo}>
             {quedan > 0 ? `Te quedan ${quedan} de ${limites.intentos} intentos` : "Sin intentos"}
           </span>
@@ -446,7 +481,7 @@ function Adivinar({ d, activo, hacer }) {
         <p className={styles.ok}>
           <Icono de={LuCircleCheck} /> ¡Adivinaste! Tu amigo invisible es <strong>{acierto.nombre}</strong>.
         </p>
-      ) : activo && quedan > 0 ? (
+      ) : activo && habilitado && quedan > 0 ? (
         <form className={styles.formLinea} onSubmit={arriesgar}>
           <select
             className={styles.campo}
@@ -470,9 +505,11 @@ function Adivinar({ d, activo, hacer }) {
         </form>
       ) : (
         <p className={styles.ayuda}>
-          {activo
-            ? "Te quedaste sin intentos. Lo vas a saber cuando termine el juego."
-            : "El juego terminó: arriba está quién era."}
+          {!activo
+            ? "El juego terminó: arriba está quién era."
+            : habilitado
+              ? "Te quedaste sin intentos. Lo vas a saber cuando termine el juego."
+              : "Con las pistas desactivadas ya no se arriesga. Lo vas a saber cuando termine el juego."}
         </p>
       )}
       {resultado && !acierto && <p className={styles.error}>{resultado}</p>}

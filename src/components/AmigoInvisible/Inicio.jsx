@@ -35,9 +35,9 @@ export default function Inicio({ ir }) {
       </h1>
       <p className={styles.lead}>
         Armá el grupo y pasá el link por WhatsApp: cada uno se anota solo y cuenta qué le gusta y qué no. Cuando
-        están todos, hacés el sorteo y a cada uno le llega un mail con a quién le regala. Después, cada uno le
-        puede mandar hasta {PISTAS_MAX} pistas anónimas a quien le tocó, y todos tratan de adivinar quién es su
-        amigo invisible.
+        están todos, hacés el sorteo y a cada uno le llega un mail con a quién le regala. Y si querés sumarle
+        juego, cada uno le puede mandar hasta {PISTAS_MAX} pistas anónimas a quien le tocó, y todos tratan de
+        adivinar quién es su amigo invisible.
       </p>
 
       <ol className={styles.pasos}>
@@ -68,8 +68,9 @@ export default function Inicio({ ir }) {
           <Icono de={LuLightbulb} className={styles.pasoIcono} />
           <h2>Pistas y a adivinar</h2>
           <p>
-            Cada uno tiene {PISTAS_MAX} pistas anónimas para todo el juego y {INTENTOS_MAX} intentos para descubrir a
-            su amigo invisible. El día después del intercambio, a todos les llega cómo quedó el sorteo.
+            Es opcional: si las dejás activadas, cada uno tiene {PISTAS_MAX} pistas anónimas para todo el juego y{" "}
+            {INTENTOS_MAX} intentos para descubrir a su amigo invisible. El día después del intercambio, a todos les
+            llega cómo quedó el sorteo.
           </p>
         </li>
       </ol>
@@ -114,6 +115,15 @@ export default function Inicio({ ir }) {
           <p>
             {PISTAS_MAX} por persona en todo el juego, no por día: conviene guardarlas. Cada pista se puede contestar
             una vez.
+          </p>
+        </details>
+        <details>
+          <summary>¿Se puede jugar sin pistas?</summary>
+          <p>
+            Sí, las pistas y las respuestas son opcionales. El organizador las activa o desactiva al armar el grupo
+            o después, desde su panel: puede sacar las pistas (y con ellas, el adivinar) o dejar las pistas y sacar
+            solo las respuestas. Sin pistas queda el amigo invisible de siempre: el sorteo y lo que le gusta a cada
+            uno.
           </p>
         </details>
         <details>

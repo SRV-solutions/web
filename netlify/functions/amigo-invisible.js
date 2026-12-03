@@ -104,7 +104,14 @@ const ACCIONES = {
     });
 
     return {
-      grupo: { nombre: nombreGrupo, fecha, presupuesto: limpiar(b.grupo?.presupuesto, 40) },
+      grupo: {
+        nombre: nombreGrupo,
+        fecha,
+        presupuesto: limpiar(b.grupo?.presupuesto, 40),
+        // Pistas anónimas y respuestas: activadas salvo que el organizador las apague
+        pistas: b.grupo?.pistas !== false,
+        respuestas: b.grupo?.respuestas !== false,
+      },
       organizador,
       participa: b.participa === true,
       participantes,
@@ -121,6 +128,14 @@ const ACCIONES = {
     pedido: pedido(b.pedido),
   }),
   sacar: (b) => ({ codigo: codigo(b.codigo), participante: id(b.participante, "participante") }),
+  // Activar o desactivar las pistas y las respuestas: va solo lo que cambia
+  opciones: (b) => {
+    const cambio = {};
+    if (typeof b.pistas === "boolean") cambio.pistas = b.pistas;
+    if (typeof b.respuestas === "boolean") cambio.respuestas = b.respuestas;
+    if (!Object.keys(cambio).length) throw new Invalido("opciones");
+    return { codigo: codigo(b.codigo), ...cambio };
+  },
   sortear: (b) => ({ codigo: codigo(b.codigo) }),
   reenviarParticipante: (b) => ({ codigo: codigo(b.codigo), participante: id(b.participante, "participante") }),
   // El link de invitación (#g=...): ver el grupo y anotarse

@@ -7,6 +7,7 @@ import { hoyLocal, llamar, mensajeDe, nuevoPedido, sumarDias } from "./api";
 import { MAX_DIAS_HASTA_INTERCAMBIO } from "./reglas";
 import { presupuesto } from "./presupuesto";
 import Invitacion from "./Invitacion";
+import OpcionesJuego from "./Opciones";
 
 const mailValido = (mail) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail.trim());
 
@@ -47,6 +48,7 @@ export default function CrearGrupo() {
   const [envio, setEnvio] = useState("inicial"); // inicial | enviando | listo | error
   const [error, setError] = useState("");
   const [armado, setArmado] = useState(null); // { grupo, mail, invitacion }
+  const [opciones, setOpciones] = useState({ pistas: true, respuestas: true });
 
   const hoy = hoyLocal();
 
@@ -55,7 +57,13 @@ export default function CrearGrupo() {
     const form = new FormData(e.target);
     const monto = presupuesto(form.get("montoMinimo"), form.get("montoMaximo"));
     const datos = {
-      grupo: { nombre: form.get("grupo"), fecha: form.get("fecha"), presupuesto: monto.texto },
+      grupo: {
+        nombre: form.get("grupo"),
+        fecha: form.get("fecha"),
+        presupuesto: monto.texto,
+        pistas: opciones.pistas,
+        respuestas: opciones.pistas && opciones.respuestas,
+      },
       organizador: { nombre: form.get("nombre"), mail: form.get("mail") },
       participa: form.get("participa") === "on",
       novedades: form.get("novedades") === "on",
@@ -176,6 +184,20 @@ export default function CrearGrupo() {
             <input type="checkbox" name="participa" defaultChecked />
             Yo también participo del sorteo
           </label>
+        </fieldset>
+
+        <fieldset className={styles.bloque}>
+          <legend>El juego (opcional)</legend>
+          <OpcionesJuego
+            pistas={opciones.pistas}
+            respuestas={opciones.respuestas}
+            onCambiar={(cambio) => setOpciones((actual) => ({ ...actual, ...cambio }))}
+            ocupado={envio === "enviando"}
+          />
+          <p className={styles.ayuda}>
+            Si desactivás las pistas, queda el amigo invisible de siempre: el sorteo y lo que le gusta a cada uno. Lo
+            podés cambiar después desde tu panel.
+          </p>
         </fieldset>
 
         <p className={styles.ayuda}>

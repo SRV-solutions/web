@@ -5,10 +5,12 @@ import styles from "./style.module.css";
 import { codigoGuardado, guardarCodigo, olvidarCodigo } from "./sesion";
 import { fechaLarga, llamar, mensajeDe, nuevoPedido } from "./api";
 import Invitacion from "./Invitacion";
+import OpcionesJuego from "./Opciones";
 
 // Panel del organizador (link #admin=... del mail que le llega al armar el grupo). Antes del sorteo: pasa el
 // link de invitación, ve quién se anotó, suma a alguien a mano o saca a quien no corresponda, y sortea.
 // Después: ve a quién le llegó el mail y quién ya entró, y reenvía el mail. No ve a quién le tocó quién.
+// Hasta que termina el juego puede activar o desactivar las pistas y las respuestas.
 export default function Organizador({ ir }) {
   const codigo = codigoGuardado("admin");
   const [datos, setDatos] = useState(null);
@@ -21,6 +23,8 @@ export default function Organizador({ ir }) {
   const [porSacar, setPorSacar] = useState(null); // id del que se está por sacar (pide confirmación)
   const [sacando, setSacando] = useState(false);
   const [aviso, setAviso] = useState(null); // { tipo: "ok" | "error", texto }
+  const [guardandoOpciones, setGuardandoOpciones] = useState(false);
+  const [errorOpciones, setErrorOpciones] = useState("");
 
   const cargar = useCallback(async () => {
     if (!codigo) return;
@@ -108,6 +112,20 @@ export default function Organizador({ ir }) {
     }
   };
 
+  // "cambio" es { pistas } o { respuestas }: se guarda en el momento
+  const cambiarOpciones = async (cambio) => {
+    setGuardandoOpciones(true);
+    setErrorOpciones("");
+    const r = await llamar("opciones", { codigo, ...cambio });
+    setGuardandoOpciones(false);
+    if (r.status === "ok") {
+      setDatos(r);
+    } else {
+      setErrorOpciones(mensajeDe(r.status));
+      if (r.status === "juego_terminado") cargar();
+    }
+  };
+
   const irAMiPagina = () => {
     guardarCodigo("c", datos.miCodigo);
     ir("participante");
@@ -144,6 +162,9 @@ export default function Organizador({ ir }) {
   const vencido = pendiente && !invitacion; // sin sortear y con la fecha del intercambio ya pasada
   const faltan = limites.minimo - participantes.length;
   const yo = miCodigo ? participantes.find((p) => p.esOrganizador) : null;
+  // Un panel abierto mientras se publica una versión nueva puede no traer las opciones: valen como activadas
+  const conPistas = grupo.pistas !== false;
+  const conRespuestas = grupo.respuestas !== false;
   const titulo =
     participantes.length === 0
       ? "Todavía no se anotó nadie"
@@ -307,6 +328,25 @@ export default function Organizador({ ir }) {
           </p>
         )}
       </div>
+
+      {!vencido && grupo.estado !== "terminado" && (
+        <div className={styles.panel}>
+          <h2 className={styles.panelTitulo}>Pistas y respuestas</h2>
+          <p className={styles.ayuda}>
+            Son opcionales: elegí si en este grupo se mandan pistas anónimas y si se pueden contestar.{" "}
+            {pendiente
+              ? "Lo podés cambiar cuando quieras, también después del sorteo."
+              : "Si cambiás algo ahora, lo que ya se mandó queda a la vista y cada uno lo ve al entrar a su página."}
+          </p>
+          <OpcionesJuego
+            pistas={conPistas}
+            respuestas={conRespuestas}
+            onCambiar={cambiarOpciones}
+            ocupado={guardandoOpciones}
+          />
+          {errorOpciones && <p className={styles.error}>{errorOpciones}</p>}
+        </div>
+      )}
     </>
   );
 }

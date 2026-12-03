@@ -22,6 +22,9 @@
  *    4. En su página, cada uno le puede mandar a quien le regala hasta CONFIG.PISTAS_MAX pistas anónimas
  *       en TODO el juego. Quien recibe una pista la puede contestar una vez, y tiene CONFIG.INTENTOS_MAX
  *       intentos para adivinar quién es su amigo invisible. El perfil se puede cambiar hasta el final.
+ *       Las pistas y las respuestas son OPCIONALES: el organizador las activa o desactiva al armar el
+ *       grupo o desde su panel, hasta que termina el juego (columnas "Pistas" y "Respuestas" de Grupos).
+ *       Sin pistas tampoco se adivina: queda el amigo invisible de siempre, con el sorteo y los perfiles.
  *    5. El día después del intercambio se cierra el juego y a todos les llega cómo quedó el sorteo.
  *    6. NO SE BORRA NADA: los grupos, los mails de todos los participantes y los mensajes quedan en la
  *       planilla como registro de quienes usaron el juego. Promociones, solo a los de la pestaña
@@ -100,6 +103,10 @@ const AVISO_PENDIENTE = "PENDIENTE";  // no había cuota: sale en la próxima ho
 const AVISO_ERROR = "ERROR";          // la dirección no lo aceptó
 const AVISO_NO = "NO";                // se sorteó antes de que saliera: ya le llega el mail del sorteo
 
+// Columnas "Pistas" y "Respuestas" de Grupos. Vacío (los grupos armados antes de que existieran) es activado.
+const OPCION_SI = "SI";
+const OPCION_NO = "NO";
+
 // Columnas de cada pestaña: [clave en el código, encabezado en la hoja]. "texto" son las columnas con
 // formato de texto plano, para que la planilla no convierta fechas, montos o códigos.
 const TABLAS = {
@@ -118,10 +125,12 @@ const TABLAS = {
       ["sorteado", "Sorteado"],
       ["pedido", "Pedido"],
       ["sitio", "Sitio"],
-      ["invitacion", "Invitación"]   // código del link para anotarse (#g=...)
+      ["invitacion", "Invitación"],  // código del link para anotarse (#g=...)
+      ["pistas", "Pistas"],          // SI | NO: si se pueden mandar pistas anónimas (y adivinar)
+      ["respuestas", "Respuestas"]   // SI | NO: si las pistas se pueden contestar
     ],
     texto: ["id", "nombre", "organizador", "mailOrganizador", "fecha", "presupuesto", "codigo", "pedido", "sitio",
-      "invitacion"]
+      "invitacion", "pistas", "respuestas"]
   },
   participantes: {
     hoja: "Participantes",
@@ -180,6 +189,7 @@ const ACCIONES = {
   organizador: verOrganizador_,
   agregar: agregarParticipante_,
   sacar: sacarParticipante_,
+  opciones: cambiarOpciones_,
   sortear: sortear_,
   reenviarParticipante: reenviarParticipante_,
   invitacion: verInvitacion_,
@@ -301,7 +311,9 @@ function crearGrupo_(b) {
     sorteado: "",
     pedido: pedido,
     sitio: sitioValido_(b.sitio),
-    invitacion: nuevoCodigo_()
+    invitacion: nuevoCodigo_(),
+    pistas: grupoIn.pistas === false ? OPCION_NO : OPCION_SI,
+    respuestas: grupoIn.respuestas === false ? OPCION_NO : OPCION_SI
   };
   agregar_("grupos", grupo);
   agregar_("participantes", lista.map((p, i) => ({
@@ -415,6 +427,28 @@ function anotar_(g, datos, origen, pedidoCrudo) {
 
 // Sortea y le manda a cada uno su mail. Si se corta la espera de la Netlify Function, el sorteo ya quedó
 // guardado y los mails siguen saliendo; los que no salen por cuota, salen en la próxima hora.
+// El organizador activa o desactiva las pistas y las respuestas. Se puede hasta que termina el juego: lo
+// que ya se mandó queda a la vista, y cada página muestra cómo se juega en ese momento.
+function cambiarOpciones_(b) {
+  const g = grupoPorCodigo_(b.codigo);
+  if (!g) return { status: "no_encontrado" };
+  if (estadoJuego_(g) === "terminado") return { status: "juego_terminado" };
+  const cambio = {};
+  if (typeof b.pistas === "boolean") cambio.pistas = b.pistas ? OPCION_SI : OPCION_NO;
+  if (typeof b.respuestas === "boolean") cambio.respuestas = b.respuestas ? OPCION_SI : OPCION_NO;
+  if (Object.keys(cambio).length) actualizar_("grupos", g._fila, cambio);
+  return Object.assign({ status: "ok" }, vistaOrganizador_(g));
+}
+
+function conPistas_(g) {
+  return g.pistas !== OPCION_NO;
+}
+
+// Sin pistas no hay nada que contestar
+function conRespuestas_(g) {
+  return conPistas_(g) && g.respuestas !== OPCION_NO;
+}
+
 function sortear_(b) {
   const g = grupoPorCodigo_(b.codigo);
   if (!g) return { status: "no_encontrado" };
@@ -546,6 +580,7 @@ function mandarPista_(b) {
 
   const ms = mensajesDe_(g.id);
   if (b.pedido && ms.some((m) => m.pedido === b.pedido)) return Object.assign({ status: "ok" }, vistaParticipante_(g, p));
+  if (!conPistas_(g)) return { status: "pistas_desactivadas" };
   const usadas = ms.filter((m) => m.tipo === TIPO_PISTA && m.de === p.id).length;
   if (usadas >= CONFIG.PISTAS_MAX) return { status: "sin_pistas" };
 
@@ -565,6 +600,7 @@ function contestarPista_(b) {
 
   const ms = mensajesDe_(g.id);
   if (b.pedido && ms.some((m) => m.pedido === b.pedido)) return Object.assign({ status: "ok" }, vistaParticipante_(g, p));
+  if (!conRespuestas_(g)) return { status: "respuestas_desactivadas" };
   const pista = ms.find((m) => m.id === String(b.pista || "") && m.tipo === TIPO_PISTA && m.para === p.id);
   if (!pista) return { status: "no_encontrado" };
   if (ms.some((m) => m.tipo === TIPO_RESPUESTA && m.respondeA === pista.id)) return { status: "ya_respondida" };
@@ -584,6 +620,7 @@ function adivinar_(b) {
 
   const ms = mensajesDe_(g.id);
   if (b.pedido && ms.some((m) => m.pedido === b.pedido)) return Object.assign({ status: "ok" }, vistaParticipante_(g, p));
+  if (!conPistas_(g)) return { status: "pistas_desactivadas" }; // sin pistas tampoco se adivina
   const ps = participantesDe_(g.id);
   const candidato = ps.find((x) => x.id === String(b.participante || ""));
   if (!candidato || candidato.id === p.id) return invalido_("participante");
@@ -710,6 +747,8 @@ function vistaGrupo_(g) {
     fecha: g.fecha,
     presupuesto: g.presupuesto,
     estado: estadoJuego_(g),
+    pistas: conPistas_(g),
+    respuestas: conRespuestas_(g),
     hoy: hoy_()
   };
 }
@@ -920,8 +959,12 @@ function mailConfirmacion_(g) {
       "con su mail y cuenta qué le gusta y qué no:<br>" +
       '<a href="' + esc_(invitacion) + '" style="color:#0b78fb; word-break:break-all;">' + esc_(invitacion) + "</a><br><br>" +
       "<strong>2. Cuando estén todos, entrá a tu panel y hacé el sorteo.</strong> A cada uno le llega un mail con a " +
-      "quién le regala y el link a su página, donde le puede mandar pistas anónimas y tratar de adivinar quién es su " +
-      "amigo invisible. En el panel también podés sumar a alguien a mano o sacar a quien no corresponda.<br><br>" +
+      "quién le regala y el link a su página" +
+      (conPistas_(g)
+        ? ", donde le puede mandar pistas anónimas y tratar de adivinar quién es su amigo invisible. "
+        : ", donde ve qué le gusta y qué no a quien le tocó. Armaste el grupo sin pistas anónimas: si después las " +
+          "querés, las activás desde tu panel. ") +
+      "En el panel también podés sumar a alguien a mano o sacar a quien no corresponda.<br><br>" +
       "Guardá este mail: el botón es tu acceso de organizador. Ni vos vas a ver quién le regala a quién.",
     boton: boton_("Abrir mi panel", linkOrganizador_(g)),
     pie: "Te llegó porque armaste un amigo invisible en wearesrv.com con este mail. Si no fuiste vos, ignoralo: " +
@@ -961,9 +1004,13 @@ function mailSorteo_(g, p, destinatario) {
       'Te toca regalarle a <strong style="color:#f6950a;">' + esc_(destinatario.nombre) + "</strong>. Que no se entere nadie.<br><br>" +
       datosIntercambio_(g) +
       gustosHtml_(destinatario) +
-      "En tu página le podés mandar a " + esc_(destinatario.nombre) + " hasta <strong>" + CONFIG.PISTAS_MAX +
-      " pistas anónimas</strong> en todo el juego, y te las puede contestar sin saber que sos vos. A vos también te " +
-      "va a mandar pistas tu amigo invisible: tenés <strong>" + CONFIG.INTENTOS_MAX + " intentos</strong> para adivinar quién es.<br><br>" +
+      (conPistas_(g)
+        ? "En tu página le podés mandar a " + esc_(destinatario.nombre) + " hasta <strong>" + CONFIG.PISTAS_MAX +
+          " pistas anónimas</strong> en todo el juego" +
+          (conRespuestas_(g) ? ", y te las puede contestar sin saber que sos vos" : "") +
+          ". A vos también te va a mandar pistas tu amigo invisible: tenés <strong>" + CONFIG.INTENTOS_MAX +
+          " intentos</strong> para adivinar quién es.<br><br>"
+        : "En este grupo se juega sin pistas: quién te regala a vos se sabe después del intercambio.<br><br>") +
       (tienePerfil_(p)
         ? ""
         : "Todavía no contaste qué te gusta y qué no: completalo en tu página, así tu amigo invisible sabe por dónde ir.<br><br>") +
@@ -980,9 +1027,11 @@ function mailPista_(g, para, m) {
     cuerpo: saludo_(para.nombre) +
       "En el amigo invisible <strong>" + esc_(g.nombre) + "</strong>, tu amigo invisible te dejó esta pista:" +
       cita_(m.texto) +
-      "Se la podés contestar una vez desde tu página, sin que sepa nada más que lo que le escribas. " +
-      "¿Ya tenés una idea de quién es? Arriesgalo ahí.",
-    boton: boton_("Contestar la pista", linkParticipante_(g, para)),
+      (conRespuestas_(g)
+        ? "Se la podés contestar una vez desde tu página, sin que sepa nada más que lo que le escribas. " +
+          "¿Ya tenés una idea de quién es? Arriesgalo ahí."
+        : "¿Ya tenés una idea de quién es? Arriesgalo en tu página."),
+    boton: boton_(conRespuestas_(g) ? "Contestar la pista" : "Entrar a mi página", linkParticipante_(g, para)),
     pie: piePartida_(g, para)
   });
 }
@@ -1033,7 +1082,7 @@ function mailFinal_(g, p, ps) {
       '<ul style="margin:10px 0 16px 0; padding-left:20px; line-height:1.8;">' + lista + "</ul>" +
       "¡Gracias por jugar! Si querés armar otro, entrá a " +
       '<a href="' + CONFIG.URL_SITIO + CONFIG.RUTA + '" style="color:#0b78fb;">wearesrv.com/amigo-invisible</a>.',
-    boton: boton_("Ver las pistas del juego", linkParticipante_(g, p)),
+    boton: boton_(conPistas_(g) ? "Ver las pistas del juego" : "Ver mi página", linkParticipante_(g, p)),
     pie: piePartida_(g, p)
   });
 }

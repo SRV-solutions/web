@@ -49,6 +49,8 @@ const MENSAJES = {
   sin_intentos: "Ya usaste todos tus intentos.",
   ya_adivinaste: "Ya adivinaste quién es.",
   ya_respondida: "Ya contestaste esa pista.",
+  pistas_desactivadas: "En este grupo las pistas están desactivadas.",
+  respuestas_desactivadas: "En este grupo las pistas no se contestan.",
   datos_invalidos: "Revisá lo que escribiste.",
 };
 

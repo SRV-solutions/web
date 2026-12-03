@@ -20,7 +20,9 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
   (`AMIGO_WEBHOOK_URL` y `AMIGO_WEBHOOK_SECRET`; con esas dos en `.env` también anda con `npm run dev`). El
   organizador arma el grupo y pasa el link de invitación (`#g=`): cada uno se anota solo y completa su perfil (qué
   le gusta y qué no), que ve quien le regala. Las reglas (5 pistas, 3 intentos, 3 gustos) están en el `CONFIG` del
-  script y repetidas en `src/components/AmigoInvisible/reglas.js`. No se borra ningún mail: todo queda en la
+  script y repetidas en `src/components/AmigoInvisible/reglas.js`. Las pistas y las respuestas son opcionales: el
+  organizador las activa o desactiva al armar el grupo o desde su panel (columnas «Pistas» y «Respuestas» de
+  Grupos; sin pistas tampoco se adivina). No se borra ningún mail: todo queda en la
   planilla como registro de quienes lo usaron (a quien el organizador saca se le pone fecha de baja). Una columna
   nueva va al final de su tabla en `TABLAS`: el script la agrega sola a la planilla.
 - GestiónCoop (`/gestioncoop`): cada pedido de demo o cotización manda dos mails con Resend

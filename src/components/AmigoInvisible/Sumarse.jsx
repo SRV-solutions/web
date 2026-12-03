@@ -161,8 +161,9 @@ export default function Sumarse({ ir }) {
       ) : (
         <>
           <p className={styles.lead}>
-            Anotate con tu mail: cuando {grupo.organizador} haga el sorteo, te llega a quién le regalás. Después le
-            podés mandar pistas anónimas y tratar de adivinar quién es tu amigo invisible.
+            Anotate con tu mail: cuando {grupo.organizador} haga el sorteo, te llega a quién le regalás.
+            {grupo.pistas !== false &&
+              " Después le podés mandar pistas anónimas y tratar de adivinar quién es tu amigo invisible."}
           </p>
 
           {anotados.length > 0 && (

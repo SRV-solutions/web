@@ -57,6 +57,11 @@ export const SEO_PAGINAS = {
     description:
       "Lecturas desde el celular, facturación electrónica integrada con ARCA, caja, reclamos y un portal para que cada socio entienda su boleta y la pague en el momento. Pedí una demo.",
   },
+  "/zenyx": {
+    title: "Zenyx: sistema y app para inmobiliarias (alquileres, cobranza y WhatsApp) | WEARESRV",
+    description:
+      "Contratos, ajustes por ICL e IPC, cobranza, liquidaciones, reclamos y WhatsApp en una sola app, con apps para el inquilino, el propietario y el prestador. Pedí una demo.",
+  },
   "/amigo-invisible": {
     title: "Amigo invisible online gratis, con sorteo por mail y pistas anónimas | WEARESRV",
     description:

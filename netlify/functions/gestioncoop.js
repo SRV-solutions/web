@@ -1,5 +1,16 @@
 import { json, isAllowedOrigin, parseBody } from "../lib/http.js";
 import { limpiar, emailValido, celularValido } from "../lib/registros.js";
+import {
+  FUENTE,
+  LOGO,
+  WHATSAPP_SRV,
+  crearLimite,
+  destinos,
+  enviarMail,
+  escapar,
+  linkWhatsapp,
+  remitente,
+} from "../lib/leads.js";
 
 // ==========================================
 // PEDIDOS DE DEMO DE GESTIÓNCOOP (/gestioncoop)
@@ -11,90 +22,13 @@ import { limpiar, emailValido, celularValido } from "../lib/registros.js";
 // Si el aviso no sale, la página ofrece mandar el pedido por WhatsApp. Si la confirmación no sale, el
 // pedido igual cuenta como recibido (el aviso ya llegó) y queda el error en el registro de la función.
 //
-// Variables de entorno en Netlify:
-//   RESEND_API_KEY   clave de Resend (la misma que usa GestiónCoop en Railway)
-//   LEADS_DESTINO    opcional: a quién llegan los avisos (por defecto, info@wearesrv.com; acepta varios
-//                    separados por coma)
-//   LEADS_REMITENTE  opcional: desde dónde salen, como Nombre <direccion@wearesrv.com> (por defecto,
-//                    WEARESRV <info@wearesrv.com>). Se acomoda solo si viene con comillas o acentos.
-// Sin RESEND_API_KEY responde 503 y la página ofrece mandar el pedido por WhatsApp.
+// Variables de entorno: RESEND_API_KEY, LEADS_DESTINO y LEADS_REMITENTE, explicadas en netlify/lib/leads.js
+// (lo común con Zenyx). Sin RESEND_API_KEY responde 503 y la página ofrece mandar el pedido por WhatsApp.
 // ==========================================
 
-const TIMEOUT_MS = 5000;
 const SERVICIOS = ["Energía eléctrica", "Agua potable", "Internet", "TV", "Sepelio"];
 const PEDIDOS = { demo: "Una demo", cotizacion: "Una cotización", "las-dos": "Una demo y una cotización" };
-const REMITENTE_POR_DEFECTO = "WEARESRV <info@wearesrv.com>";
-const DESTINO_POR_DEFECTO = "info@wearesrv.com";
-// El mismo WhatsApp que muestra la web (LEGAL en src/data/legal.js)
-const WHATSAPP_SRV = "https://wa.me/5491123869799";
-const LOGO = "https://wearesrv.com/SRV-LOGO.png";
-const DIRECCION = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-
-// Freno simple contra envíos en cadena desde una misma conexión (vale mientras la función siga caliente)
-const recientes = new Map();
-function demasiados(ip) {
-  const ahora = Date.now();
-  const lista = (recientes.get(ip) || []).filter((t) => ahora - t < 10 * 60_000);
-  lista.push(ahora);
-  recientes.set(ip, lista);
-  return lista.length > 5;
-}
-
-// Resend no acepta acentos ni comillas en el remitente: de lo que venga se saca la dirección y un nombre
-// sin acentos. «WEARESRV info@wearesrv.com» o "GestiónCoop <info@...>" quedan bien.
-export function remitente(crudo) {
-  const direccion = String(crudo || "").match(DIRECCION)?.[0];
-  if (!direccion) return REMITENTE_POR_DEFECTO;
-  const nombre = String(crudo)
-    .replace(direccion, "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^A-Za-z0-9 .&'-]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return nombre ? `${nombre} <${direccion}>` : direccion;
-}
-
-export function destinos(crudo) {
-  const lista = String(crudo || "").match(DIRECCION);
-  return lista && lista.length ? lista : [DESTINO_POR_DEFECTO];
-}
-
-// Link de WhatsApp a partir de cómo lo escriba la persona: «11 2345-6789», «011 ...» o «+54 9 11 ...»
-function linkWhatsapp(celular) {
-  let d = celular.replace(/\D/g, "");
-  if (d.startsWith("0")) d = d.slice(1);
-  if (!d.startsWith("54")) d = `549${d}`;
-  return `https://wa.me/${d}`;
-}
-
-const escapar = (s) =>
-  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
-const FUENTE = "font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1a1a1a";
-
-async function enviarMail(clave, mail) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
-      body: JSON.stringify(mail),
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      console.error(`GestiónCoop: Resend respondió ${res.status} (${mail.subject})`, await res.text().catch(() => ""));
-      return false;
-    }
-    return true;
-  } catch (error) {
-    console.error(`GestiónCoop: no se pudo llamar a Resend (${mail.subject}):`, error);
-    return false;
-  } finally {
-    clearTimeout(timer);
-  }
-}
+const demasiados = crearLimite();
 
 function avisoParaSrv(pedido) {
   const filas = [
@@ -187,9 +121,9 @@ export async function handler(event) {
   const srv = destinos(process.env.LEADS_DESTINO);
 
   // Primero el aviso: es lo que no se puede perder
-  const avisado = await enviarMail(clave, { from, to: srv, reply_to: pedido.email, ...avisoParaSrv(pedido) });
+  const avisado = await enviarMail(clave, { from, to: srv, reply_to: pedido.email, ...avisoParaSrv(pedido) }, "GestiónCoop");
   if (!avisado) return json(502, { error: "No se pudo enviar" });
 
-  await enviarMail(clave, { from, to: [pedido.email], reply_to: srv, ...confirmacionParaQuienPidio(pedido) });
+  await enviarMail(clave, { from, to: [pedido.email], reply_to: srv, ...confirmacionParaQuienPidio(pedido) }, "GestiónCoop");
   return json(200, { ok: true });
 }

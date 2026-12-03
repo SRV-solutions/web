@@ -32,6 +32,12 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
   acentos ni comillas: la función los limpia). No se guarda nada; si el aviso no sale, la página ofrece WhatsApp.
   Los errores quedan en Netlify → Logs → Functions → gestioncoop. Datos de ejemplo: «Cooperativa Arroyo
   del Monte» (inventada); nunca una cooperativa real.
+- Zenyx (`/zenyx`, plataforma para inmobiliarias, en desarrollo): textos y precios en
+  `src/components/Zenyx/contenido.js` (salen de `Desktop/Zenyx/web/WEB.md`; un precio se cambia solo en `PRECIOS`).
+  Mientras no esté lanzada, no decir que «ya funciona» ni inventar clientes. Las pantallas
+  (`public/zenyx-pantallas`) son de diseño y muestran «Arroyo del Monte», inventada. El pedido de demo o de socio
+  fundador va por `netlify/functions/zenyx.js` (`/api/zenyx`), igual que GestiónCoop: lo común está en
+  `netlify/lib/leads.js`.
 - Promo con fecha: variable `PROMO` de Netlify (`nombre;desde;hasta;porcentaje[;cursos]`, reglas en
   `netlify/lib/promo.js`); se carga y se vuelve a publicar. El webhook la acepta solo con el `appscript-cursos.gs`
   del 20/11/2026 pegado en Apps Script.

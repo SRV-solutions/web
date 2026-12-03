@@ -12,3 +12,8 @@
   from = "/api/gestioncoop"
   to = "/.netlify/functions/gestioncoop"
   status = 200
+
+[[redirects]]
+  from = "/api/zenyx"
+  to = "/.netlify/functions/zenyx"
+  status = 200

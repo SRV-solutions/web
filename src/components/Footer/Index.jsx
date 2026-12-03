@@ -128,6 +128,9 @@ export default function Footer() {
           <Link className={styles.footer_link} to="/gestioncoop">
             GestiónCoop · Cooperativas
           </Link>
+          <Link className={styles.footer_link} to="/zenyx">
+            Zenyx · Inmobiliarias
+          </Link>
           <Link className={styles.footer_link} to="/el-develop">
             El Develop · Juego gratis
           </Link>

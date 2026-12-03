@@ -1,0 +1,1429 @@
+/* Página de Zenyx. La base es el celular; las pantallas anchas se suman abajo. Mismo lenguaje que GestiónCoop y
+   Sentryx. Los colores, siempre con las variables de src/tema.css (modo oscuro y claro). */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+
+.blue { color: var(--azul-texto); }
+.orange { color: var(--naranja-titulo); } /* solo en títulos */
+.green { color: var(--verde-texto); }
+
+/* ---------- Botones ---------- */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-block;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btnPrimary {
+  border: 0;
+  background-color: var(--naranja);
+  color: #000000;
+  box-shadow: 0 6px 20px rgba(246, 149, 10, 0.3);
+}
+
+.btnPrimary:hover {
+  background-color: #ffa933;
+  transform: translateY(-2px);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.btnSecondary {
+  border: 1px solid var(--azul);
+  color: var(--texto);
+}
+
+.btnSecondary:hover {
+  background-color: rgba(11, 120, 251, 0.12);
+  transform: translateY(-2px);
+}
+
+.btnPrimary:focus-visible,
+.btnSecondary:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+}
+
+/* ---------- Hero ---------- */
+.heroFondo {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(11, 120, 251, 0.2), transparent 55%),
+    radial-gradient(ellipse at 90% 70%, rgba(246, 149, 10, 0.1), transparent 45%);
+}
+
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 20px 2rem;
+}
+
+.heroTexto,
+.heroVisual {
+  min-width: 0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.marca img {
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px var(--borde-frio);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--azul);
+  border-radius: 50px;
+  color: var(--azul-texto);
+  font-size: 0.78rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0 0 1.25rem;
+  color: var(--texto);
+  font-size: clamp(2.1rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heroSubtitle {
+  max-width: 60ch;
+  margin: 0 0 1.75rem;
+  color: var(--texto-2);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.6;
+}
+
+/* Aviso de que todavía no está lanzada: un punto naranja que late */
+.enDesarrollo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  color: var(--texto-3);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.punto {
+  flex-shrink: 0;
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--naranja);
+  box-shadow: 0 0 0 0 rgba(246, 149, 10, 0.6);
+  animation: latido 2s ease-out infinite;
+}
+
+.enDesarrollo a {
+  color: var(--naranja-texto);
+  font-weight: 700;
+}
+
+@keyframes latido {
+  70% { box-shadow: 0 0 0 0.5rem rgba(246, 149, 10, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(246, 149, 10, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .punto {
+    animation: none;
+  }
+}
+
+/* La pantalla de escritorio con el teléfono encima, abajo a la derecha */
+.heroPantallas {
+  position: relative;
+  padding: 0 14% 12% 0;
+}
+
+.heroPantallas .telefono {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30%;
+}
+
+.pieVisual {
+  margin: 1rem auto 0;
+  max-width: 44ch;
+  color: var(--texto-5);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Ventana de navegador para las pantallas de escritorio (son claras en los dos modos: es el diseño de la app) */
+.ventana {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--borde-frio);
+  border-radius: 12px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-tarjeta), 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.ventanaBarra {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.ventanaBarra span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--tinta) / 0.22);
+}
+
+.ventana img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Los teléfonos ya traen el marco y las esquinas transparentes: solo llevan sombra */
+.telefono {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.4));
+}
+
+/* Índice de la página */
+.indice {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.indice::-webkit-scrollbar {
+  display: none;
+}
+
+.indice a {
+  flex-shrink: 0;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--borde-frio);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-2);
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.indice a:hover {
+  border-color: var(--azul);
+  color: var(--texto);
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 20px;
+  border-top: 1px solid rgba(246, 149, 10, 0.1);
+  scroll-margin-top: 80px;
+}
+
+.titulo {
+  margin: 0 0 1rem;
+  color: var(--texto);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.subtitulo {
+  margin: 1.75rem 0 0.6rem;
+  color: var(--texto);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.bajada {
+  max-width: 70ch;
+  margin: 0 0 1.25rem;
+  color: var(--texto-2);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.bajada strong {
+  color: var(--texto);
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--naranja-texto);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.notaChica {
+  margin: 1rem 0 0;
+  color: var(--texto-5);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.destacado {
+  max-width: 62ch;
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--verde);
+  border-radius: 0 10px 10px 0;
+  background: rgba(48, 160, 90, 0.1);
+  color: var(--texto-2);
+  line-height: 1.6;
+}
+
+.destacado strong {
+  color: var(--verde-texto);
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 24px;
+  color: var(--texto-2);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--naranja-texto);
+  font-weight: bold;
+}
+
+/* ---------- El problema ---------- */
+.problema {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.problemaTarjeta {
+  padding: 1.4rem;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: rgb(var(--panel) / 0.6);
+}
+
+.problemaTarjeta h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  color: var(--texto);
+  font-size: 1.1rem;
+}
+
+.problemaTarjeta h3 svg {
+  color: var(--azul-etiqueta);
+}
+
+.problemaTexto {
+  margin: 0 0 0.9rem;
+  color: var(--texto-2);
+  line-height: 1.6;
+}
+
+.dato {
+  margin: 0 0 0.75rem;
+  color: var(--texto-2);
+  line-height: 1.5;
+}
+
+.dato:last-child {
+  margin-bottom: 0;
+}
+
+.dato strong {
+  display: block;
+  color: var(--naranja-texto);
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fuentes {
+  margin: 1rem 0 0;
+  color: var(--texto-5);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* ---------- Las cuatro apps ---------- */
+.apps {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app {
+  padding: 1.4rem;
+  border: 1px solid var(--borde-frio);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.app h3 {
+  margin: 0.9rem 0 0.75rem;
+  color: var(--texto);
+  font-size: 1.15rem;
+}
+
+.app .features li {
+  font-size: 0.95rem;
+}
+
+.appIcono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: rgba(11, 120, 251, 0.14);
+  color: var(--azul-etiqueta);
+  font-size: 1.3rem;
+}
+
+/* ---------- Funciones, una por bloque ---------- */
+.bloques {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(246, 149, 10, 0.1);
+  scroll-margin-top: 80px;
+}
+
+.bloque {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: 56px 20px;
+  scroll-margin-top: 80px;
+}
+
+.bloque + .bloque {
+  border-top: 1px solid var(--borde);
+}
+
+.bloqueTexto,
+.bloqueVisual {
+  min-width: 0;
+}
+
+.bloqueTexto h2 {
+  margin: 0 0 1.1rem;
+  color: var(--texto);
+  font-size: clamp(1.45rem, 3.4vw, 2rem);
+  font-weight: 900;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+/* ---------- Inquilinos, propietarios y prestadores: texto y teléfonos ---------- */
+.parte {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.parteTexto {
+  min-width: 0;
+}
+
+.telefonos {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.telefonos .telefono {
+  width: calc(50% - 0.5rem);
+  max-width: 280px;
+}
+
+/* Un solo teléfono: un poco más angosto, para que no ocupe toda la pantalla del celular */
+.telefonos .telefono:only-child {
+  width: 70%;
+}
+
+/* Ejemplo de liquidación */
+.liquidacion {
+  max-width: 440px;
+  margin-top: 1rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--borde-frio);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.liquidacionTitulo {
+  margin: 0 0 0.75rem;
+  color: var(--texto-3);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.liquidacion dl {
+  margin: 0;
+}
+
+.liquidacion dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--borde);
+  color: var(--texto-2);
+}
+
+.liquidacion dd {
+  margin: 0;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.liquidacion .liquidacionTotal {
+  border-bottom: 0;
+  font-weight: 800;
+}
+
+.liquidacionTotal dt,
+.liquidacionTotal dd {
+  color: var(--verde-texto);
+}
+
+.liquidacionNota {
+  margin: 0.75rem 0 0;
+  color: var(--texto-4);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ---------- Precios ---------- */
+.precios {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.precioPrincipal {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.6rem;
+  border: 1px solid rgba(246, 149, 10, 0.45);
+  border-radius: 16px;
+  background: rgba(246, 149, 10, 0.06);
+}
+
+.precioPrincipal p {
+  margin: 0;
+}
+
+.precioPrincipal .btnPrimary {
+  justify-self: start;
+}
+
+.precioMonto {
+  color: var(--texto);
+  font-size: clamp(2.2rem, 7vw, 3rem);
+  font-weight: 900;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.precioMonto small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--texto-3);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.precioCero {
+  color: var(--texto-2);
+  font-size: 1.05rem;
+}
+
+.precioCero strong {
+  color: var(--verde-texto);
+  font-size: 1.4rem;
+}
+
+.opcionales {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.opcional {
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--borde-frio);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.opcional h3 {
+  margin: 0.3rem 0 0.4rem;
+  color: var(--texto);
+  font-size: 1.1rem;
+}
+
+.opcional p {
+  margin: 0;
+  color: var(--texto-2);
+  line-height: 1.55;
+}
+
+.opcional strong {
+  color: var(--texto);
+}
+
+.opcionalEtiqueta {
+  color: var(--azul-etiqueta);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.opcionales .notaChica {
+  margin: 0;
+}
+
+/* ---------- Calculadora ---------- */
+.calculadora {
+  display: grid;
+  gap: 1.5rem;
+  padding: 28px 18px;
+  border: 1px solid rgba(11, 120, 251, 0.45);
+  border-radius: 14px;
+  background: rgb(var(--panel) / 0.6);
+  scroll-margin-top: 90px;
+}
+
+.calculadoraEncabezado {
+  min-width: 0;
+}
+
+.calculadoraTitulo {
+  margin: 0 0 0.5rem;
+  color: var(--texto);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.calculadoraBajada {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--texto-3);
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.calculadoraCampos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.1rem 1rem;
+  min-width: 0;
+}
+
+.calcCampo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.calcCampo label,
+.calcCampo > span:first-child {
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.calcCampo input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borde-menu);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.calcCampo input:focus-visible {
+  border-color: var(--azul);
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+}
+
+.calcAyuda {
+  color: var(--texto-4);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.calculadoraSelector {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--borde-menu);
+  border-radius: 8px;
+  background: var(--superficie);
+}
+
+.calculadoraOpcion,
+.calculadoraOpcionActiva {
+  flex: 1;
+  padding: 0.5rem 0.4rem;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.calculadoraOpcion {
+  background: transparent;
+  color: var(--texto-2);
+}
+
+.calculadoraOpcion:hover {
+  color: var(--texto);
+}
+
+.calculadoraOpcionActiva {
+  background: var(--azul);
+  color: #ffffff;
+}
+
+.calculadoraOpcion:focus-visible,
+.calculadoraOpcionActiva:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+
+.calculadoraResultado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(11, 120, 251, 0.35);
+  border-radius: 12px;
+  background: rgba(11, 120, 251, 0.1);
+}
+
+.calculadoraResultado p {
+  margin: 0;
+}
+
+.calculadoraResultado .btnPrimary {
+  margin-top: 0.25rem;
+}
+
+.calculadoraRotulo {
+  color: var(--texto-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.calculadoraTotal {
+  color: var(--verde-texto);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculadoraDetalle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid rgb(var(--tinta) / 0.12);
+  list-style: none;
+}
+
+.calculadoraDetalle li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  color: var(--texto-2);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.calculadoraDetalle strong {
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.calculadoraDetalle .calculadoraGana strong {
+  color: var(--verde-texto);
+}
+
+.calculadoraSaldo {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(var(--tinta) / 0.12);
+  color: var(--texto);
+}
+
+.calculadoraSaldo strong {
+  color: var(--verde-texto);
+  font-size: 1.1rem;
+}
+
+.calculadoraNota {
+  color: var(--texto-4);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* ---------- Seguridad ---------- */
+.tarjetas {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.tarjeta {
+  padding: 1.4rem;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: rgb(var(--panel) / 0.6);
+}
+
+.tarjeta h3 {
+  margin: 0.9rem 0 0.4rem;
+  color: var(--texto);
+  font-size: 1.1rem;
+}
+
+.tarjeta p {
+  margin: 0;
+  color: var(--texto-2);
+  line-height: 1.6;
+}
+
+.tarjetaIcono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: rgba(48, 160, 90, 0.14);
+  color: var(--verde-suave);
+  font-size: 1.3rem;
+}
+
+/* ---------- Socios fundadores y cómo empezamos ---------- */
+.fundadores {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.fundadores > * {
+  min-width: 0;
+}
+
+.beneficios {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: var(--texto-2);
+  line-height: 1.5;
+}
+
+.beneficios svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--naranja-texto);
+  font-size: 1.1rem;
+}
+
+.pasos {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pasos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--superficie);
+  color: var(--texto-2);
+  line-height: 1.5;
+}
+
+.pasoIcono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex-shrink: 0;
+  border: 2px solid var(--azul);
+  border-radius: 50%;
+  background: var(--fondo);
+  color: var(--azul-etiqueta);
+  font-size: 1.15rem;
+}
+
+.pasoNumero {
+  display: block;
+  color: var(--naranja-texto);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pasos strong {
+  display: block;
+  margin: 0.15rem 0 0.25rem;
+  color: var(--texto);
+  font-size: 1.05rem;
+}
+
+.pasos small {
+  display: block;
+  color: var(--texto-3);
+  font-size: 0.92rem;
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.tituloFaq {
+  text-align: center;
+}
+
+.faq {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.faqItem {
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+}
+
+.faqItem[open] {
+  border-color: var(--azul);
+}
+
+.faqItem summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  color: var(--texto);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--naranja-texto);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.faqItem[open] summary::after {
+  content: "−";
+}
+
+.faqItem p {
+  margin: 0;
+  padding: 0 1.1rem 1rem;
+  color: var(--texto-2);
+  line-height: 1.6;
+}
+
+/* ---------- Pedido de demo ---------- */
+.demo {
+  display: grid;
+  gap: 2rem;
+  padding: 28px 20px;
+  border: 1px solid rgba(246, 149, 10, 0.3);
+  border-radius: 16px;
+  background: rgba(246, 149, 10, 0.05);
+}
+
+.demoTexto {
+  min-width: 0;
+}
+
+.contacto {
+  margin: 0;
+  color: var(--texto-4);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.contacto a {
+  color: var(--naranja-texto);
+}
+
+.seguro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  color: var(--texto-3);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.seguro svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--verde-suave);
+}
+
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.campos {
+  display: grid;
+  gap: 1rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.campo > span,
+.grupo legend {
+  color: var(--texto-1);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.campo small {
+  color: var(--texto-5);
+  font-weight: 400;
+}
+
+.campo input,
+.campo textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--borde-menu);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--texto-5);
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+  border-color: var(--azul);
+}
+
+.grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--borde-menu);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-2);
+  font-size: 0.92rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip input:checked + span {
+  border-color: var(--azul);
+  background: rgba(11, 120, 251, 0.18);
+  color: var(--texto);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+.formulario .btnPrimary {
+  justify-self: start;
+}
+
+.formNota {
+  margin: -0.5rem 0 0;
+  color: var(--texto-5);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.formListo {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(48, 160, 90, 0.14);
+  color: var(--verde-pastel);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.formListo a,
+.formError a {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.formError {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(246, 149, 10, 0.14);
+  color: var(--naranja-suave);
+  font-size: 0.92rem;
+}
+
+/* Campo trampa para bots: fuera de la pantalla, no se ve ni se tabula */
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- Volver ---------- */
+.backSection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  border-top: 1px solid rgba(246, 149, 10, 0.1);
+}
+
+.backLink {
+  display: inline-block;
+  color: var(--naranja-texto);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.backLink:hover {
+  transform: translateX(-4px);
+}
+
+.hermanos {
+  margin: 0;
+  color: var(--texto-4);
+  font-size: 0.9rem;
+}
+
+.hermanos a {
+  color: var(--azul-texto);
+}
+
+/* ---------- Pantallas más anchas ---------- */
+@media (max-width: 520px) {
+  .acciones a,
+  .formulario .btnPrimary,
+  .precioPrincipal .btnPrimary {
+    width: 100%;
+  }
+}
+
+/* En el celular, las tarjetas de seguridad llevan el ícono al costado para no ocupar tanto */
+@media (max-width: 699px) {
+  .tarjeta,
+  .app {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.35rem 0.9rem;
+    padding: 1.1rem;
+  }
+
+  .tarjetaIcono,
+  .appIcono {
+    grid-row: span 2;
+  }
+
+  .tarjeta h3,
+  .app h3 {
+    margin: 0;
+  }
+
+  .app .features {
+    grid-column: 1 / -1;
+    margin-top: 0.6rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .seccion,
+  .bloque {
+    padding: 72px 20px;
+  }
+
+  .problema {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .precios {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .calculadora {
+    padding: 40px 32px;
+  }
+
+  .campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campoAncho {
+    grid-column: 1 / -1;
+  }
+
+  .demo {
+    padding: 40px 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    padding: 3.5rem 20px 2.5rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+  }
+
+  .bloque {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 3.5rem;
+  }
+
+  /* Alterna: en los bloques invertidos, la pantalla va a la izquierda */
+  .bloqueInvertido {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .bloqueInvertido .bloqueVisual {
+    order: -1;
+  }
+
+  .parte {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .parteInvertida {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .parteInvertida .telefonos {
+    order: -1;
+  }
+
+  .telefonos .telefono:only-child {
+    width: 60%;
+  }
+
+  .fundadores {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  /* Campos a la izquierda y resultado a la derecha */
+  .calculadora {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .calculadoraEncabezado {
+    grid-column: 1 / -1;
+  }
+
+  .demo {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    padding: 44px 40px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .apps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

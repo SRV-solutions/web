@@ -29,7 +29,7 @@ test("en una página con tema manda la preferencia guardada", () => {
 
 test("todas las páginas tienen modo claro: cursos, institucionales, productos, la 404 y una página nueva", () => {
   for (const ruta of ["/python/inscripcion", "/full-stack/inscripcion", "/scratch/gracias", "/terminos", "/baja",
-    "/certificates/ABC-123", "/redes", "/sentryx", "/gestioncoop", "/amigo-invisible", "/no-existe", "/una-pagina-nueva"]) {
+    "/certificates/ABC-123", "/redes", "/sentryx", "/gestioncoop", "/zenyx", "/amigo-invisible", "/no-existe", "/una-pagina-nueva"]) {
     assert.equal(tieneTema(ruta), true, ruta);
   }
 });

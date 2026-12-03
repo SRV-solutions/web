@@ -862,6 +862,13 @@
   gap: 1.2rem;
 }
 
+/* Son cuatro productos: de a dos por fila, para que ninguno quede solo abajo */
+@media (min-width: 700px) {
+  .productsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .productCard {
   display: flex;
   gap: 1.2rem;

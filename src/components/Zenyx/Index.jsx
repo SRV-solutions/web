@@ -27,7 +27,7 @@ import {
 } from "./contenido";
 
 // Página de producto de Zenyx (plataforma para inmobiliarias). El contenido sale de Desktop/Zenyx/web/WEB.md y está
-// en ./contenido.js. Las pantallas (public/zenyx-pantallas) son de diseño y muestran «Arroyo del Monte», una inmobiliaria
+// en ./contenido.js. Las pantallas (public/zenyx-pantallas) son de ejemplo y muestran «Arroyo del Monte», una inmobiliaria
 // inventada. El pedido de demo llega por mail (netlify/functions/zenyx.js, con Resend); si no sale, la página
 // ofrece mandarlo por WhatsApp.
 const WHATSAPP_DEMO = whatsappLink("Hola, quiero una demo de Zenyx para mi inmobiliaria");
@@ -382,10 +382,11 @@ export default function Zenyx() {
                     Ver cómo funciona
                   </a>
                 </div>
-                <p className={styles.enDesarrollo}>
+                <p className={styles.lista}>
                   <span className={styles.punto} aria-hidden="true" />
                   <span>
-                    En desarrollo con inmobiliarias socias. <a href="#socios">Sumate como socio fundador</a>.
+                    Lista para usar. Las primeras inmobiliarias entran con <strong>3 meses sin cargo</strong>.{" "}
+                    <a href="#socios">Ver beneficios de socio fundador</a>.
                   </span>
                 </p>
               </m.div>
@@ -408,7 +409,7 @@ export default function Zenyx() {
                   />
                 </div>
                 <p className={styles.pieVisual}>
-                  Pantallas de diseño: la inmobiliaria, las personas y los montos son inventados.
+                  Pantallas de ejemplo: la inmobiliaria, las personas y los montos son inventados.
                 </p>
               </m.div>
             </section>
@@ -496,7 +497,7 @@ export default function Zenyx() {
               <Puntos items={INQUILINOS} />
               <p className={styles.destacado}>
                 <strong>Para el inquilino no tiene costo extra.</strong> En los alquileres de vivienda no se le cobra nada
-                (en CABA, Ley 5.859). Va a estar para iOS, Android y la web.
+                (en CABA, Ley 5.859). La usa desde el celular o la compu.
               </p>
             </m.div>
             <m.div className={styles.telefonos} {...aparecer}>
@@ -657,10 +658,10 @@ export default function Zenyx() {
               <m.div {...aparecer}>
                 <span className={styles.etiqueta}>Socios fundadores</span>
                 <h2 className={styles.titulo}>
-                  La app se termina de diseñar <span className={styles.orange}>con las primeras inmobiliarias.</span>
+                  Las primeras inmobiliarias <span className={styles.orange}>entran con 3 meses sin cargo.</span>
                 </h2>
                 <p className={styles.bajada}>
-                  Buscamos pocas inmobiliarias para arrancar juntos. A cambio de contarnos cómo trabajan, reciben:
+                  Zenyx ya está lista. Las primeras inmobiliarias que se sumen son socios fundadores y reciben:
                 </p>
                 <ul className={styles.beneficios}>
                   {FUNDADORES.map((b) => (
@@ -715,8 +716,7 @@ export default function Zenyx() {
                   ¿Te mostramos Zenyx <span className={styles.orange}>en 30 minutos?</span>
                 </h2>
                 <p className={styles.bajada}>
-                  Contanos de tu inmobiliaria y te mostramos el prototipo navegable. Te respondemos en menos de un día
-                  hábil.
+                  Contanos de tu inmobiliaria y te mostramos la app funcionando. Te respondemos en menos de un día hábil.
                 </p>
                 <p className={styles.contacto}>
                   <a href={WHATSAPP_DEMO} target="_blank" rel="noopener noreferrer" onClick={medirContacto}>

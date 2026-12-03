@@ -134,8 +134,8 @@
   line-height: 1.6;
 }
 
-/* Aviso de que todavía no está lanzada: un punto naranja que late */
-.enDesarrollo {
+/* Aviso de que está lista, con la promo de socio fundador: un punto verde que late, como «en línea» */
+.lista {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
@@ -145,25 +145,29 @@
   line-height: 1.55;
 }
 
+.lista strong {
+  color: var(--texto);
+}
+
 .punto {
   flex-shrink: 0;
   align-self: center;
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--naranja);
-  box-shadow: 0 0 0 0 rgba(246, 149, 10, 0.6);
+  background: var(--verde);
+  box-shadow: 0 0 0 0 rgba(48, 160, 90, 0.6);
   animation: latido 2s ease-out infinite;
 }
 
-.enDesarrollo a {
+.lista a {
   color: var(--naranja-texto);
   font-weight: 700;
 }
 
 @keyframes latido {
-  70% { box-shadow: 0 0 0 0.5rem rgba(246, 149, 10, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(246, 149, 10, 0); }
+  70% { box-shadow: 0 0 0 0.5rem rgba(48, 160, 90, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(48, 160, 90, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,8 @@
 // Textos de la página de Zenyx. Salen de Desktop/Zenyx/web/WEB.md (3/12/2026) y de la propuesta para inmobiliarias.
-// Reglas del documento: mientras la app esté en desarrollo, no decir que «ya funciona» ni mostrar cifras de clientes
-// que no existen. Las pantallas son de diseño y muestran «Arroyo del Monte», una inmobiliaria inventada: nunca una
-// real. Los precios están todos en PRECIOS: un cambio de precio se hace solo ahí.
+// La app está lista (Marcos, 3/12/2026); las primeras inmobiliarias entran como socios fundadores. No mostrar cifras de
+// clientes que no existen ni decir que está en App Store o Google Play hasta que lo esté. Las pantallas son de ejemplo
+// y muestran «Arroyo del Monte», una inmobiliaria inventada: nunca una real. Los precios están todos en PRECIOS: un
+// cambio de precio se hace solo ahí.
 import {
   LuBuilding2,
   LuCalendarCheck,
@@ -290,7 +291,7 @@ export const FAQ = [
   },
   {
     q: "¿Ya está funcionando?",
-    a: "Zenyx está en desarrollo con inmobiliarias socias: las pantallas de esta página son de diseño. Si querés ser una de ellas, postulate como socio fundador.",
+    a: "Sí, Zenyx ya está lista para usar. Las primeras inmobiliarias entran como socios fundadores: 3 meses sin cargo, precio congelado por 12 meses y la migración de sus datos sin cargo. Pedí una demo y te la mostramos funcionando.",
   },
   {
     q: "¿Quién está detrás?",

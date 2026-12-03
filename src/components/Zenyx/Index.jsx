@@ -497,7 +497,7 @@ export default function Zenyx() {
               <Puntos items={INQUILINOS} />
               <p className={styles.destacado}>
                 <strong>Para el inquilino no tiene costo extra.</strong> En los alquileres de vivienda no se le cobra nada
-                (en CABA, Ley 5.859). La usa desde el celular o la compu.
+                (en CABA, Ley 5.859). La usa desde el celular o la compu, y próximamente también desde App Store y Google Play.
               </p>
             </m.div>
             <m.div className={styles.telefonos} {...aparecer}>

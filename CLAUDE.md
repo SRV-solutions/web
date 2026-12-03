@@ -34,7 +34,7 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
   del Monte» (inventada); nunca una cooperativa real.
 - Zenyx (`/zenyx`, plataforma para inmobiliarias, lista desde el 3/12/2026): textos y precios en
   `src/components/Zenyx/contenido.js` (salen de `Desktop/Zenyx/web/WEB.md`; un precio se cambia solo en `PRECIOS`).
-  No inventar clientes ni decir que está en App Store o Google Play hasta que lo esté. Las pantallas
+  No inventar clientes. App Store y Google Play: solo «próximamente», sin hablar del trámite. Las pantallas
   (`public/zenyx-pantallas`) son de ejemplo y muestran «Arroyo del Monte», inventada. El pedido de demo o de socio
   fundador va por `netlify/functions/zenyx.js` (`/api/zenyx`), igual que GestiónCoop: lo común está en
   `netlify/lib/leads.js`.

@@ -1,6 +1,6 @@
 // Textos de la página de Zenyx. Salen de Desktop/Zenyx/web/WEB.md (3/12/2026) y de la propuesta para inmobiliarias.
 // La app está lista (Marcos, 3/12/2026); las primeras inmobiliarias entran como socios fundadores. No mostrar cifras de
-// clientes que no existen ni decir que está en App Store o Google Play hasta que lo esté. Las pantallas son de ejemplo
+// clientes que no existen. App Store y Google Play: solo «próximamente», sin hablar del trámite. Las pantallas son de ejemplo
 // y muestran «Arroyo del Monte», una inmobiliaria inventada: nunca una real. Los precios están todos en PRECIOS: un
 // cambio de precio se hace solo ahí.
 import {

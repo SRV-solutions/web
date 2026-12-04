@@ -92,7 +92,7 @@ const CONFIG = {
   GUSTOS_MAX: 3,             // cosas que le gustan (y otras tantas que no) en el perfil de cada uno
   LARGO_GUSTO: 60,           // caracteres de cada una
   MAIL_URL: "https://wearesrv.com/.netlify/functions/amigo-mail",  // manda los mails desde info@wearesrv.com
-  RESERVA_MAILS: 40,         // si sale por Gmail: mails por día que este script deja libres para las compras
+  RESERVA_MAILS: 0,          // si sale por Gmail: mails por día que este script deja libres para las compras
   HORA_FINAL: 10,            // hora del día después del intercambio en que sale el mail con el sorteo
   GRUPOS_CADA_6_HORAS: 3     // grupos que puede armar un mismo mail cada 6 horas
 };

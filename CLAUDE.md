@@ -24,7 +24,10 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
   organizador las activa o desactiva al armar el grupo o desde su panel (columnas «Pistas» y «Respuestas» de
   Grupos; sin pistas tampoco se adivina). No se borra ningún mail: todo queda en la
   planilla como registro de quienes lo usaron (a quien el organizador saca se le pone fecha de baja). Una columna
-  nueva va al final de su tabla en `TABLAS`: el script la agrega sola a la planilla.
+  nueva va al final de su tabla en `TABLAS`: el script la agrega sola a la planilla. Los mails del juego salen
+  de info@wearesrv.com (Hostinger): el script le pasa cada uno a `netlify/functions/amigo-mail.js`, que lo manda
+  por SMTP (`netlify/lib/smtp.js`, variable `SMTP_CLAVE` de Netlify). Sin esa variable salen por Gmail desde la
+  cuenta de SRV, como antes.
 - GestiónCoop (`/gestioncoop`): cada pedido de demo o cotización manda dos mails con Resend
   (`netlify/functions/gestioncoop.js`, ruta `/api/gestioncoop`): el aviso a `LEADS_DESTINO` (hoy
   marcos.schmite@gmail.com) y la confirmación a quien lo pidió, en nombre de SRV. Variables de Netlify:

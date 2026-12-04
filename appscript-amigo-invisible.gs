@@ -39,11 +39,16 @@
  *  Una columna nueva va siempre AL FINAL de su tabla (TABLAS): así el script la agrega sola a la
  *  planilla que ya existe, sin correr lo que ya está cargado.
  *
- *  CUOTA DE MAILS: una cuenta de Gmail manda unos 100 mails por día desde Apps Script, y la cuota es de
- *  la CUENTA. Este proyecto está en la cuenta de SRV (la misma de los cursos), así que comparte la cuota
- *  con los mails de las compras: deja libres siempre CONFIG.RESERVA_MAILS para ellos. Si algún día se
- *  pasa a una cuenta propia del juego, poner 0. Lo que no sale por falta de cuota sale solo en la
- *  próxima hora que haya.
+ *  DE DÓNDE SALEN LOS MAILS: de info@wearesrv.com (la casilla de Hostinger). El script le pasa cada mail
+ *  a la Netlify Function amigo-mail (CONFIG.MAIL_URL), con la misma clave secreta, y ella lo manda por el
+ *  SMTP de Hostinger con la contraseña de la casilla (variable SMTP_CLAVE de Netlify). El límite es el de
+ *  la casilla en Hostinger (según el plan). Lo que no sale porque Hostinger está en su límite o no
+ *  responde sale solo en la próxima hora.
+ *  Si esa función no está o no tiene SMTP_CLAVE, los mails salen por Gmail desde la cuenta de SRV, como
+ *  antes: unos 100 por día para toda la CUENTA, compartidos con los mails de las compras (por eso deja
+ *  libres CONFIG.RESERVA_MAILS). Para volver a Gmail alcanza con borrar SMTP_CLAVE en Netlify.
+ *  Para probar con un deploy preview: propiedad del script MAIL_URL = https://<preview>.netlify.app/.netlify/functions/amigo-mail
+ *  (y borrarla después).
  *
  *  CONFIGURACIÓN (una sola vez; es un proyecto SEPARADO de los de cursos):
  *  1. En la cuenta de SRV, crear una Google Sheet nueva ("Amigo Invisible SRV") -> Extensiones ->
@@ -57,11 +62,15 @@
  *       AMIGO_WEBHOOK_URL    = la URL /exec de la implementación
  *       AMIGO_WEBHOOK_SECRET = la clave del mail de probarConfiguracion() (también está en Configuración
  *                              del proyecto -> Propiedades de la secuencia de comandos -> WEBHOOK_SECRET)
+ *       SMTP_CLAVE           = la contraseña de info@wearesrv.com (hPanel de Hostinger -> Emails)
  *     y después Deploys -> Trigger deploy -> Deploy project (las variables toman efecto ahí).
- *  5. Para probar en la PC con npm run dev: las mismas dos variables en el archivo .env del proyecto.
+ *  5. Para probar en la PC con npm run dev: AMIGO_WEBHOOK_URL y AMIGO_WEBHOOK_SECRET en el archivo .env del
+ *     proyecto. Los mails los manda igual la función publicada en wearesrv.com (CONFIG.MAIL_URL).
  *
  *  Después de pegar una versión nueva: Implementar -> Gestionar implementaciones -> editar (lápiz) ->
- *  Versión: "Nueva versión" -> Implementar. Así la URL /exec no cambia.
+ *  Versión: "Nueva versión" -> Implementar. Así la URL /exec no cambia. Si la versión nueva usa un servicio
+ *  de Google que la anterior no usaba (UrlFetchApp, por ejemplo), antes ejecutar probarConfiguracion() y
+ *  aceptar los permisos: si no, la app web y el activador fallan.
  *  Si cambiás PISTAS_MAX, INTENTOS_MAX, GUSTOS_MAX o los mínimos y máximos, cambialos también en
  *  src/components/AmigoInvisible/reglas.js (los textos de la página) y en la Netlify Function.
  * ============================================================
@@ -82,7 +91,8 @@ const CONFIG = {
   LARGO_MENSAJE: 400,        // caracteres de una pista o una respuesta
   GUSTOS_MAX: 3,             // cosas que le gustan (y otras tantas que no) en el perfil de cada uno
   LARGO_GUSTO: 60,           // caracteres de cada una
-  RESERVA_MAILS: 40,         // mails por día que este script deja libres (0 si la cuenta es solo del juego)
+  MAIL_URL: "https://wearesrv.com/.netlify/functions/amigo-mail",  // manda los mails desde info@wearesrv.com
+  RESERVA_MAILS: 40,         // si sale por Gmail: mails por día que este script deja libres para las compras
   HORA_FINAL: 10,            // hora del día después del intercambio en que sale el mail con el sorteo
   GRUPOS_CADA_6_HORAS: 3     // grupos que puede armar un mismo mail cada 6 horas
 };
@@ -102,6 +112,11 @@ const ORIGEN_ORGANIZADOR = "ORGANIZADOR";  // lo sumó el organizador (las filas
 const AVISO_PENDIENTE = "PENDIENTE";  // no había cuota: sale en la próxima hora
 const AVISO_ERROR = "ERROR";          // la dirección no lo aceptó
 const AVISO_NO = "NO";                // se sorteó antes de que saliera: ya le llega el mail del sorteo
+
+// Por dónde salen los mails (ver "DE DÓNDE SALEN LOS MAILS")
+const SIN_CONFIGURAR = "sin_configurar";  // la función de mails de Netlify no está lista: sale por Gmail
+const CACHE_VIA_MAIL = "via_mail";        // en la caché del script: VIA_HOSTINGER si salieron por ahí hace poco
+const VIA_HOSTINGER = "hostinger";
 
 // Columnas "Pistas" y "Respuestas" de Grupos. Vacío (los grupos armados antes de que existieran) es activado.
 const OPCION_SI = "SI";
@@ -842,9 +857,10 @@ function probarConfiguracion() {
     mensajes.push("Activador OK: tareasProgramadas() cada hora");
   }
 
-  mensajes.push("Mails disponibles hoy en la cuenta: " + MailApp.getRemainingDailyQuota() +
+  mensajes.push("Función que manda los mails desde info@wearesrv.com: " + (props.getProperty("MAIL_URL") || CONFIG.MAIL_URL));
+  mensajes.push("Si no está lista, salen por Gmail desde " + Session.getEffectiveUser().getEmail() +
+    ". Mails de Gmail disponibles hoy en la cuenta: " + MailApp.getRemainingDailyQuota() +
     " (este script deja siempre " + CONFIG.RESERVA_MAILS + " libres)");
-  mensajes.push("Los mails salen de: " + Session.getEffectiveUser().getEmail() + ", como \"" + CONFIG.NOMBRE_REMITENTE + "\"");
   mensajes.push("Hoy, en " + CONFIG.ZONA + ": " + hoy_());
 
   // Desde el editor, ScriptApp.getService().getUrl() devuelve la URL de prueba (/dev), no la de la
@@ -855,9 +871,21 @@ function probarConfiguracion() {
   mensajes.push("AMIGO_WEBHOOK_SECRET = " + secret);
   mensajes.push("Después: Deploys -> Trigger deploy -> Deploy project.");
 
-  const resumen = mensajes.join("\n");
-  Logger.log(resumen);
-  MailApp.sendEmail({ to: CONFIG.EMAIL_ADMIN, subject: "Configuración del Amigo Invisible SRV", body: resumen });
+  // Este mismo mail prueba la salida por Hostinger: si llega desde info@wearesrv.com, los del juego salen por ahí
+  const asunto = "Configuración del Amigo Invisible SRV";
+  const conHostinger = mensajes.concat(["", "MAILS: este mail salió desde info@wearesrv.com (Hostinger), igual que los del juego."]).join("\n");
+  const html = '<div style="font-family:Arial,Helvetica,sans-serif; white-space:pre-wrap;">' + esc_(conHostinger) + "</div>";
+  const r = enviarPorHostinger_(CONFIG.EMAIL_ADMIN, asunto, html, conHostinger);
+  if (r.estado === "ok") {
+    CacheService.getScriptCache().put(CACHE_VIA_MAIL, VIA_HOSTINGER, 21600);
+    Logger.log(conHostinger);
+    return;
+  }
+  const conGmail = mensajes.concat(["", "MAILS: Hostinger no mandó este mail (" + r.detalle + ")" +
+    (r.estado === SIN_CONFIGURAR ? ": los del juego salen por Gmail. " : ". ") +
+    "Revisar SMTP_CLAVE y AMIGO_WEBHOOK_SECRET en Netlify, y Netlify -> Logs -> Functions -> amigo-mail."]).join("\n");
+  Logger.log(conGmail);
+  MailApp.sendEmail({ to: CONFIG.EMAIL_ADMIN, subject: asunto, body: conGmail });
 }
 
 // ============================================================
@@ -925,15 +953,74 @@ function filaDeMensaje_(id) {
   return m ? m._fila : 0;
 }
 
-// "ok" | "sin_cuota" | "error"
+// "ok" | "sin_cuota" | "error". Sale desde info@wearesrv.com; si eso no está configurado, por Gmail.
 function enviar_(para, asunto, html) {
-  if (!hayCuota_(1)) return "sin_cuota";
+  const texto = textoPlano_(html);
+  const r = enviarPorHostinger_(para, asunto, html, texto);
+  const cache = CacheService.getScriptCache();
+  if (r.estado === SIN_CONFIGURAR) {
+    cache.remove(CACHE_VIA_MAIL);
+    return enviarPorGmail_(para, asunto, html, texto);
+  }
+  // Hostinger respondió por ese mail (lo mandó o rechazó la dirección): el límite lo dice Hostinger
+  if (r.estado !== "sin_cuota") cache.put(CACHE_VIA_MAIL, VIA_HOSTINGER, 21600);
+  return r.estado;
+}
+
+// Le pasa el mail a la Netlify Function amigo-mail, que lo manda por el SMTP de Hostinger. Devuelve
+// { estado, detalle }: estado "ok" | "sin_cuota" | "error", o SIN_CONFIGURAR si la función no está, no
+// tiene la clave de la casilla o no aceptó el pedido: ahí el mail no salió y puede ir por Gmail.
+function enviarPorHostinger_(para, asunto, html, texto) {
+  const props = PropertiesService.getScriptProperties();
+  const url = props.getProperty("MAIL_URL") || CONFIG.MAIL_URL;
+  const clave = props.getProperty("WEBHOOK_SECRET");
+  if (!url || !clave) return { estado: SIN_CONFIGURAR, detalle: "falta MAIL_URL o WEBHOOK_SECRET" };
+
+  let res;
+  try {
+    res = UrlFetchApp.fetch(url, {
+      method: "post",
+      contentType: "application/json",
+      headers: { Authorization: "Bearer " + clave },
+      payload: JSON.stringify({ para: para, asunto: asunto, html: html, texto: texto, nombre: CONFIG.NOMBRE_REMITENTE }),
+      muteHttpExceptions: true,
+      followRedirects: false
+    });
+  } catch (err) {
+    // Sin respuesta: no se sabe si salió. Se reintenta en la próxima hora (no por Gmail, para no mandarlo dos veces)
+    console.error("Hostinger: no se pudo llamar a la función de mails: " + err);
+    return { estado: "sin_cuota", detalle: String(err) };
+  }
+
+  const codigo = res.getResponseCode();
+  let status = "";
+  try {
+    status = String(JSON.parse(res.getContentText()).status || "");
+  } catch (e) {
+    status = "";
+  }
+  const detalle = "la función respondió " + codigo + (status ? " (" + status + ")" : "");
+  if (status === "ok" || status === "error" || status === "sin_cuota") {
+    if (status !== "ok") console.error("Hostinger: " + detalle + " para «" + asunto + "»");
+    return { estado: status, detalle: detalle };
+  }
+  console.error("Hostinger: " + detalle + ": " + res.getContentText().slice(0, 200));
+  // Un 500 o 502 sin respuesta de la función (se cortó a los 10 segundos, por ejemplo): puede haber salido.
+  // Se reintenta en la próxima hora
+  if (!status && codigo >= 500) return { estado: "sin_cuota", detalle: detalle };
+  // no_configurado, unauthorized, datos_invalidos, la función todavía no publicada (Netlify responde 400 sin
+  // JSON) o una redirección: no salió
+  return { estado: SIN_CONFIGURAR, detalle: detalle };
+}
+
+function enviarPorGmail_(para, asunto, html, texto) {
+  if (!hayCuotaGmail_(1)) return "sin_cuota";
   try {
     MailApp.sendEmail({
       to: para,
       subject: asunto,
       htmlBody: html,
-      body: textoPlano_(html),
+      body: texto,
       name: CONFIG.NOMBRE_REMITENTE
     });
     return "ok";
@@ -943,7 +1030,14 @@ function enviar_(para, asunto, html) {
   }
 }
 
+// Antes de guardar algo que necesita mandar un mail. Si en las últimas horas salieron por Hostinger, el límite
+// lo dice Hostinger al mandar; si no, se mira la cuota de Gmail.
 function hayCuota_(cuantos) {
+  if (CacheService.getScriptCache().get(CACHE_VIA_MAIL) === VIA_HOSTINGER) return true;
+  return hayCuotaGmail_(cuantos);
+}
+
+function hayCuotaGmail_(cuantos) {
   return MailApp.getRemainingDailyQuota() - CONFIG.RESERVA_MAILS >= cuantos;
 }
 

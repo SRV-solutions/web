@@ -832,6 +832,10 @@ function tareasProgramadas() {
 // La primera vez crea la clave secreta, las pestañas y el activador. Las siguientes solo verifica.
 // Te manda un mail con el estado y los valores para Netlify.
 function probarConfiguracion() {
+  // Google deja aceptar algunos permisos y otros no, y no los vuelve a pedir solo: si falta alguno (el de
+  // conectarse a un servicio externo, por ejemplo), esto corta acá y muestra otra vez la pantalla de permisos
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+
   const props = PropertiesService.getScriptProperties();
   const mensajes = [];
 
@@ -883,7 +887,9 @@ function probarConfiguracion() {
   }
   const conGmail = mensajes.concat(["", "MAILS: Hostinger no mandó este mail (" + r.detalle + ")" +
     (r.estado === SIN_CONFIGURAR ? ": los del juego salen por Gmail. " : ". ") +
-    "Revisar SMTP_CLAVE y AMIGO_WEBHOOK_SECRET en Netlify, y Netlify -> Logs -> Functions -> amigo-mail."]).join("\n");
+    (/UrlFetchApp|external_request/.test(r.detalle)
+      ? "Falta el permiso para conectarse a un servicio externo: volver a ejecutar probarConfiguracion() y tildarlo."
+      : "Revisar SMTP_CLAVE y AMIGO_WEBHOOK_SECRET en Netlify, y Netlify -> Logs -> Functions -> amigo-mail.")]).join("\n");
   Logger.log(conGmail);
   MailApp.sendEmail({ to: CONFIG.EMAIL_ADMIN, subject: asunto, body: conGmail });
 }
@@ -987,8 +993,12 @@ function enviarPorHostinger_(para, asunto, html, texto) {
       followRedirects: false
     });
   } catch (err) {
-    // Sin respuesta: no se sabe si salió. Se reintenta en la próxima hora (no por Gmail, para no mandarlo dos veces)
     console.error("Hostinger: no se pudo llamar a la función de mails: " + err);
+    // Falta el permiso para conectarse a un servicio externo (no se tildó al autorizar): no salió, va por Gmail
+    if (/permis|permission|autoriz|authoriz|external_request/i.test(String(err))) {
+      return { estado: SIN_CONFIGURAR, detalle: String(err) };
+    }
+    // Sin respuesta: no se sabe si salió. Se reintenta en la próxima hora (no por Gmail, para no mandarlo dos veces)
     return { estado: "sin_cuota", detalle: String(err) };
   }
 

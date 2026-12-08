@@ -59,7 +59,7 @@ export const promoDe = (curso) =>
 export const estaEnPreventa = (curso) => Boolean(curso?.preventa) && Date.now() < curso.preventa.hasta.getTime();
 
 // E-stellarium (la plataforma propia, abre el 20/11/2026): enEstellarium marca los cursos que ya están ahí.
-// Al 19/11/2026 faltan Excel y Redes (y el intensivo en vivo). Un combo está si están todos sus cursos.
+// Al 8/12/2026 falta Excel (y el intensivo en vivo). Un combo está si están todos sus cursos.
 export const estaEnEstellarium = (curso) =>
   Array.isArray(curso?.combo) ? curso.combo.every((k) => CURSOS_GRABADOS[k]?.enEstellarium) : Boolean(curso?.enEstellarium);
 
@@ -687,6 +687,7 @@ export const CURSOS_GRABADOS = {
   // 33 y 34). El proyecto final y las presentaciones (35 y 36) son de la cursada en vivo y no se prometen acá.
   redes: {
     key: "redes",
+    enEstellarium: true,
     itemId: "curso-redes-linux-aws", // mismo itemId que netlify/lib/cursos.js (content_ids de Meta)
     ruta: "redes",
     contentName: "Infoproducto Redes Linux AWS",

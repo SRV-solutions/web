@@ -31,6 +31,7 @@
 import { CURSOS_GRABADOS, estaEnPreventa } from "./cursosGrabados.js";
 import { PROMO } from "./promo.js";
 import { escaleraConPromo } from "../../netlify/lib/promo.js";
+import { estaSuspendido } from "../../netlify/lib/suspendidos.js";
 
 // Descuento del 2.º, 3.º y 4.º curso de un pack, de mayor a menor precio. Del 5.º en adelante, de regalo.
 export const ESCALERA_PACK = [30000, 50000, 70000];
@@ -51,7 +52,7 @@ export const SUMA_CON_REDES = {
 
 // "Llevate todos": los cursos grabados para adultos. Scratch queda afuera porque es para chicos y solo se
 // combina con Scripting y Python. Si se agrega un curso nuevo a la venta, sumarlo acá.
-export const CURSOS_TODO = ["scripting", "python", "fundamentos-backend", "backend-avanzado", "fullstack-csharp", "redes", "excel"];
+export const CURSOS_TODO = ["scripting", "python", "fundamentos-backend", "backend-avanzado", "fullstack-csharp", "redes", "excel"].filter((k) => !estaSuspendido(k));
 export const enCampaniaRedes = () => estaEnPreventa(CURSOS_GRABADOS.redes);
 
 // Orden en que se muestran las unidades y nombre corto para la clave del pack
@@ -169,7 +170,7 @@ export const linkPackTodo = () =>
 export function agregablesPara(baseKey) {
   if (!esUnidad(baseKey)) return [];
   return UNIDADES.map((u) => u.key).filter((k) => {
-    if (k === baseKey) return false;
+    if (k === baseKey || estaSuspendido(k)) return false;
     // El combo no se ofrece como tarjeta: se elige con el selector de Excel o tildando Excel y Scripting
     if (k === "excel-scripting") return false;
     if (baseKey === "excel-scripting" && (k === "excel" || k === "scripting")) return false;

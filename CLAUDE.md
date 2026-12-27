@@ -9,6 +9,8 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
 - Precios: lo que se MUESTRA está en `src/data/cursosGrabados.js` y `src/data/packs.js`; lo que se COBRA, en
   `netlify/lib/cursos.js` y `netlify/lib/intensivos.js`; el mínimo que acepta el webhook, en `appscript-cursos.gs`
   (Apps Script de Google, se implementa a mano). Un cambio de precio toca los tres.
+- Cursos suspendidos (no se ven ni se cobran, sin borrarlos): `netlify/lib/suspendidos.js`, con los pasos para
+  reactivarlos. Excel, desde el 26/12/2026 y por lo menos hasta marzo de 2027.
 - Datos legales (razón social, CUIT, domicilio, Data Fiscal) y promociones con sus fechas: `src/data/legal.js`.
   Páginas legales: `src/components/Legal/`.
 - Apps Script de compras (proyecto «Cursos» de la cuenta de SRV): `appscript-cursos.gs` es su `Código.gs` y

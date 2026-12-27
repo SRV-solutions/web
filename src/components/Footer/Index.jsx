@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import styles from "./style.module.css";
+import { estaSuspendido } from "../../../netlify/lib/suspendidos.js";
 import { FaInstagram, FaTiktok, FaYoutube, FaDiscord, FaWhatsapp } from "react-icons/fa";
 import Dato, { hayDato } from "../Legal/Dato";
 import { LEGAL } from "../../data/legal";
@@ -162,9 +163,11 @@ export default function Footer() {
           <Link className={styles.footer_link} to="/redes/inscripcion">
             Redes, Linux y AWS
           </Link>
-          <Link className={styles.footer_link} to="/excel/inscripcion">
-            Excel y Sheets con IA
-          </Link>
+          {!estaSuspendido("excel") && (
+            <Link className={styles.footer_link} to="/excel/inscripcion">
+              Excel y Sheets con IA
+            </Link>
+          )}
           <Link className={styles.footer_link} to="/sql/inscripcion">
             SQL y Bases de Datos
           </Link>

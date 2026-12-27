@@ -5,6 +5,7 @@ import styles from "./style.module.css";
 import { whatsappLink } from "../../data/legal";
 import { CURSOS_GRABADOS, estaEnPreventa, formatearPrecio, promoDe } from "../../data/cursosGrabados";
 import Icono from "../Icono";
+import { estaSuspendido } from "../../../netlify/lib/suspendidos.js";
 import { LuCalendar, LuCircleCheck } from "react-icons/lu";
 
 // Próximos cursos con lista de espera (plan 2027, Tanda 2). El formulario postea a
@@ -71,7 +72,7 @@ const PROXIMOS = [
     para: "Para quienes trabajan con planillas, buscan empleo en administración o tienen una pyme.",
     curso: "excel",
   },
-];
+].filter((c) => !estaSuspendido(c.curso));
 
 // Cursos que todavía se anotan en la lista de espera (los que ya están en preventa tienen su página)
 const EN_LISTA = PROXIMOS.filter((c) => !c.curso);

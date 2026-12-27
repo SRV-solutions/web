@@ -1,6 +1,7 @@
 // Título y descripción del inicio y de las páginas de los cursos grabados: salen de cursosGrabados.js.
 // Los usan las páginas y el build (scripts/seo-html.mjs); el resto de las páginas está en seo.js.
 import { CURSOS_GRABADOS, estaEnPreventa, formatearPrecio } from "./cursosGrabados.js";
+import { estaSuspendido } from "../../netlify/lib/suspendidos.js";
 
 // Cursos del inicio (los mismos de la ruta de aprendizaje de Home/Index.jsx)
 const RUTA_INICIO = ["scripting", "python", "fundamentos-backend", "backend-avanzado", "fullstack-csharp"];
@@ -16,7 +17,7 @@ export function seoInicio() {
 }
 
 // Páginas de curso que existen (las claves que App.jsx le pasa a CursoGrabado)
-export const CURSOS_CON_PAGINA = ["scratch", "scripting", "python", "ruta-backend", "fullstack-csharp", "redes", "excel", "sql"];
+export const CURSOS_CON_PAGINA = ["scratch", "scripting", "python", "ruta-backend", "fullstack-csharp", "redes", "excel", "sql"].filter((k) => !estaSuspendido(k));
 
 // tituloBusqueda (cursosGrabados.js) es el título con las palabras de quien busca en Google. Si falta, se usa
 // el nombre del curso. Mientras dura una preventa, el título lo avisa: se calcula al cargar la página, y en el

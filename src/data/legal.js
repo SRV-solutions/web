@@ -21,7 +21,7 @@ export const LEGAL = {
   // logo oficial DATAWEB.jpg, guardado en public/.
   dataFiscalUrl: "http://qr.afip.gob.ar/?qr=2fo6inei48mGOnEZH3MeZg,,",
   dataFiscalImg: "/data-fiscal.jpg",
-  actualizacion: "26 de diciembre de 2026", // se suspendió la preventa del Master en Excel
+  actualizacion: "26 de diciembre de 2026", // Master en Excel: la preventa y las clases pasan al 5/03/2027
   actualizacionPrivacidad: "28 de noviembre de 2026", // amigo invisible: se sumó el perfil de gustos
 };
 
@@ -56,9 +56,9 @@ export const PROMOCIONES = [
   {
     nombre: "Preventa del Master en Excel y Sheets con IA",
     detalle:
-      "El curso cuesta $59.900 en lugar de $89.900, y el combo con el Curso de Scripting con IA, $69.900 en lugar de $99.900. La carpeta llega al instante y las 120 clases se habilitan el 01/01/2027. El Curso de Scripting con IA ya está disponible. El 26/12/2026 se suspendió la venta del Master en Excel y Sheets con IA y de su combo.",
+      "El curso cuesta $59.900 en lugar de $89.900, y el combo con el Curso de Scripting con IA, $69.900 en lugar de $99.900. La carpeta llega al instante y las 120 clases se habilitan el 05/03/2027. El Curso de Scripting con IA ya está disponible.",
     desde: "06/11/2026",
-    hasta: "26/12/2026 (suspendida; terminaba el 31/12/2026)",
+    hasta: "04/03/2027 a las 23:59",
   },
   {
     nombre: "Cyber SRV",
@@ -70,7 +70,7 @@ export const PROMOCIONES = [
   {
     nombre: "Preventa de Redes, Linux y AWS",
     detalle:
-      "El curso cuesta $62.900 en lugar de $89.900 (del 02/11/2026 al 04/11/2026, $44.950 por el Cyber SRV). La carpeta llega al instante, las 32 clases se habilitan el 27/01/2027 y los dos simulacros del examen, el 03/02/2027. El examen AWS Certified Cloud Practitioner no está incluido: lo toma y lo cobra AWS. Si en el mismo pago sumás otros cursos desde la página de Redes, Linux y AWS, cada uno cuesta: Curso de Scripting con IA, sin costo extra; Master en Python con IA, Master en JavaScript, Backend Avanzado o Curso Fullstack con C#, $20.000 más; Ruta Backend Completa, $35.000 más. Esos cursos llegan al instante.",
+      "El curso cuesta $62.900 en lugar de $89.900 (del 02/11/2026 al 04/11/2026, $44.950 por el Cyber SRV). La carpeta llega al instante, las 32 clases se habilitan el 27/01/2027 y los dos simulacros del examen, el 03/02/2027. El examen AWS Certified Cloud Practitioner no está incluido: lo toma y lo cobra AWS. Si en el mismo pago sumás otros cursos desde la página de Redes, Linux y AWS, cada uno cuesta: Curso de Scripting con IA, sin costo extra; Master en Python con IA, Master en JavaScript, Backend Avanzado o Curso Fullstack con C#, $20.000 más; Ruta Backend Completa, $35.000 más; Master en Excel y Sheets con IA, $30.000 más. Esos cursos llegan al instante, salvo las clases del Master en Excel y Sheets con IA, que se habilitan el 05/03/2027.",
     desde: "30/10/2026",
     hasta: "26/01/2027 a las 23:59",
   },
@@ -93,6 +93,11 @@ export const PRECIOS_ESPECIALES = [
   {
     nombre: "Ruta Backend Completa",
     detalle: "Master en JavaScript y Backend Avanzado juntos por $149.900, en lugar de $184.800 si se compran por separado.",
+  },
+  {
+    nombre: "Combo Excel + Scripting",
+    detalle:
+      "Master en Excel y Sheets con IA y Curso de Scripting con IA juntos por $99.900, en lugar de $104.900 si se compran por separado (en preventa, $69.900 en lugar de $74.900). Si se compran solo esos dos en un mismo pago, se cobran como este combo.",
   },
   {
     nombre: "Sumá a tu compra",

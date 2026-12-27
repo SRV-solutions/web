@@ -158,7 +158,7 @@ var CURSOS = {
     },
     folderId: "1HiJ2PYR-Bf3VXpPAyRtogEbHz9J_LyWU" // "Base de datos", en Mi unidad > CURSOS
   },
-  // PREVENTA como Redes: la carpeta se comparte al instante (vacía) y las clases se habilitan el 1/01/2027.
+  // PREVENTA como Redes: la carpeta se comparte al instante (vacía) y las clases se habilitan el 5/03/2027.
   // Ese día: subís las clases y corrés avisarAperturaExcel(). Durante la campaña de Redes no se combina con Redes.
   "excel": {
     itemId: "curso-excel-sheets",
@@ -166,9 +166,9 @@ var CURSOS = {
     tituloHtml: 'MASTER EN <span style="color:#f6950a;">EXCEL Y SHEETS CON IA</span> DESDE CERO',
     precioMinimo: 89900,
     preventa: {
-      hasta: new Date("2027-01-01T00:00:00-03:00"), // misma fecha que netlify/lib/cursos.js
+      hasta: new Date("2027-03-05T00:00:00-03:00"), // misma fecha que netlify/lib/cursos.js
       precioMinimo: 59900,
-      fechaTexto: "1 de enero de 2027",
+      fechaTexto: "5 de marzo de 2027",
       queEncontrara: "las 120 clases del curso"
     },
     folderId: "1fjdRyi98q3bO3dQHJRGqju9Ar8hHfOQq" // "Master en Excel y Sheets con IA: EXCEL Y SHEETS"
@@ -180,9 +180,9 @@ var CURSOS = {
     tituloHtml: 'MASTER EN <span style="color:#f6950a;">EXCEL Y SHEETS CON IA</span> + CURSO DE <span style="color:#f6950a;">SCRIPTING</span>',
     precioMinimo: 99900,
     preventa: {
-      hasta: new Date("2027-01-01T00:00:00-03:00"), // misma fecha que netlify/lib/cursos.js
+      hasta: new Date("2027-03-05T00:00:00-03:00"), // misma fecha que netlify/lib/cursos.js
       precioMinimo: 69900,
-      fechaTexto: "1 de enero de 2027",
+      fechaTexto: "5 de marzo de 2027",
       queEncontrara: "en la carpeta de Master en Excel y Sheets con IA las 120 clases del curso (las de Scripting ya están en la suya)",
       queEncontraraEnPack: "en la carpeta de Master en Excel y Sheets con IA las 120 clases del curso"
     },

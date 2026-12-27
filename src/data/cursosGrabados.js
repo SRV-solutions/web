@@ -23,10 +23,10 @@ const SCRATCH_ACCESO = new Date("2026-11-18T00:00:00-03:00");
 const REDES_ACCESO = new Date("2027-01-27T00:00:00-03:00");
 
 // Preventa del Master en Excel y Sheets con IA: igual que Redes. Hasta esta fecha se vende a precio de preventa,
-// solo o en combo con Scripting, y ese día se habilitan todas las clases. Decidido por Marcos el 6/11/2026.
+// solo o en combo con Scripting, y ese día se habilitan todas las clases. Decidido por Marcos el 6/11/2026; el 26/12/2026 pasó la fecha del 1/01 al 5/03/2027.
 // La misma fecha vive en netlify/lib/cursos.js y en appscript-cursos.gs, y su texto en src/data/legal.js.
-const EXCEL_ACCESO = new Date("2027-01-01T00:00:00-03:00");
-const EXCEL_FECHA_TEXTO = "1 de enero de 2027";
+const EXCEL_ACCESO = new Date("2027-03-05T00:00:00-03:00");
+const EXCEL_FECHA_TEXTO = "5 de marzo de 2027";
 const EXCEL_EN_PREVENTA = Date.now() < EXCEL_ACCESO.getTime();
 
 // Preventa de SQL y Bases de Datos: igual que Redes. Abrió el 20/11/2026 (venía de la lista de espera como
@@ -927,7 +927,7 @@ export const CURSOS_GRABADOS = {
     ],
   },
 
-  // Master en Excel y Sheets con IA: curso en preventa hasta el 1/01/2027 (ver EXCEL_ACCESO). Es para gente que
+  // Master en Excel y Sheets con IA: curso en preventa hasta el 5/03/2027 (ver EXCEL_ACCESO). Es para gente que
   // no programa: por eso lleva requisitos propios y las secciones de BloquesCurso.jsx. Las clases son animadas y
   // con voz generada con IA (decisión de Marcos del 7/11/2026), y la página lo aclara. Se promete "más de 12 horas":
   // el formato apunta a 7 u 8 minutos por clase, y deja margen si alguna sale más corta.
@@ -1126,7 +1126,7 @@ CURSOS_GRABADOS["excel-scripting"] = {
   bannerTitulo: "¿Querés automatizar de verdad? Llevá también Scripting.",
   descripcion: `Los dos cursos en un solo pago: Master en Excel y Sheets con IA (${EXCEL.clases} clases) + Curso de Scripting con IA (${SCRIPTING.clases} clases). Primero dominás las planillas y después aprendés a programar para automatizar todo lo demás.`,
   precio: EXCEL_EN_PREVENTA ? 69900 : 99900,
-  // En preventa, lo que costará desde el 1/01/2027; después, la suma de los dos cursos
+  // En preventa, lo que costará desde el 5/03/2027; después, la suma de los dos cursos
   precioRegular: EXCEL_EN_PREVENTA ? 99900 : EXCEL.precioRegular + SCRIPTING.precio,
   preventa: {
     hasta: EXCEL_ACCESO,

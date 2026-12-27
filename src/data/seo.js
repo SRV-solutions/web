@@ -21,9 +21,9 @@ export const SEO_PAGINAS = {
       "Talleres de IA, automatización con Python y Apps Script, y AWS para equipos. En vivo, a medida y con certificado verificable. Paquete especial para colegios con IA para docentes, Scratch y Sentryx.",
   },
   "/proximos-cursos": {
-    title: "Próximos cursos: IA para el trabajo, IA para docentes, SQL y AWS | WEARESRV",
+    title: "Próximos cursos: IA para el trabajo, IA para docentes, SQL, AWS y Excel | WEARESRV",
     description:
-      "Anotate en la lista de espera de los próximos cursos de WEARESRV: IA para el trabajo e IA para docentes. Y reservá en preventa SQL y Bases de Datos, y Redes, Linux y AWS.",
+      "Anotate en la lista de espera de los próximos cursos de WEARESRV: IA para el trabajo e IA para docentes. Y reservá en preventa SQL y Bases de Datos, Redes, Linux y AWS, y el Master en Excel y Sheets con IA.",
   },
   "/fundamentos-ia": {
     title: "Curso gratis de inteligencia artificial para empezar: Fundamentos de IA | WEARESRV",

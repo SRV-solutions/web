@@ -6,9 +6,7 @@
 # Gracias vieja de Backend Fundamentos -> la de JavaScript (Netlify conserva el ?payment_id=... de Mercado Pago)
 /fundamentos-backend/gracias       /javascript/gracias       301
 # Atajos y nombres viejos (los mismos que redirige App.jsx; Netlify conserva lo que venga despues del ?)
-# Excel suspendido (netlify/lib/suspendidos.js): 302 porque es temporal
-/excel/inscripcion   /proximos-cursos   302
-/excel               /proximos-cursos   302
+/excel            /excel/inscripcion   301
 /sql              /sql/inscripcion     301
 /base-de-datos    /sql/inscripcion     301
 /potrero-it       /el-develop          301

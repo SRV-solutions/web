@@ -5,7 +5,6 @@ import styles from "./style.module.css";
 import { whatsappLink } from "../../data/legal";
 import { CURSOS_GRABADOS, estaEnPreventa, formatearPrecio, promoDe } from "../../data/cursosGrabados";
 import Icono from "../Icono";
-import { estaSuspendido } from "../../../netlify/lib/suspendidos.js";
 import { LuCalendar, LuCircleCheck } from "react-icons/lu";
 
 // Próximos cursos con lista de espera (plan 2027, Tanda 2). El formulario postea a
@@ -66,13 +65,13 @@ const PROXIMOS = [
     key: "excel",
     nombre: "Master en Excel y Sheets con IA",
     tag: "Preventa",
-    salida: "Las clases se habilitan el 1 de enero de 2027",
+    salida: "Las clases se habilitan el 5 de marzo de 2027",
     texto:
       "Excel y Google Sheets desde cero hasta Power Query, tableros, VBA y Apps Script, con IA y casos reales de Argentina: 120 clases animadas y más de 12 horas de video.",
     para: "Para quienes trabajan con planillas, buscan empleo en administración o tienen una pyme.",
     curso: "excel",
   },
-].filter((c) => !estaSuspendido(c.curso));
+];
 
 // Cursos que todavía se anotan en la lista de espera (los que ya están en preventa tienen su página)
 const EN_LISTA = PROXIMOS.filter((c) => !c.curso);

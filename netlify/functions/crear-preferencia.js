@@ -3,7 +3,6 @@ import { MercadoPagoConfig, Preference } from "mercadopago";
 import { getCurso, webhookCursosUrl, cursosQueEntrega } from "../lib/cursos.js";
 import { aplicarCupon } from "../lib/cupones.js";
 import { promoVigente } from "../lib/promo.js";
-import { estaSuspendido } from "../lib/suspendidos.js";
 import { SITE_URL, json, isAllowedOrigin, parseBody } from "../lib/http.js";
 
 export async function handler(event) {
@@ -23,11 +22,6 @@ export async function handler(event) {
 
   if (!curso) {
     return json(400, { error: "Curso inválido" });
-  }
-
-  // Curso suspendido, solo o dentro de un combo o pack (una pestaña vieja, por ejemplo): no se cobra
-  if (cursosQueEntrega(cursoKey).some(estaSuspendido)) {
-    return json(410, { error: "Curso suspendido" });
   }
 
   // Página desde la que se compró. Para una suma ("scripting-python" comprada en /scripting/inscripcion)

@@ -16,9 +16,9 @@ const SCRATCH_PREVENTA_HASTA = Date.parse("2026-11-18T00:00:00-03:00");
 // Misma fecha que en src/data/cursosGrabados.js y en appscript-cursos.gs.
 const REDES_PREVENTA_HASTA = Date.parse("2027-01-27T00:00:00-03:00");
 
-// Preventa del Master en Excel y Sheets con IA: igual que Redes, hasta el 1/01/2027 (ese día se habilitan las
+// Preventa del Master en Excel y Sheets con IA: igual que Redes, hasta el 5/03/2027 (ese día se habilitan las
 // clases). Misma fecha que en src/data/cursosGrabados.js y en appscript-cursos.gs.
-const EXCEL_PREVENTA_HASTA = Date.parse("2027-01-01T00:00:00-03:00");
+const EXCEL_PREVENTA_HASTA = Date.parse("2027-03-05T00:00:00-03:00");
 
 // Preventa de SQL y Bases de Datos: igual que Redes, hasta el 20/12/2026 (ese día se habilitan las clases).
 // Misma fecha que en src/data/cursosGrabados.js y en appscript-cursos.gs.

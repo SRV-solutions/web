@@ -1,5 +1,3 @@
-import { estaSuspendido } from "../../netlify/lib/suspendidos.js";
-
 const WHATSAPP_URL =
   "https://wa.me/5491123869799?text=Hola,%20quiero%20cotizar%20un%20software";
 const YOUTUBE_URL = "https://www.youtube.com/@weareSRV";
@@ -32,7 +30,7 @@ const menuData = [
     disabled: false,
     isExternal: false,
     hasNotification: true,
-    badgeCount: 6,
+    badgeCount: 7,
     links: [
       {
         label: "Scratch para Chicos",
@@ -66,9 +64,11 @@ const menuData = [
         label: "Redes, Linux y AWS · Preventa",
         to: "/redes/inscripcion"
       },
-      ...(estaSuspendido("excel")
-        ? []
-        : [{ label: "Excel y Sheets con IA · Preventa", to: "/excel/inscripcion", isNew: true }]),
+      {
+        label: "Excel y Sheets con IA · Preventa",
+        to: "/excel/inscripcion",
+        isNew: true
+      },
       {
         label: "SQL y Bases de Datos · Preventa",
         estellarium: true,

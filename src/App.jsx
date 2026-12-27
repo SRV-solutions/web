@@ -15,7 +15,6 @@ import "./components/AmigoInvisible/sesion.js";
 import Header from "./components/Header/Index";
 import BannerPromo from "./components/BannerPromo/Index";
 import Footer from "./components/Footer/Index";
-import { estaSuspendido } from "../netlify/lib/suspendidos.js";
 
 // Code Splitting de páginas
 const Home = lazy(() => import("./components/Home/Index"));
@@ -232,8 +231,8 @@ function AppContent() {
           <Route path="/redes/gracias" element={<GraciasCurso cursoKey="redes" />} />
           {/* Guía gratis de los clips de Redes: las descripciones de los Reels, Shorts y TikTok apuntan acá */}
           <Route path="/redes" element={<GuiaRedes />} />
-          {/* Master en Excel y Sheets con IA: su página también vende el combo con Scripting. Suspendido: netlify/lib/suspendidos.js */}
-          <Route path="/excel/inscripcion" element={estaSuspendido("excel") ? <Navigate to="/proximos-cursos" replace /> : <CursoGrabado cursoKey="excel" />} />
+          {/* Master en Excel y Sheets con IA en preventa: su página también vende el combo con Scripting */}
+          <Route path="/excel/inscripcion" element={<CursoGrabado cursoKey="excel" />} />
           <Route path="/excel/gracias" element={<GraciasCurso cursoKey="excel" />} />
           <Route path="/excel" element={<Navigate to="/excel/inscripcion" replace />} />
           {/* SQL y Bases de Datos en preventa (hasta el 20/12/2026) */}

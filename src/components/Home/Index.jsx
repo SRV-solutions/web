@@ -5,7 +5,6 @@ import Seo, { SITE_URL } from "../Seo";
 import { CURSOS_GRABADOS, formatearPrecio, estaEnPreventa, estaEnEstellarium, linkInscripcion, promoDe } from "../../data/cursosGrabados";
 import { seoInicio } from "../../data/seoCursos";
 import { linkPackTodo, packTodo } from "../../data/packs";
-import { estaSuspendido } from "../../../netlify/lib/suspendidos.js";
 import { TESTIMONIOS, ENCUESTA, promedioEncuesta } from "../../data/testimonios";
 import { LuBanknote, LuBuilding2, LuClapperboard, LuCompass, LuGift, LuHourglass, LuOrbit, LuQuote, LuRocket, LuStar, LuTarget, LuTrophy } from "react-icons/lu";
 import Icono from "../Icono";
@@ -24,7 +23,7 @@ const ETIQUETAS = {
 
 // Los cursos que no son de la ruta de programación: van en su propia grilla, con tarjetas como las de la ruta,
 // para que se vean con su precio (y el de la promo, cuando hay) al entrar por "Ver cursos"
-const MAS = ["redes", "excel", "sql", "scratch"].filter((key) => !estaSuspendido(key));
+const MAS = ["redes", "excel", "sql", "scratch"];
 const ETIQUETAS_MAS = {
   redes: "Certificación AWS",
   excel: "Sin saber programar",
@@ -131,15 +130,15 @@ const PASOS = [
 const FAQ = [
   { q: "Nunca programé, ¿por dónde empiezo?", a: "Por el Curso de Scripting con IA: arranca desde cero, cuesta $15.000 y te da la base de lógica para después seguir con Python o Backend." },
   { q: "¿Enseñan a usar IA?", a: "Sí. El Curso de Scripting con IA y el Master en Python con IA incluyen un módulo de 8 clases para automatizar con IA (si los compraste antes, ya lo tenés en tu carpeta). En Fundamentos de IA tenés 4 videos y sus guías gratis, y estamos preparando el curso 'IA para el trabajo': anotate en la lista de espera desde la página de próximos cursos." },
-  { q: "¿Las clases son en vivo o grabadas?", a: "El Curso de Scripting con IA, el Master en Python con IA, Master en JavaScript, Backend Avanzado, Fullstack con C#, Scratch para Chicos, Redes, Linux y AWS y SQL y Bases de Datos son grabados, con acceso de por vida. El Intensivo Full Stack es una cursada en vivo." },
+  { q: "¿Las clases son en vivo o grabadas?", a: "El Curso de Scripting con IA, el Master en Python con IA, Master en JavaScript, Backend Avanzado, Fullstack con C#, Scratch para Chicos, Redes, Linux y AWS, Master en Excel y Sheets con IA y SQL y Bases de Datos son grabados, con acceso de por vida. El Intensivo Full Stack es una cursada en vivo." },
   { q: "¿Tienen un curso para certificarme en AWS?", a: `Sí: Redes, Linux y AWS, un curso grabado para rendir la certificación AWS Certified Cloud Practitioner (CLF-C02).${estaEnPreventa(CURSOS_GRABADOS.redes) ? ` Está en preventa hasta el ${CURSOS_GRABADOS.redes.preventa.fechaTexto}, cuando se habilitan las clases.` : ""} El examen lo toma y lo cobra AWS, aparte del curso.` },
-  { curso: "excel", q: "¿Tienen un curso de Excel?", a: `Sí: el Master en Excel y Sheets con IA, ${CURSOS_GRABADOS.excel.clases} clases grabadas para ir de cero a tablas dinámicas, Power Query, VBA y Google Apps Script, sin saber programar.${estaEnPreventa(CURSOS_GRABADOS.excel) ? ` Está en preventa hasta el ${CURSOS_GRABADOS.excel.preventa.fechaTexto}, cuando se habilitan las clases.` : ""} También se vende en combo con el Curso de Scripting con IA.` },
+  { q: "¿Tienen un curso de Excel?", a: `Sí: el Master en Excel y Sheets con IA, ${CURSOS_GRABADOS.excel.clases} clases grabadas para ir de cero a tablas dinámicas, Power Query, VBA y Google Apps Script, sin saber programar.${estaEnPreventa(CURSOS_GRABADOS.excel) ? ` Está en preventa hasta el ${CURSOS_GRABADOS.excel.preventa.fechaTexto}, cuando se habilitan las clases.` : ""} También se vende en combo con el Curso de Scripting con IA.` },
   { q: "¿Tienen algo para chicos?", a: `Sí: Scratch para Chicos, un curso grabado de 14 clases para que chicos de 8 a 13 años creen una historia animada y su primer videojuego. Ya está disponible por ${formatearPrecio(CURSOS_GRABADOS.scratch.precio)}, con acceso de por vida al material en Google Drive.` },
   { q: "¿Cómo recibo el curso después de pagar?", a: "Automáticamente: apenas Mercado Pago aprueba el pago, te llega un mail con el acceso a la carpeta del curso en Google Drive." },
-  { q: "¿Qué es E-stellarium?", a: "Es nuestra plataforma para repasar cada curso jugando: una constelación por curso, desafíos semanales con ranking y cupones de descuento para tus próximos cursos. Ya está abierta y está incluida en los cursos, sin pagar nada extra: al comprar te llega un mail para crear tu contraseña (SQL y Redes, Linux y AWS se suman más adelante). También podés probar la demo sin cuenta en e-stellarium.wearesrv.com/demo." },
+  { q: "¿Qué es E-stellarium?", a: "Es nuestra plataforma para repasar cada curso jugando: una constelación por curso, desafíos semanales con ranking y cupones de descuento para tus próximos cursos. Ya está abierta y está incluida en los cursos, sin pagar nada extra: al comprar te llega un mail para crear tu contraseña (Excel, SQL y Redes, Linux y AWS se suman más adelante). También podés probar la demo sin cuenta en e-stellarium.wearesrv.com/demo." },
   { q: "¿Hacen software para empresas?", a: "Sí. Además de la escuela, desarrollamos backend, APIs, plataformas web y automatizaciones a medida. Escribinos por WhatsApp y lo cotizamos." },
   { q: "¿Tienen productos propios?", a: "Sí, cuatro. Sentryx, para colegios (comunicados, boletines, asistencia y aulas virtuales), y Event Box, para empresas de eventos (stock, contenedores y órdenes de servicio), son por suscripción mensual y tienen sus planes en su página. GestiónCoop, para cooperativas de servicios (lecturas, facturación electrónica integrada con ARCA, caja y el portal del socio), se cotiza para cada cooperativa. Y Zenyx, para inmobiliarias (contratos, cobranza, reclamos y WhatsApp, con apps para inquilinos y propietarios), ya está lista: las primeras inmobiliarias entran con 3 meses sin cargo." },
-].filter((f) => !estaSuspendido(f.curso));
+];
 
 const PRODUCTOS = [
   {

@@ -62,6 +62,11 @@ export const SEO_PAGINAS = {
     description:
       "Contratos, ajustes por ICL e IPC, cobranza, liquidaciones, reclamos y WhatsApp en una sola app, con apps para el inquilino, el propietario y el prestador. Pedí una demo.",
   },
+  "/trazar": {
+    title: "TrazAr: sistema para gráficas e imprentas (encargos, precios y taller) | WEARESRV",
+    description:
+      "Seguí cada encargo de tu gráfica con código y QR, desde la consulta hasta el retiro. Cotizador, WhatsApp, taller, caja, cuentas corrientes y stock. Pedí una demo.",
+  },
   "/amigo-invisible": {
     title: "Amigo invisible online gratis, con sorteo por mail y pistas anónimas | WEARESRV",
     description:

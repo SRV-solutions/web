@@ -38,6 +38,7 @@ const Sentryx = lazy(() => import("./components/Sentryx/Index.jsx"));
 const EventBox = lazy(() => import("./components/EventBox/Index.jsx"));
 const GestionCoop = lazy(() => import("./components/GestionCoop/Index.jsx"));
 const Zenyx = lazy(() => import("./components/Zenyx/Index.jsx"));
+const TrazAr = lazy(() => import("./components/TrazAr/Index.jsx"));
 const AmigoInvisible = lazy(() => import("./components/AmigoInvisible/Index.jsx"));
 // Páginas legales para vender online (Ley 24.240, Disp. 954/2025 y Ley 25.326)
 const Terminos = lazy(() => import("./components/Legal/Terminos.jsx"));
@@ -245,6 +246,7 @@ function AppContent() {
           <Route path="/eventbox" element={<EventBox />} />
           <Route path="/gestioncoop" element={<GestionCoop />} />
           <Route path="/zenyx" element={<Zenyx />} />
+          <Route path="/trazar" element={<TrazAr />} />
           {/* Amigo invisible gratis: una sola ruta para armar el grupo, el panel del organizador (#admin=...)
               y la página de cada participante (#c=...) */}
           <Route path="/amigo-invisible" element={<AmigoInvisible />} />

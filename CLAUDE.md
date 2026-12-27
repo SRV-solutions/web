@@ -41,6 +41,12 @@ Netlify publica `master`. Nada se sube ni se mergea sin el OK de Marcos.
   (`public/zenyx-pantallas`) son de ejemplo y muestran «Arroyo del Monte», inventada. El pedido de demo o de socio
   fundador va por `netlify/functions/zenyx.js` (`/api/zenyx`), igual que GestiónCoop: lo común está en
   `netlify/lib/leads.js`.
+- TrazAr (`/trazar`, sistema para gráficas e imprentas, desde el 27/12/2026): textos en
+  `src/components/TrazAr/contenido.js`; salen de lo que la app ya hace (`Desktop/TrazAR`, README y
+  `docs/DECISIONES.md`). Sin precio definido: «se cotiza». No nombrar a la gráfica que lo usa primero ni publicar sus
+  precios. Las pantallas (`public/trazar-pantallas`) son de la app con su base de prueba y muestran «Arroyo del
+  Monte», inventada. La calculadora de stickers (`plancha.js`) hace la misma cuenta que la app. El pedido de demo va
+  por `netlify/functions/trazar.js` (`/api/trazar`), igual que Zenyx.
 - Promo con fecha: variable `PROMO` de Netlify (`nombre;desde;hasta;porcentaje[;cursos]`, reglas en
   `netlify/lib/promo.js`); se carga y se vuelve a publicar. El webhook la acepta solo con el `appscript-cursos.gs`
   del 20/11/2026 pegado en Apps Script.

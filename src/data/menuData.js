@@ -20,6 +20,7 @@ const menuData = [
       { label: "Event Box", to: "/eventbox", isExternal: false, isNew: true },
       { label: "GestiónCoop", to: "/gestioncoop", isExternal: false, isNew: true },
       { label: "Zenyx", to: "/zenyx", isExternal: false, isNew: true },
+      { label: "TrazAr", to: "/trazar", isExternal: false, isNew: true },
       { label: "Empresas e Instituciones", to: "/empresas", isExternal: false, isNew: true },
     ],
   },

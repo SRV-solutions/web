@@ -137,7 +137,7 @@ const FAQ = [
   { q: "¿Cómo recibo el curso después de pagar?", a: "Automáticamente: apenas Mercado Pago aprueba el pago, te llega un mail con el acceso a la carpeta del curso en Google Drive." },
   { q: "¿Qué es E-stellarium?", a: "Es nuestra plataforma para repasar cada curso jugando: una constelación por curso, desafíos semanales con ranking y cupones de descuento para tus próximos cursos. Ya está abierta y está incluida en los cursos, sin pagar nada extra: al comprar te llega un mail para crear tu contraseña (Excel, SQL y Redes, Linux y AWS se suman más adelante). También podés probar la demo sin cuenta en e-stellarium.wearesrv.com/demo." },
   { q: "¿Hacen software para empresas?", a: "Sí. Además de la escuela, desarrollamos backend, APIs, plataformas web y automatizaciones a medida. Escribinos por WhatsApp y lo cotizamos." },
-  { q: "¿Tienen productos propios?", a: "Sí, cuatro. Sentryx, para colegios (comunicados, boletines, asistencia y aulas virtuales), y Event Box, para empresas de eventos (stock, contenedores y órdenes de servicio), son por suscripción mensual y tienen sus planes en su página. GestiónCoop, para cooperativas de servicios (lecturas, facturación electrónica integrada con ARCA, caja y el portal del socio), se cotiza para cada cooperativa. Y Zenyx, para inmobiliarias (contratos, cobranza, reclamos y WhatsApp, con apps para inquilinos y propietarios), ya está lista: las primeras inmobiliarias entran con 3 meses sin cargo." },
+  { q: "¿Tienen productos propios?", a: "Sí, cinco. Sentryx, para colegios (comunicados, boletines, asistencia y aulas virtuales), y Event Box, para empresas de eventos (stock, contenedores y órdenes de servicio), son por suscripción mensual y tienen sus planes en su página. GestiónCoop, para cooperativas de servicios (lecturas, facturación electrónica integrada con ARCA, caja y el portal del socio), se cotiza para cada cooperativa. Zenyx, para inmobiliarias (contratos, cobranza, reclamos y WhatsApp, con apps para inquilinos y propietarios), ya está lista: las primeras inmobiliarias entran con 3 meses sin cargo. Y TrazAr, para gráficas e imprentas (encargos con QR, cotizador, taller, caja y mensajes), se cotiza para cada gráfica." },
 ];
 
 const PRODUCTOS = [
@@ -168,6 +168,13 @@ const PRODUCTOS = [
     ruta: "/zenyx",
     icono: "/zenyx-icon.svg",
     texto: "Contratos, ajustes por índice, cobranza, reclamos y WhatsApp en una sola app, con una app para el inquilino, el propietario y el prestador. Las primeras inmobiliarias entran con 3 meses sin cargo.",
+  },
+  {
+    nombre: "TrazAr",
+    tag: "Para gráficas e imprentas",
+    ruta: "/trazar",
+    icono: "/trazar-icon.svg",
+    texto: "Cada encargo con su código y su QR, desde la consulta hasta el retiro. Con cotizador, WhatsApp, carga del taller, caja, cuentas corrientes y una web que toma pedidos.",
   },
 ];
 

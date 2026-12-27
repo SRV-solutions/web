@@ -17,3 +17,8 @@
   from = "/api/zenyx"
   to = "/.netlify/functions/zenyx"
   status = 200
+
+[[redirects]]
+  from = "/api/trazar"
+  to = "/.netlify/functions/trazar"
+  status = 200
